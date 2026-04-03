@@ -1,0 +1,96 @@
+<div id="email-login-background" class="animated custom-modal" [class.fadeIn]="fadeIn" [class.fadeOut]="!fadeIn">
+  <div id="email-login-container-cell">
+    <div id="email-login-container" class="animated" [class.bounceIn]="fadeIn" [class.bounceOut]="!fadeIn">
+      <div id="email-login-x">
+        <ion-icon name="close-circle" appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="closeModal()"
+          tappable></ion-icon>
+      </div>
+      <div id="email-login-header">
+        <ion-segment [(ngModel)]="loginSection" color="primary">
+          <ion-segment-button value="login" ripple-effect style="cursor: initial;">
+            Link Mobile Number
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+      <div id="email-login-body">
+        <div class="animated fadeIn" *ngIf="!signingInWithPhone && !waitingOnPhoneCode">
+          <h4>Link a Mobile Phone Number to Your Account</h4>
+          <p>Link your mobile phone number to your account so you can easily login by submitting your phone number and
+            a text
+            message verification code.</p>
+          <form [formGroup]="loginForm">
+            <ion-list>
+              <ion-item>
+                <ion-label color="primary" stacked>Mobile Phone Number</ion-label>
+                <ion-input #phoneInput formControlName="phone" type="tel" autocomplete="true" placeholder="Mobile Phone Number"
+                  (ionChange)="updateEntry('phone')" (ionBlur)="onBlur('phone')"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="formErrors.phone !== ''" class="form-error-message">
+                <small>{{ formErrors.phone }}</small>
+              </ion-item>
+              <ion-item *ngIf="formErrors.phone === ''" class="form-error-message">
+                <small>{{ phoneAvailableStatus() }}</small>
+              </ion-item>
+            </ion-list>
+            <p>Although signing in with a phone number is easy, you should know that it has a
+              <strong>security tradeoff</strong>. Anyone with access to your phone number will be able to access your
+              account.</p>
+            <p>By linking a phone number to your account you agree to our
+              <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+                (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+                (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+                (debounceClick)="changePage('copyright')">Copyright Policy</a>.
+            </p>
+            <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+              [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+            <button ion-button block class="heavy-font" appDebounceClick [stopPropagation]="true" (debounceClick)="signInWithPhone()"
+              [disabled]="!loginForm.valid">Send Verification Code</button>
+          </form>
+        </div>
+        <div *ngIf="signingInWithPhone || waitingOnPhoneCode" class="animated fadeIn">
+          <h4>Enter the Code We Sent You</h4>
+          <p>You should receive a text message with an access code that you need to enter here to login. After you
+            enter the
+            code, you will be signed in automatically.</p>
+          <form [formGroup]="phoneNumberForm">
+            <ion-list>
+              <ion-item>
+                <ion-label color="primary" stacked>Access Code</ion-label>
+                <ion-input #phoneCodeInput formControlName="phonecode" type="number" autocomplete="true" placeholder="Access Code"
+                  (ionChange)="updateEntry('phonecode', false)" (ionBlur)="onBlur('phonecode', false)"></ion-input>
+              </ion-item>
+              <ion-item class="form-error-message">
+                <small>{{ formErrors.phonecode }}</small>
+              </ion-item>
+            </ion-list>
+          </form>
+          <p>Although signing in with a phone number is easy, you should know that it has a
+            <strong>security tradeoff</strong>. Anyone with access to your phone number will be able to access your
+            account.</p>
+          <p>By linking a phone number to your account you agree to our
+            <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+              (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+            <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+              (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+            <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+              (debounceClick)="changePage('copyright')">Copyright Policy</a>.
+          </p>
+          <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+            [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+          <p *ngIf="confirmationResultError">There was an error verifying the access token for
+            <strong>{{ this.phoneNumber }}</strong>. You can try resending the token by clicking the button below or
+            correct the
+            error.
+          </p>
+          <button *ngIf="!confirmationResultError" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="validateAccessToken()"
+            block class="heavy-font full-width-mobile" [disabled]="!phoneNumberForm.valid">Validate Access Code</button>
+          <button *ngIf="confirmationResultError" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="resendToken()"
+            block class="heavy-font full-width-mobile" [disabled]="!phoneNumberForm.valid">Resend Token</button>
+        </div>
+      </div>
+      <div id="recaptcha-widget"></div>
+    </div>
+  </div>
+</div>

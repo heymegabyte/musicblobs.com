@@ -1,0 +1,198 @@
+page-title {
+  .register-status-message {
+    padding-left: 24px;
+    padding-right: 24px;
+    text-shadow: none;
+  }
+  .upload-new-song {
+    z-index: 1;
+    height: 53px;
+    position: absolute;
+    display: table;
+    right: 14px;
+    top: 0;
+    .upload-new-song-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+    .button-inner, ion-icon {
+      font-weight: 700;
+    }
+  }
+  .is-user-uploads {
+    height: 81px;
+  }
+  .cloud-upload-icon {
+    font-size: 4.3rem;
+    color: white;
+    position: relative;
+    top: -1px;
+  }
+  .ion-md-heart,
+  .ion-md-time {
+    float: left;
+    font-size: 39px;
+    line-height: 45px;
+  }
+  .ion-md-heart {
+    color: #f44336 !important;
+  }
+  .ion-md-time {
+    color: white !important;
+  }
+  .is-chart {
+    height: 52px;
+  }
+  background-color: color($colors, primary);
+  .center-fix {
+    display: inline-block;
+  }
+  .rss-link {
+    position: relative;
+    bottom: -3px;
+    left: 6px;
+    color: white;
+    text-shadow: none;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.333s ease-in-out;
+  }
+  .rss-link:hover {
+    color: #f26522;
+  }
+  .rss-link:active {
+    opacity: 0.69;
+  }
+  .page-title {
+    border-bottom: 4px solid color($colors, primary);
+    margin-top: 0;
+    padding-top: 1rem;
+    padding-bottom: 0.67rem;
+    color: white;
+    text-shadow: 1px 1px rgba(255, 255, 255, 0.3);
+    img {
+      display: inline-block;
+      float: left;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 700;
+      margin: 0;
+      display: inline-block;
+      float: left;
+      margin-top: 7px;
+      margin-left: 9px;
+    }
+    .page-title-divider {
+      background-color: color($colors, primary);
+      height: 4px;
+      width: 60px;
+      margin: 0 auto;
+      margin-bottom: 2.4rem;
+    }
+  }
+#user-avatar-container {
+  height: 67px;
+  width: 67px;
+  margin-top: -6px;
+  border-radius: 2px;
+  position: absolute;
+  right: 14px;
+  background-color: #62D6B8;
+  border: 2px solid black;
+}
+.table {
+  display: table;
+  height: 67px;
+}
+.middle {
+  display: table-cell;
+  vertical-align: middle;
+}
+.fix-charts .table {
+  display: inline-block;
+  height: unset;
+}
+.full-width-on-mobile {
+  width: 100%;
+  text-align: center;
+}
+
+  #user-avatar {
+    position: relative;
+    display: block;
+    height: 67px;
+    width: 67px;
+    filter: invert(100%);
+  }
+  #user-avatar.custom-avatar {
+    filter: none;
+    border-radius: 4px;
+    margin-right: 9px;
+  }
+  @media (max-width: 627px) {
+    .cloud-upload-icon {
+      font-size: 3.3rem;
+      right: 5px;
+    }
+    .rss-link {
+      bottom: 4px !important;
+    }
+    .table {
+      height: unset;
+      margin-top: 8px;
+    }
+    #user-avatar {
+      float: none;
+      margin: 0 auto;
+    }
+    .page-title {
+      margin-top: 0;
+      padding-top: 0;
+    }
+    h1 {
+      margin-top: 0 !important;
+      font-size: 2rem;
+      margin-left: 0 !important;
+    }
+    .page-title-ion-icon {
+      line-height: 45px;
+    }
+    .page-title-icon-image,
+    .page-title-ion-icon {
+      margin: 0 auto !important;
+      display: block !important;
+      float: none !important;
+    }
+  }
+}
+
+@media (max-width: 627px) {
+  page-favorites {
+    page-title {
+      .page-title {
+        .center-fix {
+          margin-bottom: 4px;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 1400px) {
+  page-title {
+    .upload-new-song {
+      height: unset !important;
+      position: relative;
+      right: 0;
+      margin: 0 auto;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  page-title {
+    .table {
+      height: auto;
+    }
+  }
+}

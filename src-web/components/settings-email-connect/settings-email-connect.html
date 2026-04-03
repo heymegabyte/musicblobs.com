@@ -1,0 +1,76 @@
+<div id="email-login-background" class="animated custom-modal" [class.fadeIn]="fadeIn" [class.fadeOut]="!fadeIn">
+  <div id="email-login-container-cell">
+    <div id="email-login-container" class="animated" [class.bounceIn]="fadeIn" [class.bounceOut]="!fadeIn">
+      <div id="email-login-x">
+        <ion-icon name="close-circle" appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="closeModal()"
+          tappable></ion-icon>
+      </div>
+      <div id="email-login-header">
+        <ion-segment [(ngModel)]="loginSection" color="primary">
+          <ion-segment-button value="login" ripple-effect style="cursor: initial;">
+            Link E-mail
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+      <div id="email-login-body">
+        <div class="animated fadeIn">
+          <h4>Link an E-mail Address to Your Account</h4>
+          <p>Login to access features available exclusively to our members. Save your favorite tracks, view your play
+            history,
+            and receive notifications about music that is rapidly increasing in popularity.</p>
+          <form [formGroup]="loginForm">
+            <ion-list>
+              <ion-item>
+                <ion-label color="primary" stacked>E-mail Address</ion-label>
+                <ion-input #emailInput formControlName="email" type="email" autocomplete="true" placeholder="E-mail Address"
+                  (ionChange)="updateEntry('email')" (ionBlur)="onBlur('email')"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="formErrors.email !== ''" class="form-error-message">
+                <small>{{ formErrors.email }}</small>
+              </ion-item>
+              <ion-item *ngIf="formErrors.email === ''" class="form-error-message">
+                <small>{{ emailAvailableStatus() }}</small>
+              </ion-item>
+              <ion-item>
+                <ion-label color="primary" stacked>Password</ion-label>
+                <ion-input #passwordInput formControlName="password" type="password" placeholder="Password" (ionChange)="updateEntry('password')"
+                  (ionBlur)="onBlur('password')"></ion-input>
+              </ion-item>
+              <ion-item class="form-error-message">
+                <small>{{ formErrors.password }}</small>
+              </ion-item>
+            </ion-list>
+            <p>By linking an e-mail address your account you agree to our
+              <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+                (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+                (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+                (debounceClick)="changePage('copyright')">Copyright Policy</a>.
+              <strong>For security purposes</strong>, you certify that you have not used your password on any other
+              platforms that
+              require a password.
+              <span *ngIf="!uniqueDesc">
+                <a appDebounceClick [stopPropagation]="true" (debounceClick)="uniqueDesc = true" class="underline-hover">Click
+                  here to read more</a> about why we require this.</span>
+            </p>
+            <h6 class="unique-password-title" *ngIf="uniqueDesc">Why We Require Unique Passwords</h6>
+            <p *ngIf="uniqueDesc">We require unique passwords to be used on our site because we want to keep your data
+              more secure. By using unique
+              passwords, the data across all your platforms becomes more secure. In the event of a data breach, your
+              login
+              information is unique and therefore less desirable. This policy makes our site less of a target for
+              hackers
+              looking to acquire login credentials.</p>
+            <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+              [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+            <ng-container *ngIf="!passwordResetEmailSent">
+              <button ion-button block class="heavy-font" appDebounceClick [stopPropagation]="true" (debounceClick)="loginWithEmail()"
+                [disabled]="!loginForm.valid">Link E-mail to Account</button>
+            </ng-container>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

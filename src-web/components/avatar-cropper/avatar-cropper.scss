@@ -1,0 +1,33 @@
+avatar-cropper {
+  #croppie {
+    height: 350px;
+  }
+  ion-segment.segment ion-segment-button.segment-button {
+    height: 59px;
+    transition: none;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 55px;
+    color: #a4b9d5;
+    border-top-left-radius: 4px !important;
+    border-top-right-radius: 4px !important;
+  }
+  .upload-progress-bar,
+  .file-input {
+    opacity: 0;
+    position: absolute;
+    pointer-events: all;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    z-index: 999;
+    cursor: pointer;
+    transition: all 0.333s ease-in-out;
+  }
+  .upload-progress-bar {
+    background-color: rgba(0, 0, 0, 0.59);
+    opacity: 1;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,8 @@
+<ng-container *ngIf="channel.service && channel.slug !== 'uploads'">
+  <meta itemprop="thumbnailUrl" content="{{ getChannelIconSrc(channel.service) }}" />
+  <img class="sidemenu-service-icon" [src]="getChannelIconSrc(channel.service)">
+</ng-container>
+<ion-icon *ngIf="!channel.service || channel.slug === 'uploads'" name="{{ getIconName() }}"></ion-icon>
+<meta itemprop="url" content="{{ getUrl() }}" />
+<span *ngIf="channel.chart" class="sidemenu-channel-title" itemprop="name">{{ channel.chart }}</span>
+<span *ngIf="!channel.chart" class="sidemenu-channel-title" itemprop="name">{{ getMenuTitle() }}</span>

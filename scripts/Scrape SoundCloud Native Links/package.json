@@ -1,0 +1,9 @@
+{
+  "name": "soundcloud-native-link-updater",
+  "version": "1",
+  "dependencies": {
+    "bhttp": "^1.2.4",
+    "cheerio": "^1.0.0-rc.2",
+    "firebase-admin": "^6.0.0"
+  }
+}

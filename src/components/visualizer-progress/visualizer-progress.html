@@ -1,0 +1,43 @@
+<div class="row audio-bar" [class.show]="audioPlayer.isSongPlaying() || audioPlayer.playerOpen">
+  <div class="playlist-meta">
+    <div class="middle">
+      <div class="listening-to" [innerHTML]="audioPlayer.playlistMeta | playlistDescription"></div>
+    </div>
+  </div>
+  <div class="col-md-12">
+    <div class="audio-progress-toggle">
+      <div class="audio-bar-progress" [style.width]="progressWidth() * 100 + '%'" [class.disable-transition]="disableTransition">
+      </div>
+    </div>
+    <div class="time-container" appDebounceClick (debounceClick)="setProgress($event)" tappable (mousedown)="progressMouseDown($event)" (mousemove)="progressMouseMove($event)"
+      (mouseleave)="progressMouseLeave($event)">
+      <div class="time">
+        {{ currentTime() | trackTime }} / {{ totalTime() | trackTime }}
+      </div>
+    </div>
+  </div>
+  <div class="score" *ngIf="audioPlayer.trackData && audioPlayer.trackData.firstSeen">
+    <div class="middle">
+      <div class="metric animated fadeIn" *ngIf="isSortedByHours()" [class.mobile-show]="mobileShowIndex === 0">
+        <ion-icon name="flame"></ion-icon>
+        <span>{{ audioPlayer.trackData.hoursNumberOne | trackHours }}</span>
+      </div>
+      <div class="metric animated fadeIn" *ngIf="isSortedByDate()" [class.mobile-show]="mobileShowIndex === 0">
+        <ion-icon name="time"></ion-icon>
+        <span class="date">{{ handleDate(audioPlayer.trackData.firstSeen) | date: 'shortDate' }}</span>
+      </div>
+      <div class="metric animated fadeIn" [class.mobile-show]="mobileShowIndex === 1">
+        <ion-icon name="trending-up"></ion-icon>
+        <span>{{ audioPlayer.trackData.musicblob | blobScore }}</span>
+      </div>
+      <div class="metric animated fadeIn" [class.mobile-show]="mobileShowIndex === 2">
+        <ion-icon name="play"></ion-icon>
+        <span>{{ audioPlayer.trackData.plays + modTrackPlays | blobScore }}</span>
+      </div>
+      <div class="metric animated fadeIn" [class.mobile-show]="mobileShowIndex === 4">
+        <ion-icon name="heart" [class.not-favorite]="(!isFavorite && authService.signedIn) || !authService.signedIn"></ion-icon>
+        <span>{{ audioPlayer.trackData.favorites | blobScore }}</span>
+      </div>
+    </div>
+  </div>
+</div>

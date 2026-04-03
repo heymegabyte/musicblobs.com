@@ -1,0 +1,7 @@
+{
+  "name": "meta-master",
+  "version": "1",
+  "dependencies": {
+    "firebase-admin": "^6.0.0"
+  }
+}

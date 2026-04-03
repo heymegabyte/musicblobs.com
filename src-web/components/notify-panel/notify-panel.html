@@ -1,0 +1,7 @@
+<div class="notify-container animated" [class.fadeOut]="isExitting">
+  <div class="notify-panel-content">
+    <ion-icon name="close" appDebounceClick (debounceClick)="closeNotification()"></ion-icon>
+    <h4><ion-icon class="notify-panel-icon" name="{{ icon }}"></ion-icon>{{ title }}</h4>
+    <p>{{ message }}</p>
+  </div>
+</div>

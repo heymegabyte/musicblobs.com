@@ -1,0 +1,78 @@
+page-custom-home {
+  #dashboard-overview {
+    background-color: white;
+  }
+  #segment-spacer {
+    height: 46px;
+    background-color: white;
+  }
+  .white-background {
+    background-color: white;
+  }
+  h2 {
+    font-weight: bold;
+  }
+  #select-preferences {
+    background-color: white;
+    .direction-padding {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  }
+  .align-center {
+    margin: 0 auto;
+    display: block;
+  }
+  .dashboard-icon {
+    font-size: 5rem;
+  }
+  .no-padding-top-bottom {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .heavy-font>.button-inner {
+    font-weight: 700;
+  }
+  .white-panel-for-preferences {
+    background-color: white;
+    width: 100%;
+  }
+  .full-height {
+    min-height: 100vh;
+  }
+  .no-show {
+    display: none;
+  }
+  .content-padding {
+    padding: 15px;
+  }
+  ion-card-title {
+    font-weight: bold;
+    color: color($colors, secondary) !important;
+  }
+  ion-card .label-md {
+    color: color($colors, secondary) !important;
+  }
+  .card-md .item-md.item-block .item-inner {
+    border-bottom: 1px solid #dedede;
+  }
+  .no-border-bottom .item-inner {
+    border-bottom: 0 !important;
+  }
+  .genre-title {
+    background-color: color($colors, primary);
+    transition: all 0.333s ease-in-out;
+    text-align: center;
+    display: table;
+    width: 100%;
+    cursor: pointer;
+    border-top: 4px solid darken(color($colors, primary), 14%);
+    border-bottom: 4px solid darken(color($colors, primary), 14%);
+    h2 {
+      margin-top: 14px;
+      margin-bottom: 14px;
+      color: white;
+      font-weight: bold;
+    }
+  }
+}

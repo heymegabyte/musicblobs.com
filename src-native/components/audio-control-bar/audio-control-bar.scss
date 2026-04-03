@@ -1,0 +1,10 @@
+audio-control-bar {
+  ion-icon {
+    pointer-events: all;
+  }
+  .song-heart {
+    ion-icon {
+      z-index: 1;
+    }
+  }
+}

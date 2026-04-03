@@ -1,0 +1,16 @@
+settings-email-connect {
+  ion-segment.segment ion-segment-button.segment-button {
+    height: 59px;
+    transition: none;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 55px;
+    color: #a4b9d5;
+    border-top-left-radius: 4px !important;
+    border-top-right-radius: 4px !important;
+  }
+  ion-segment.segment ion-segment-button.segment-button.segment-activated {
+    background-color: #203045;
+    cursor: pointer !important;
+  }
+}

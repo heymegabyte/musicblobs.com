@@ -1,0 +1,11 @@
+{
+  "name": "facebook-test",
+  "version": "1",
+  "dependencies": {
+    "cron": "^1.4.1",
+    "fb": "^2.0.0",
+    "fbgraph": "^1.4.4",
+    "firebase-admin": "^6.0.0",
+    "robotjs": "^0.5.1"
+  }
+}

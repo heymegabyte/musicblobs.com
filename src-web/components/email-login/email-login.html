@@ -1,0 +1,272 @@
+<div id="email-login-background" class="animated custom-modal" [class.fadeIn]="fadeIn" [class.fadeOut]="!fadeIn">
+  <div id="email-login-container-cell">
+    <div id="email-login-container" class="animated" [class.bounceIn]="fadeIn" [class.bounceOut]="!fadeIn">
+      <div id="email-login-x">
+        <ion-icon name="close-circle" appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="closeModal()"
+          tappable></ion-icon>
+      </div>
+      <div id="email-login-header">
+        <ion-segment [(ngModel)]="loginSection" color="primary" (ionChange)="segmentChanged($event)">
+          <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'login'" (debounceClick)="lastSeg = 'login'"
+            value="login" ripple-effect>
+            Login
+          </ion-segment-button>
+          <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'create'" (debounceClick)="lastSeg = 'create'"
+            value="create" ripple-effect>
+            Sign Up
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+      <div id="email-login-body">
+        <div *ngIf="loginSection === 'login' && !signingInWithPhone && !waitingOnPhoneCode" class="animated fadeIn">
+          <h4 *ngIf="!passwordResetEmailSent">Take Music Blobs to the Next Level</h4>
+          <p *ngIf="!passwordResetEmailSent">Login to access features available exclusively to our members. Save your
+            favorite tracks, view your play history,
+            and receive notifications about music that is rapidly increasing in popularity.</p>
+          <div id="email-login-footer" *ngIf="!passwordResetEmailSent">
+            <h6>Social Network Login</h6>
+            <button class="big-login btn-facebook heavy-font full-width-mobile" appDebounceClick (debounceClick)="loginWithFacebook()"
+              ion-button icon-start>
+              <ion-icon name="logo-facebook"></ion-icon>Facebook
+            </button>
+            <button class="small-login btn-twitter heavy-font full-width-mobile" appDebounceClick (debounceClick)="loginWithTwitter()"
+              ion-button icon-start>
+              <ion-icon name="logo-twitter"></ion-icon>Twitter
+            </button>
+            <button class="small-login btn-googleplus heavy-font full-width-mobile" appDebounceClick (debounceClick)="loginWithGoogle()"
+              ion-button icon-start>
+              <ion-icon name="logo-googleplus"></ion-icon>Google+
+            </button>
+            <button class="big-login btn-spotify heavy-font full-width-mobile" appDebounceClick (debounceClick)="loginWithSpotify()"
+              [disabled]="!spotifyEnabled" ion-button icon-start>
+              <ion-icon name="musical-notes"></ion-icon>Spotify
+            </button>
+          </div>
+          <h4 *ngIf="passwordResetEmailSent">Check Your E-Mail</h4>
+          <p *ngIf="passwordResetEmailSent">An e-mail with instructions on how to reset your password has been sent to
+            your
+            <strong>{{ recoveryEmail }}</strong> e-mail address. The password recovery token will only be active for a
+            brief period.
+            If it expires before you get to it, you can request a new password recovery e-mail.</p>
+          <h6 *ngIf="!passwordResetEmailSent">Login with E-mail or Phone</h6>
+          <ion-item class="transparent-background" *ngIf="!inRecovery">
+            <ion-label>Enable Phone Number Login</ion-label>
+            <ion-checkbox [(ngModel)]="enablePhone" (ionChange)="updateLoginPreference()"></ion-checkbox>
+          </ion-item>
+          <form [formGroup]="loginForm">
+            <ion-list>
+              <ion-item *ngIf="!enablePhone && !passwordResetEmailSent">
+                <ion-label color="primary" stacked>E-mail Address</ion-label>
+                <ion-input #emailInput formControlName="email" type="email" autocomplete="true" placeholder="E-mail Address"
+                  (ionChange)="updateEntry('email')" (ionBlur)="onBlur('email')"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === false && !passwordResetEmailSent" class="form-error-message">
+                <small>{{ formErrors.email }}</small>
+              </ion-item>
+              <ion-item *ngIf="enablePhone">
+                <ion-label color="primary" stacked>Phone Number</ion-label>
+                <ion-input #phoneInput formControlName="phone" type="tel" autocomplete="true" placeholder="Phone Number"
+                  (ionChange)="updateEntry('phone')" (ionBlur)="onBlur('phone')"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === true" class="form-error-message">
+                <small>{{ formErrors.phone }}</small>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === false && !inRecovery">
+                <ion-label color="primary" stacked>Password</ion-label>
+                <ion-input #passwordInput formControlName="password" type="password" placeholder="Password" (ionChange)="updateEntry('password')"
+                  (ionBlur)="onBlur('password')"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === false && !inRecovery" class="form-error-message">
+                <small>{{ formErrors.password }}</small>
+              </ion-item>
+            </ion-list>
+            <p *ngIf="enablePhone">Although signing in with a phone number is easy, you should know that it has a
+              <strong>security tradeoff</strong>. Anyone with access to your phone number will be able to access your
+              account.</p>
+            <p *ngIf="enablePhone">By logging in you agree to our
+              <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+                (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+                (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+                (debounceClick)="changePage('copyright')">Copyright Policy</a>.</p>
+            <p *ngIf="!enablePhone && !inRecovery && !passwordResetEmailSent">By logging in you agree to our
+              <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+                (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+                (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+                (debounceClick)="changePage('copyright')">Copyright Policy</a>.
+              <strong>For security purposes</strong>, you certify that you have not used your password on any other
+              platforms that
+              require a password.
+              <span *ngIf="!uniqueDesc">
+                <a appDebounceClick [stopPropagation]="true" (debounceClick)="uniqueDesc = true">Click here to read
+                  more</a> about why we
+                require this.</span>
+            </p>
+            <h6 class="unique-password-title" *ngIf="uniqueDesc && !enablePhone && !inRecovery && !passwordResetEmailSent">Why
+              We Require Unique Passwords</h6>
+            <p *ngIf="uniqueDesc && !enablePhone && !inRecovery && !passwordResetEmailSent">We require unique passwords
+              to be used on our site because we want to keep your data more secure. By using unique
+              passwords, the data across all your platforms becomes more secure. In the event of a data breach, your
+              login
+              information is unique and therefore less desirable. This policy makes our site less of a target for
+              hackers
+              looking to acquire login credentials.</p>
+            <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+              [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+            <ion-row>
+              <ion-col *ngIf="enablePhone === false">
+                <div id="recover-password-table">
+                  <a class="underline-hover" id="recover-password-link" appDebounceClick [stopPropagation]="true"
+                    (debounceClick)="recoverPassword($event)" *ngIf="!inRecovery">Recover Password</a>
+                  <a class="underline-hover" id="recover-password-back-to-login" appDebounceClick [stopPropagation]="true"
+                    (debounceClick)="backToLogin($event)" *ngIf="inRecovery">Back to Login</a>
+                </div>
+              </ion-col>
+              <ion-col *ngIf="!passwordResetEmailSent">
+                <button id="login-recaptcha" ion-button block class="heavy-font" appDebounceClick [stopPropagation]="true"
+                  (debounceClick)="loginWithEmail(inRecovery)" [disabled]="!loginForm.valid">{{inRecovery ? 'Recover
+                  Password' : 'Login'}}</button>
+              </ion-col>
+            </ion-row>
+          </form>
+        </div>
+        <div *ngIf="signingInWithPhone || waitingOnPhoneCode" class="animated fadeIn">
+          <h4>Enter the Code We Sent You</h4>
+          <p>You should receive a text message with an access code that you need to enter here to login. After you
+            enter the
+            code, you will be signed in automatically.</p>
+          <form [formGroup]="phoneNumberForm">
+            <ion-list>
+              <ion-item>
+                <ion-label color="primary" stacked>Access Code</ion-label>
+                <ion-input #phoneCodeInput formControlName="phonecode" type="number" autocomplete="true" placeholder="Access Code"
+                  (ionChange)="updateEntry('phonecode')" (ionBlur)="onBlur('phonecode')"></ion-input>
+              </ion-item>
+              <ion-item class="form-error-message">
+                <small>{{ formErrors.phonecode }}</small>
+              </ion-item>
+            </ion-list>
+          </form>
+          <p>Although signing in with a phone number is easy, you should know that it has a
+            <strong>security tradeoff</strong>. Anyone with access to your phone number will be able to access your
+            account.</p>
+          <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+            [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+          <p *ngIf="confirmationResultError">There was an error verifying the access token for
+            <strong>{{ this.phoneNumber }}</strong>. You can try resending the token by clicking the button below or
+            correct the
+            error.</p>
+          <button *ngIf="!confirmationResultError" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="validateAccessToken()"
+            block class="heavy-font full-width-mobile" [disabled]="!phoneNumberForm.valid">Validate Access Code</button>
+          <button *ngIf="confirmationResultError" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="resendToken()"
+            block class="heavy-font full-width-mobile" [disabled]="!phoneNumberForm.valid">Resend Token</button>
+        </div>
+        <div *ngIf="loginSection === 'create' && !signingInWithPhone && !waitingOnPhoneCode" class="animated fadeIn">
+          <h4 *ngIf="!passwordResetEmailSent">Take Music Blobs to the Next Level</h4>
+          <p *ngIf="!passwordResetEmailSent">Login to access features available exclusively to our members. Save your
+            favorite tracks, view your play history,
+            and receive notifications about music that is rapidly increasing in popularity.</p>
+          <ion-item class="transparent-background">
+            <ion-label>Sign Up with a Phone Number</ion-label>
+            <ion-checkbox [(ngModel)]="enablePhone" (ionChange)="updateLoginPreference()"></ion-checkbox>
+          </ion-item>
+          <form [formGroup]="registerForm">
+            <ion-list>
+              <ion-item *ngIf="enablePhone === false">
+                <ion-label color="primary" stacked>E-mail Address</ion-label>
+                <ion-input #emailRegisterInput formControlName="emailregister" type="email" autocomplete="true"
+                  placeholder="E-mail Address" (ionChange)="updateEntry('emailregister', false)" (ionBlur)="onBlur('emailregister', false)"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === false && formErrors.emailregister !== ''" class="form-error-message">
+                <small>{{ formErrors.emailregister }}</small>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === false && formErrors.emailregister === ''" class="form-error-message">
+                <small>{{ emailAvailableStatus() }}</small>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === true">
+                <ion-label color="primary" stacked>Phone Number</ion-label>
+                <ion-input #phoneRegisterInput formControlName="phoneregister" type="tel" autocomplete="true"
+                  placeholder="Phone Number" (ionChange)="updateEntry('phoneregister', false)" (ionBlur)="onBlur('phoneregister', false)"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === true && formErrors.phoneregister !== ''" class="form-error-message">
+                <small>{{ formErrors.phoneregister }}</small>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === true && formErrors.phoneregister === ''" class="form-error-message">
+                <small>{{ phoneAvailableStatus() }}</small>
+              </ion-item>
+              <ion-item>
+                <ion-label color="primary" stacked>Username</ion-label>
+                <ion-input formControlName="username" type="text" placeholder="Username" (ionChange)="updateEntry('username', false)"
+                  (ionBlur)="onBlur('username', false)"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="formErrors.username !== ''" class="form-error-message">
+                <small>{{ formErrors.username }}</small>
+              </ion-item>
+              <ion-item *ngIf="formErrors.username === ''" class="form-error-message">
+                <small>{{ usernameAvailableStatus() }}</small>
+              </ion-item>
+              <ion-item>
+                <ion-label color="primary" stacked>First Name</ion-label>
+                <ion-input formControlName="firstname" type="text" placeholder="First Name" (ionChange)="updateEntry('firstname', false)"
+                  (ionBlur)="onBlur('firstname', false)"></ion-input>
+              </ion-item>
+              <ion-item class="form-error-message">
+                <small>{{ formErrors.firstname }}</small>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === false">
+                <ion-label color="primary" stacked>Password</ion-label>
+                <ion-input formControlName="passwordregister" type="password" placeholder="Password" (ionChange)="updateEntry('passwordregister', false)"
+                  (ionBlur)="onBlur('passwordregister', false)"></ion-input>
+              </ion-item>
+              <ion-item *ngIf="enablePhone === false" class="form-error-message">
+                <small>{{ formErrors.passwordregister }}</small>
+              </ion-item>
+            </ion-list>
+            <p *ngIf="enablePhone">Although signing in with a phone number is easy, you should know that it has a
+              <strong>security tradeoff</strong>. Anyone with access to your phone number will be able to access your
+              account.</p>
+            <p *ngIf="enablePhone">By signing up you agree to our
+              <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+                (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+                (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+                (debounceClick)="changePage('copyright')">Copyright Policy</a>.
+            </p>
+            <p *ngIf="!enablePhone">By signing up you agree to our
+              <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+                (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+                (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+              <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+                (debounceClick)="changePage('copyright')">Copyright Policy</a>.
+              <strong>For security purposes</strong>, you certify that you have not used your password on any other
+              platforms that
+              require a password.
+              <span *ngIf="!uniqueDesc">
+                <a class="underline-hover" appDebounceClick [stopPropagation]="true" (debounceClick)="uniqueDesc = true">Click
+                  here to read
+                  more</a> about why we require this.</span>
+            </p>
+            <h6 class="unique-password-title" *ngIf="uniqueDesc && !enablePhone">Why We Require Unique Passwords</h6>
+            <p *ngIf="uniqueDesc && !enablePhone">We require unique passwords to be used on our site because we want to
+              keep your data more secure. By using unique
+              passwords, the data across all your platforms becomes more secure. In the event of a data breach, your
+              login
+              information is unique and therefore less desirable. This policy makes our site less of a target for
+              hackers
+              looking to acquire login credentials.</p>
+            <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+              [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+            <button ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="createAccount()" block class="heavy-font full-width-mobile"
+              [disabled]="!registerForm.valid">Create Account</button>
+          </form>
+        </div>
+        <div id="recaptcha-widget"></div>
+      </div>
+    </div>
+  </div>
+</div>

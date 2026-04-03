@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://musicblobs.com/home</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://musicblobs.com/privacy-policy</loc>
+    <changefreq>never</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://musicblobs.com/terms-of-service</loc>
+    <changefreq>never</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://musicblobs.com/copyright</loc>
+    <changefreq>never</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://musicblobs.com/search/query</loc>
+    <changefreq>never</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://musicblobs.com/rss.xml</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  {{#each entries}}
+  <url>
+    <loc>{{{ this.url }}}</loc>
+    {{#if this.lastmod}}
+    <lastmod>{{ this.lastmod }}</lastmod>
+    {{/if}}
+    <changefreq>{{ this.changefreq }}</changefreq>
+    <priority>{{ this.priority }}</priority>
+  </url>
+  {{/each}}
+</urlset>

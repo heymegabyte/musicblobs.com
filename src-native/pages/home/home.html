@@ -1,0 +1,201 @@
+<ion-content [class.player-open]="audioPlayer.playerOpen" [class.disable-fade-ins]="disableSongFadeInAnimation">
+  <div id="background-cover"></div>
+  <div id="particles-js" class="animated" [class.fadeIn]="fadeIn"></div>
+  <div id="color-fade" style="background: -webkit-gradient(linear, 0% 0%, 100% 0%, from(rgb(62, 35, 255)), to(rgb(255, 35, 98)));"></div>
+  <div class="sticky hero animated" no-padding #hero>
+    <ion-icon *ngIf="!slides.isBeginning()" class="slider-nav-arrow slide-nav-arrow-left" name="arrow-dropleft" appDebounceClick [throttleTime]="100" [preventDefault]="true" [stopPropagation]="true" (debounceClick)="previousSlide()"></ion-icon>
+    <ion-slides (window:resize)="resizeSlides()">
+      <ion-slide>
+        <div class="intro">
+          <div class="intro-text-container">
+            <h1>Your New Favorite App</h1>
+            <p>Browse through our user-powered, popular, free music playlists. Only songs that stay on other sites Top
+              50 and
+              Popular charts are shown. Sign up and submit a song or swipe left for more details.</p>
+            <button ion-button *ngIf="showBrowseChannelsButton()" appDebounceClick (debounceClick)="showChannelsFromIntro = true" class="btn-blue-hue zoom-on-mobile" primary
+              menuToggle icon-start>
+              <ion-icon name="list"></ion-icon>Browse Our Channels
+            </button>
+            <button ion-button icon-start class="btn-blue-hue zoom-on-mobile" tappable appDebounceClick (debounceClick)="uploadSong()">
+              <ion-icon name="cloud-upload"></ion-icon>Upload a Song
+            </button>
+            <button ion-button *ngIf="!showBrowseChannelsButton()" appDebounceClick (debounceClick)="openSubmitLink()" class="btn-blue-hue zoom-on-mobile" icon-start>
+              <ion-icon name="add-circle"></ion-icon>Submit Link
+            </button>
+          </div>
+        </div>
+      </ion-slide>
+      <ion-slide>
+        <div class="intro">
+          <div class="intro-text-container">
+            <h1>Have Feedback?</h1>
+            <p>We made this site by creating a couple bots along with this sweet front-end. The app has matured thanks
+              to the feedback of many people (including several professionals in the field). We're always looking for
+              new
+              feedback to improve the app - so far every request has been implemented.</p>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="submitFeedback()" icon-start>
+              <ion-icon name="chatboxes"></ion-icon>Submit Feedback
+            </button>
+          </div>
+        </div>
+      </ion-slide>
+      <ion-slide>
+        <div class="intro">
+          <div class="intro-text-container">
+            <h2>Data-Powered</h2>
+            <p>At our core, we are powered by SoundCloud and HypeM data. We programmatically identify popularity trends
+              and
+              only add the best music to our collection. Swipe right on a song to see the data we use.
+              <span class="hidden-on-mobile"> You can also swipe left to share or "Favorite" a song. Like these
+                features? Share our app with your friends.</span>
+            </p>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openShare()" icon-start>
+              <ion-icon name="share-alt"></ion-icon>Share our App
+            </button>
+          </div>
+        </div>
+      </ion-slide>
+      <ion-slide>
+        <div class="intro">
+          <div class="intro-text-container">
+            <h2>Stunning Visualizer</h2>
+            <p>Good music gets better when you have an amazing visualizer to along with it. Try our stunning visualizer
+              by playing
+              a song and then opening the visualizer by clicking the More button at the top right of the screen. Take
+              it
+              for a quick spin using the button below.</p>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openSampleVisualizer()" icon-start>
+              <ion-icon name="eye"></ion-icon>{{ tempTitle || !audioPlayer.playerOpen ? 'Visualize Cardi B' : 'Visualize Current Song' }}
+            </button>
+          </div>
+        </div>
+      </ion-slide>
+      <ion-slide>
+        <div class="intro">
+          <div class="intro-text-container" *ngIf="!isCordova">
+            <h2>Try Out Our Apps</h2>
+            <p>Although you can run Music Blobs on any browser, you will get
+              a better
+              experience if you use our apps that are optimized to run on your mobile devices. Kudos in advance for
+              good reviews!</p>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openPlayStore()" *ngIf="!isIOS" icon-start>
+              <ion-icon name="logo-android"></ion-icon>Music Blobs on Google Play
+            </button>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openiTunes()" *ngIf="!isAndroid" icon-start>
+              <ion-icon name="logo-apple"></ion-icon>Music Blobs on iTunes
+            </button>
+          </div>
+          <div class="intro-text-container" *ngIf="isCordova">
+            <h2>Thanks for Using our App</h2>
+            <p>Thanks for installing our mobile app. By using an app, your experience will be better. If you like our
+              app, please leave us a review in the <span *ngIf="isAndroid">Google Play Store</span><span *ngIf="isIOS">iTunes
+                store</span></p>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="leaveReview()" icon-start>
+              <ion-icon name="star"></ion-icon>Leave Review
+            </button>
+          </div>
+        </div>
+      </ion-slide>
+      <ion-slide>
+        <div class="intro">
+          <div class="intro-text-container" *ngIf="!isUser">
+            <h2>Sign Up for Features Galore</h2>
+            <p>Sign in to access tons of features. Click the hearts to save songs. Drag and drop songs on your
+              Favorites page
+              to create the perfect playlist. View your play history. Customize your account in the settings section.
+              All
+              of these features were made to help you enjoy your music! Let's start the party!</p>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openLogin()" icon-start>
+              <ion-icon name="log-in"></ion-icon>Sign Up for FREE
+            </button>
+          </div>
+          <div class="intro-text-container" *ngIf="isUser">
+            <h2>As a Member, You Get More</h2>
+            <p>Now that you have an account, you can access
+              advanced features such as saving your Favorites and Play History. Connect to other sites for advanced
+              features such as syncing your favorites to your Spotify and LastFM account.</p>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openSettings()" icon-start>
+              <ion-icon name="settings"></ion-icon>Manage Settings
+            </button>
+          </div>
+        </div>
+      </ion-slide>
+      <ion-slide>
+        <div class="intro">
+          <div class="intro-text-container">
+            <h2>Looking for Something?</h2>
+            <p>Try our instant search feature if you are looking for something specific. Are you a power user? You can
+              search
+              through Music Blobs right from your address bar. Type in "musicblobs.com", press Tab and you can search
+              through
+              the site right from your address bar!</p>
+            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick [throttleTime]="100" [preventDefault]="true" [stopPropagation]="true" [preventDefault]="true" [stopPropagation]="true" (debounceClick)="openSearch()" icon-start>
+              <ion-icon name="search"></ion-icon>Try the Search Feature
+            </button>
+          </div>
+        </div>
+      </ion-slide>
+    </ion-slides>
+    <ion-icon *ngIf="!slides.isEnd()" class="slider-nav-arrow slider-nav-arrow-right" name="arrow-dropright" [throttleTime]="100" appDebounceClick (debounceClick)="nextSlide()"></ion-icon>
+  </div>
+  <ion-segment id="inner-segment" [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
+    <ion-segment-button value="latest" appDebounceClick [disableHaptic]="lastSeg === 'latest'" (debounceClick)="lastSeg = 'latest';" tappable ripple-effect>
+      <button class="border-right" ion-item>
+        Latest
+      </button>
+    </ion-segment-button>
+    <ion-segment-button value="popular" appDebounceClick [disableHaptic]="lastSeg === 'popular'" (debounceClick)="lastSeg = 'popular';" tappable ripple-effect>
+      <button class="border-right" ion-item>Popular</button>
+    </ion-segment-button>
+    <ion-segment-button value="sort" appDebounceClick (debounceClick)="lastSeg = 'sort'; openSortBy()" tappable ripple-effect>
+      <button ion-item class="hide-mobile-segment">Sort{{ getSortBy() }}
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+      <button ion-item class="mobile-only-segment">Sort
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+    </ion-segment-button>
+  </ion-segment>
+  <div id="home-loading-table" class="animated fadeIn" *ngIf="tracks.length === 0">
+    <div class="middle full-width animated loader" text-center>
+      <ion-spinner class="eighty" name="dots"></ion-spinner>
+      <h6 class="waiting-text" [class.show-load-step]="loadStep === 0">&nbsp;</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 1">Hold on... This is taking
+        awhile.</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 2">Calling in the calvary</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 3">Sometimes it takes awhile...</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep > 3">Slow internet connection? Try
+        reloading the app.</h6>
+    </div>
+  </div>
+  <div class="white-panel" itemprop="mainContentOfPage">
+    <div class="top-level virt-scroll" #virtualCanvas (window:resize)="windowResize()">
+      <ion-list class="song-ion-list">
+        <ion-item-sliding #slidingItem *ngFor="let track of tracksProd | shuffle: [shuffle, pageInitTime]; let i = index;">
+          <ion-item class="song-ion-item">
+            <song #song class="full-width" [trackInfo]="track" [songIndex]="i" appDebounceClick [stopPropagation]="true" (debounceClick)="playTrack(track, i);"
+              (swipeLeft)="emulateSwipeLeft(slidingItem)" (swipeRight)="emulateSwipeRight(slidingItem)"></song>
+          </ion-item>
+          <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="right">
+            <button class="swipe-favorite btn-swipe" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
+              <ion-icon name="heart"></ion-icon>{{ song.isFavorite ? 'Remove' : 'Favorite' }}
+            </button>
+            <button class="swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
+              <ion-icon name="share"></ion-icon>Share
+            </button>
+          </ion-item-options>
+          <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="left">
+            <button class="swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
+              <ion-icon name="list"></ion-icon>Meta
+            </button>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-list>
+    </div>
+  </div>
+  <ion-infinite-scroll [ngSwitch]="endOfList" (ionInfinite)="doInfinite($event)">
+    <music-list-footer *ngSwitchCase="true"></music-list-footer>
+    <ion-infinite-scroll-content *ngSwitchCase="false" loadingSpinner="dots" loadingText="Grabbing more music...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

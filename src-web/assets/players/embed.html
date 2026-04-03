@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>MusicBlobs Embeddable Audio Player (Single Track)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" integrity="sha256-GSio8qamaXapM8Fq9JYdGNTvk/dgs+cMLgPeevOYEx0="
+    crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,700i" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-polyfill/6.26.0/polyfill.min.js" integrity="sha256-WRc/eG3R84AverJv0zmqxAmdwQxstUpqkiE+avJ3WSo="
+    crossorigin="anonymous"></script>
+  <script>
+    var supportsWebp = function () {
+      var _ref = _asyncToGenerator( /*#__PURE__*/ regeneratorRuntime.mark(function _callee() {
+        var webpData, blob;
+        return regeneratorRuntime.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                if (self.createImageBitmap) {
+                  _context.next = 2;
+                  break;
+                }
+
+                return _context.abrupt("return", false);
+
+              case 2:
+                webpData = "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=";
+                _context.next = 5;
+                return fetch(webpData).then(function (r) {
+                  return r.blob();
+                });
+
+              case 5:
+                blob = _context.sent;
+                return _context.abrupt("return", createImageBitmap(blob).then(function () {
+                  return true;
+                }, function () {
+                  return false;
+                }));
+
+              case 7:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee, this);
+      }));
+
+      return function supportsWebp() {
+        return _ref.apply(this, arguments);
+      };
+    }();
+
+    function _asyncToGenerator(fn) {
+      return function () {
+        var gen = fn.apply(this, arguments);
+        return new Promise(function (resolve, reject) {
+          function step(key, arg) {
+            try {
+              var info = gen[key](arg);
+              var value = info.value;
+            } catch (error) {
+              reject(error);
+              return;
+            }
+            if (info.done) {
+              resolve(value);
+            } else {
+              return Promise.resolve(value).then(function (value) {
+                step("next", value);
+              }, function (err) {
+                step("throw", err);
+              });
+            }
+          }
+          return step("next");
+        });
+      };
+    }
+
+    _asyncToGenerator( /*#__PURE__*/ regeneratorRuntime.mark(function _callee2() {
+      return regeneratorRuntime.wrap(function _callee2$(_context2) {
+        while (1) {
+          switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return supportsWebp();
+
+            case 2:
+              if (!_context2.sent) {
+                _context2.next = 6;
+                break;
+              }
+
+              window.webpSupported = true;
+              _context2.next = 7;
+              break;
+
+            case 6:
+              window.webpSupported = false;
+
+            case 7:
+            case "end":
+              return _context2.stop();
+          }
+        }
+      }, _callee2, undefined);
+    }))();
+
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/amplitudejs/3.3.0/amplitude.min.js" integrity="sha256-cweeC1HXHeHg4lyBG924gbBJacR1wlJ5Mi1R8ntm4cQ="
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js" integrity="sha256-mRYlCu5EG+ouD07WxLF8v4ZAZYCA6WrmdIXyn1Bv9Vk="
+    crossorigin="anonymous"></script>
+  <style>
+    div.control-container {
+      margin-top: 10px;
+      padding-bottom: 10px
+    }
+
+    div.meta-container span.song-name {
+      line-height: 1.08;
+      padding-right: 4px;
+    }
+
+    div.meta-container span.song-artist {
+      padding-right: 5px;
+      line-height: 1.08;
+      padding-top: 5px;
+    }
+
+    div.control-container div.amplitude-play-pause {
+      width: 74px;
+      height: 74px;
+      cursor: pointer;
+      float: left;
+      margin-left: 10px
+    }
+
+    div.control-container div.amplitude-play-pause.amplitude-paused {
+      background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNzVweCIgaGVpZ2h0PSI3NXB4IiB2aWV3Qm94PSIwIDAgNzUgNzUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDQ3LjEgKDQ1NDIyKSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5PdmFsPC90aXRsZT4KICAgIDxkZXNjPkNyZWF0ZWQgd2l0aCBTa2V0Y2guPC9kZXNjPgogICAgPGRlZnM+PC9kZWZzPgogICAgPGcgaWQ9IjA1LjAyLjAwLUV4YW1wbGUtU2luZ2xlU29uZyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkhEXzA1LjAyLjAwLUV4YW1wbGUtU2luZ2xlU29uZyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUxMC4wMDAwMDAsIC01OTQuMDAwMDAwKSI+CiAgICAgICAgICAgIDxnIGlkPSJCb2R5IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMS4wMDAwMDAsIDE4MC4wMDAwMDApIj4KICAgICAgICAgICAgICAgIDxnIGlkPSJDb250ZW50Ij4KICAgICAgICAgICAgICAgICAgICA8ZyBpZD0iRXhhbXBsZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE4LjAwMDAwMCwgMjAuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICAgICAgICAgIDxnIGlkPSJQbGF5ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0OC4wMDAwMDAsIDk1LjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPGcgaWQ9IkJvdHRvbSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMDAwMDAsIDI4NS4wMDAwMDApIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZyBpZD0iUGxheS9QYXVzZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQuMDAwMDAwLCAxNS4wMDAwMDApIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGcgaWQ9Ikdyb3VwIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxnIGlkPSJHcm91cC0zIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZyBpZD0iT3ZhbCI+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxjaXJjbGUgc3Ryb2tlPSIjNDI0MzVGIiBzdHJva2Utd2lkdGg9IjEiIGN4PSIzNi41IiBjeT0iMzYuNSIgcj0iMzYuNSI+PC9jaXJjbGU+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik00Ny42MjUsMzUuODAyNTIwOSBMMjcuNjQ2LDIzLjQyNTUyMDkgQzI2LjE4OSwyMi40NzM1MjA5IDI1LDIzLjE3MjUyMDkgMjUsMjQuOTg3NTIwOSBMMjUsNDkuMDEwNTIwOSBDMjUsNTAuODIyNTIwOSAyNi4xODgsNTEuNTI4NTIwOSAyNy42NDYsNTAuNTcyNTIwOSBMNDcuNjI1LDM4LjE5NzUyMDkgQzQ3LjYyNSwzOC4xOTc1MjA5IDQ4LjMzNiwzNy42OTc1MjA5IDQ4LjMzNiwzNy4wMDA1MjA5IEM0OC4zMzYsMzYuMzAxNTIwOSA0Ny42MjUsMzUuODAyNTIwOSA0Ny42MjUsMzUuODAyNTIwOSBaIiBpZD0iU2hhcGUiIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgPC9nPgogICAgICAgIDwvZz4KICAgIDwvZz4KPC9zdmc+);
+      background-size: cover
+    }
+
+    div.control-container div.amplitude-play-pause.amplitude-playing {
+      background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNzVweCIgaGVpZ2h0PSI3NXB4IiB2aWV3Qm94PSIwIDAgNzUgNzUiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDQ3LjEgKDQ1NDIyKSAtIGh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaCAtLT4KICAgIDx0aXRsZT5Hcm91cDwvdGl0bGU+CiAgICA8ZGVzYz5DcmVhdGVkIHdpdGggU2tldGNoLjwvZGVzYz4KICAgIDxkZWZzPjwvZGVmcz4KICAgIDxnIGlkPSIwNS4wMi4wMC1FeGFtcGxlLVNpbmdsZVNvbmciIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJIRF8wNS4wMi4wMC1FeGFtcGxlLVNpbmdsZVNvbmciIHRyYW5zZm9ybT0idHJhbnNsYXRlKC01MzcuMDAwMDAwLCAtNTc0LjAwMDAwMCkiPgogICAgICAgICAgICA8ZyBpZD0iQm9keSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDguMDAwMDAwLCAxODAuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iQ29udGVudCI+CiAgICAgICAgICAgICAgICAgICAgPGcgaWQ9IkV4YW1wbGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMxOC4wMDAwMDAsIDAuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICAgICAgICAgIDxnIGlkPSJQbGF5ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0OC4wMDAwMDAsIDk1LjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPGcgaWQ9IkJvdHRvbSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMDAwMDAsIDI4NS4wMDAwMDApIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8ZyBpZD0iUGxheS9QYXVzZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQuMDAwMDAwLCAxNS4wMDAwMDApIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPGcgaWQ9Ikdyb3VwIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxjaXJjbGUgaWQ9Ik92YWwiIHN0cm9rZT0iIzQyNDM1RiIgY3g9IjM2LjUiIGN5PSIzNi41IiByPSIzNi41Ij48L2NpcmNsZT4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0zMC41MjEsMjMgTDI2LjE5MywyMyBDMjQuOTgyLDIzIDI0LDIzLjk4IDI0LDI1LjIwMSBMMjQsNDguNzkzIEMyNCw1MC4wMTQgMjQuOTgyLDUxIDI2LjE5Myw1MSBMMzAuNTIxLDUxIEMzMS43MzIsNTEgMzIuNzA5LDUwLjAxNCAzMi43MDksNDguNzkzIEwzMi43MDksMjUuMjAxIEMzMi43MDksMjMuOTg1IDMxLjczMiwyMyAzMC41MjEsMjMgWiIgaWQ9IlNoYXBlIiBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9Im5vbnplcm8iPjwvcGF0aD4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik00Ni45MDgsMjMgTDQyLjU3OCwyMyBDNDEuMzY5LDIzIDQwLjM5LDIzLjk4IDQwLjM5LDI1LjIwMSBMNDAuMzksNDguNzkzIEM0MC4zOSw1MC4wMTQgNDEuMzY5LDUxIDQyLjU3OCw1MSBMNDYuOTA4LDUxIEM0OC4xMjEsNTEgNDkuMDk2LDUwLjAxNCA0OS4wOTYsNDguNzkzIEw0OS4wOTYsMjUuMjAxIEM0OS4xMDQsMjMuOTg1IDQ4LjEyMSwyMyA0Ni45MDgsMjMgWiIgaWQ9IlNoYXBlIiBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9Im5vbnplcm8iPjwvcGF0aD4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgPC9nPgogICAgICAgIDwvZz4KICAgIDwvZz4KPC9zdmc+);
+      background-size: cover
+    }
+
+    div.control-container div.meta-container {
+      float: left;
+      width: calc(100% - 84px);
+      text-align: center;
+      color: #fff;
+      margin-top: 10px
+    }
+
+    div.control-container div.meta-container span[amplitude-song-info=name] {
+      font-family: "Montserrat", sans-serif;
+      font-size: 18px;
+      color: #fff;
+      display: block
+    }
+
+    div.control-container div.meta-container span[amplitude-song-info=artist] {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 100;
+      font-size: 14px;
+      color: #fff;
+      display: block
+    }
+
+    div.control-container:after {
+      content: "";
+      display: table;
+      clear: both
+    }
+
+    @media screen and (max-width:39.9375em) {
+      div.control-container div.amplitude-play-pause {
+        background-size: cover;
+        width: 64px;
+        height: 64px
+      }
+      div.control-container div.meta-container {
+        width: calc(100% - 74px)
+      }
+    }
+
+    div.time-container {
+      opacity: .5;
+      font-family: 'Montserrat';
+      font-weight: 100;
+      font-size: 12px;
+      color: #fff;
+      height: 15px
+    }
+
+    div.time-container span.current-time {
+      float: left;
+      margin-left: 5px
+    }
+
+    div.time-container span.duration {
+      float: right;
+      margin-right: 5px
+    }
+
+    div.time-container span.amplitude-current-minutes, div.time-container span.amplitude-duration-minutes {
+      margin-right: 4px;
+    }
+
+    progress.amplitude-song-played-progress {
+      background-color: #313252;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      display: block;
+      cursor: pointer;
+      border: none
+    }
+
+    progress.amplitude-song-played-progress:not([value]) {
+      background-color: #313252
+    }
+
+    progress[value]::-webkit-progress-bar {
+      background-color: #313252
+    }
+
+    progress[value]::-moz-progress-bar {
+      background-color: #00a0ff
+    }
+
+    progress[value]::-webkit-progress-value {
+      background-color: #00a0ff
+    }
+
+    div.bottom-container {
+      background-color: #202136;
+      border-bottom-right-radius: 10px;
+      border-bottom-left-radius: 10px
+    }
+
+    div#single-song-player {
+      border-radius: 10px;
+      margin: 0 auto;
+      box-shadow: 0 2px 4px 0 rgba(0, 0, 0, .5);
+      width: 100%;
+      max-width: 460px
+    }
+
+    div#single-song-player img[amplitude-song-info=cover_art_url] {
+      width: 100%;
+      border-top-right-radius: 10px;
+      border-top-left-radius: 10px
+    }
+
+  </style>
+</head>
+
+<body style="background-color:transparent;">
+  <div class="grid-x grid-padding-x">
+    <div class="large-12 medium-12 small-12 cell">
+      <div id="single-song-player">
+        <img amplitude-song-info="cover_art_url" amplitude-main-song-info="true" onerror="this.onerror=null;this.src='https://musicblobs.com/assets/images/default-square.jpg';"
+        />
+        <div class="bottom-container">
+          <progress class="amplitude-song-played-progress" amplitude-main-song-played-progress="true" id="song-played-progress"></progress>
+
+          <div class="time-container">
+            <span class="current-time">
+              <span class="amplitude-current-minutes" amplitude-main-current-minutes="true"></span>:
+              <span class="amplitude-current-seconds" amplitude-main-current-seconds="true"></span>
+            </span>
+            <span class="duration">
+              <span class="amplitude-duration-minutes" amplitude-main-duration-minutes="true"></span>:
+              <span class="amplitude-duration-seconds" amplitude-main-duration-seconds="true"></span>
+            </span>
+          </div>
+
+          <div class="control-container">
+            <div class="amplitude-play-pause" amplitude-main-play-pause="true" id="play-pause"></div>
+            <div class="meta-container">
+              <span amplitude-song-info="name" amplitude-main-song-info="true" class="song-name"></span>
+              <span amplitude-song-info="artist" amplitude-main-song-info="true" class="song-artist"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript">
+    var url = new URL(window.location.href);
+    var name = url.searchParams.get("title");
+    if (name == 'null' || name == null) {
+      name = 'Unknown Track';
+    }
+    var artist = url.searchParams.get("artist");
+    if (artist == 'null' || artist == null) {
+      artist = '';
+    }
+    var id = url.searchParams.get("id");
+    var audio;
+    var art;
+    if (id == 'null' || id == null) {
+      audio = 'https://musicblobs.com/assets/audio/default.mp3';
+      art = 'https://musicblobs.com/assets/images/default-square.jpg';
+    } else {
+      id = id;
+    }
+    var imageExtension = window.supportsWebp ? 'webp' : 'jpg';
+    Amplitude.init({
+      "bindings": {
+        37: 'prev',
+        39: 'next',
+        32: 'play_pause'
+      },
+      "songs": [{
+        "name": name,
+        "artist": artist,
+        "url": audio ? audio : "https://audio.musicblobs.com/" + id + ".mp3",
+        "cover_art_url": art ? art : "https://" + (imageExtension === 'jpg' ? "hd-art" : "hd-art-webp") +
+          ".musicblobs.com/" + id + "." +
+          imageExtension + "?v=" + new Date().getTime()
+      }]
+    });
+    window.onkeydown = function (e) {
+      return !(e.keyCode == 32);
+    };
+    document.getElementById('song-played-progress').addEventListener('click', function (e) {
+      var offset = this.getBoundingClientRect();
+      var x = e.pageX - offset.left;
+
+      Amplitude.setSongPlayedPercentage((parseFloat(x) / parseFloat(this.offsetWidth)) * 100);
+    });
+
+  </script>
+</body>
+
+</html>

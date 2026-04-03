@@ -1,0 +1,1875 @@
+// http://ionicframework.com/docs/theming/
+@import "../assets/css/animate.min";
+@import "../assets/css/croppie";
+
+//@import "../assets/css/ripple.min";
+// App Global Sass
+// --------------------------------------------------
+// Put style rules here that you want to apply globally. These
+// styles are for the entire app and not just one component.
+// Additionally, this file can be also used as an entry point
+// to import other Sass files to be included in the output CSS.
+//
+// Shared Sass variables, which can be used to adjust Ionic's
+// default Sass variables, belong in "theme/variables.scss".
+//
+// To declare rules for a specific mode, create a child rule
+// for the .md, .ios, or .wp mode classes. The mode class is
+// automatically applied to the <body> element in the app.
+/* montserrat-regular - latin */
+#cast.connected .nav-button-text {
+  color: white;
+}
+.alert-md .alert-message {
+  max-height: 259px;
+}
+.copyright-year-bold {
+  font-weight: bold;
+}
+
+#email-login-x ion-icon {
+  position: absolute;
+  font-size: 5rem;
+  right: -10px;
+  top: -14px;
+  color: #62D6B8;
+  z-index: 9999;
+  cursor: pointer;
+  transition: all 0.333s ease-in-out;
+}
+
+#email-login-x ion-icon:hover {
+  color: darken(#62D6B8, 10%);
+}
+
+#email-login-x ion-icon:active {
+  color: darken(#62D6B8, 20%);
+}
+
+#email-login-body {
+  overflow-y: scroll;
+}
+
+.player-click-mask {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  cursor: pointer;
+}
+
+.underline-hover {
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-transform: perspective(1px) translateZ(0);
+  transform: perspective(1px) translateZ(0);
+  position: relative;
+  top: -1px;
+  position: relative;
+  overflow: hidden;
+  color: color($colors, primary);
+  transition: all 0.333s ease-in-out;
+}
+
+.href-injector {
+  text-decoration: none;
+}
+
+.underline-hover:hover {
+  opacity: 0.8;
+}
+
+.underline-hover:active {
+  opacity: 0.69;
+}
+
+.underline-hover:hover:before,
+.underline-hover:focus:before,
+.underline-hover:active:before {
+  left: 0;
+  right: 0;
+}
+
+.underline-hover:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 51%;
+  right: 51%;
+  bottom: 0;
+  background: color($colors, primary);
+  height: 2px;
+  -webkit-transition-property: left, right;
+  transition-property: left, right;
+  -webkit-transition-duration: 0.3s;
+  transition-duration: 0.3s;
+  -webkit-transition-timing-function: ease-out;
+  transition-timing-function: ease-out;
+}
+
+.side-menu-copy {
+  text-align: center;
+}
+
+/* in-flight clone */
+.gu-mirror {
+  position: fixed !important;
+  transform: translateZ(0);
+  margin: 0 !important;
+  z-index: 9999 !important;
+  opacity: 0.8;
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+  filter: alpha(opacity=80);
+  pointer-events: none;
+}
+
+/* high-performance display:none; helper */
+.gu-hide {
+  left: -9999px !important;
+}
+
+/* added to mirrorContainer (default = body) while dragging */
+.gu-unselectable {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* added to the source element while its mirror is dragged */
+.gu-transit {
+  opacity: 0.2;
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=20)";
+  filter: alpha(opacity=20);
+}
+
+#mobile-app-banner {
+  position: fixed;
+  transform: translateZ(0);
+  height: 84px;
+  width: 100%;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  background-color: black;
+  border-bottom: 4px solid color($colors, primary);
+  transition: all 0.333s ease-in-out;
+  transform: translateY(-84px);
+}
+
+#page-title-background,
+.page-title,
+.bottom-widget {
+  background: linear-gradient(to top right, rgba(42, 58, 79, 1) 0%, rgba(12, 28, 49, 1) 100%) !important;
+}
+
+a {
+  color: #39AD8F;
+  transition: all 0.333s ease-in-out;
+}
+
+.toast-wrapper {
+  transition: all 0.333s ease-in-out;
+}
+
+iframe[title="recaptcha challenge"] {
+  position: fixed !important;
+  transform: translateZ(0);
+  top: 10px !important;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+a:active {
+  opacity: 0.69;
+}
+
+.bottom-widget a {
+  color: color($colors, primary) !important;
+}
+
+#mobile-app-banner.swoop-in {
+  transform: translateY(0px);
+}
+
+ion-split-pane {
+  transition: all 0.333s ease-in-out;
+}
+
+ion-split-pane.swoop-in {
+  transform: translateY(84px);
+}
+
+#mobile-app-banner-x>ion-icon {
+  font-size: 40px;
+  color: white;
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  cursor: pointer;
+  transition: all 0.333s ease-in-out;
+}
+
+#mobile-app-banner-x>ion-icon:hover {
+  opacity: 0.8;
+}
+
+#mobile-app-banner-x>ion-icon:active {
+  opacity: 0.7;
+}
+
+#mobile-app-banner-thumb {
+  height: 80px;
+  width: 80px;
+  padding: 6px;
+  position: absolute;
+  left: 64px;
+
+  img {
+    height: 100%;
+    width: 100%;
+  }
+}
+
+#mobile-app-banner-get {
+  position: absolute;
+  right: 24px;
+  top: 18px;
+
+  .button {
+    margin: 0;
+    font-size: 2.1rem;
+    height: 4.4rem;
+
+    .button-inner {
+      font-weight: 700;
+    }
+  }
+}
+
+#mobile-app-banner-meta {
+  position: absolute;
+  height: 80px;
+  left: 150px;
+  display: table;
+}
+
+#mobile-app-banner-meta-cell {
+  display: table-cell;
+  vertical-align: middle;
+
+  h6,
+  p {
+    color: white;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  h6 {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 500px) {
+  #mobile-app-banner-x>ion-icon {
+    font-size: 32px;
+    left: 10px;
+    top: 24px;
+  }
+
+  #mobile-app-banner-meta-cell {
+    h6 {
+      font-size: 1.8rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
+  }
+
+  #mobile-app-banner-thumb {
+    height: 70px;
+    width: 70px;
+    padding: 6px;
+    position: absolute;
+    left: 32px;
+    top: 5px;
+
+    img {
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+  #mobile-app-banner-meta {
+    position: absolute;
+    height: 80px;
+    left: 108px;
+    display: table;
+  }
+
+  #mobile-app-banner-get {
+    position: absolute;
+    right: 10px;
+    top: 18px;
+
+    .button {
+      margin: 0;
+      font-size: 1.67rem;
+      height: 4.4rem;
+
+      .button-inner {
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  #mobile-app-banner-x>ion-icon {
+    font-size: 26px;
+    left: 10px;
+    top: 26px;
+  }
+
+  #mobile-app-banner-meta-cell {
+    h6 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+  }
+
+  #mobile-app-banner-thumb {
+    height: 60px;
+    width: 60px;
+    padding: 6px;
+    position: absolute;
+    left: 26px;
+    top: 10px;
+
+    img {
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+  #mobile-app-banner-meta {
+    position: absolute;
+    height: 80px;
+    left: 85px;
+    display: table;
+  }
+
+  #mobile-app-banner-get {
+    position: absolute;
+    right: 10px;
+    top: 25px;
+
+    .button {
+      margin: 0;
+      font-size: 1.1rem;
+      height: 3rem;
+
+      .button-inner {
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.searchbar-clear-icon {
+  background-color: white !important;
+}
+
+ion-footer {
+  opacity: 0;
+  transition: all 0.333s ease-in-out;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/fonts/montserrat-v10-latin-regular.eot");
+  /* IE9 Compat Modes */
+  src: local("Montserrat Regular"), local("Montserrat-Regular"), url("../assets/fonts/montserrat-v10-latin-regular.eot?#iefix") format("embedded-opentype"),
+    /* IE6-IE8 */
+    url("../assets/fonts/montserrat-v10-latin-regular.woff2") format("woff2"),
+    /* Super Modern Browsers */
+    url("../assets/fonts/montserrat-v10-latin-regular.woff") format("woff"),
+    /* Modern Browsers */
+    url("../assets/fonts/montserrat-v10-latin-regular.ttf") format("truetype"),
+    /* Safari, Android, iOS */
+    url("../assets/fonts/montserrat-v10-latin-regular.svg#Montserrat") format("svg");
+  /* Legacy iOS */
+}
+
+/* montserrat-700 - latin */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../assets/fonts/montserrat-v10-latin-700.eot");
+  /* IE9 Compat Modes */
+  src: local("Montserrat Bold"), local("Montserrat-Bold"), url("../assets/fonts/montserrat-v10-latin-700.eot?#iefix") format("embedded-opentype"),
+    /* IE6-IE8 */
+    url("../assets/fonts/montserrat-v10-latin-700.woff2") format("woff2"),
+    /* Super Modern Browsers */
+    url("../assets/fonts/montserrat-v10-latin-700.woff") format("woff"),
+    /* Modern Browsers */
+    url("../assets/fonts/montserrat-v10-latin-700.ttf") format("truetype"),
+    /* Safari, Android, iOS */
+    url("../assets/fonts/montserrat-v10-latin-700.svg#Montserrat") format("svg");
+  /* Legacy iOS */
+}
+
+.list-icon {
+  font-size: 3.2rem !important;
+}
+
+#menu-id {
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.74rem;
+}
+
+song {
+  position: relative;
+}
+
+ion-infinite-scroll {
+  overflow: hidden;
+}
+
+song .button-effect {
+  visibility: hidden !important;
+}
+
+.disable-ripple song .button-effect {
+  visibility: visible !important;
+}
+
+.close-channels-button {
+  width: 56px;
+  height: 56px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+}
+
+ion-menu .toolbar-title-md {
+  text-shadow: 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+ion-menu .toolbar-content {
+  height: 56px;
+  top: 0;
+}
+
+.material-ink {
+  background-color: #203045 !important;
+}
+
+.sticky {
+  position: sticky;
+}
+
+.fixed {
+  position: fixed;
+  transform: translateZ(0);
+}
+
+ion-menu ion-title {
+  height: 56px !important;
+  top: 0;
+}
+
+.audio-progress-toggle {
+  text-shadow: 1px 1px rgba(0, 0, 0, 0.14) !important;
+}
+
+music-list-footer,
+history-filter-footer,
+dashboard-footer {
+  min-height: 150px !important;
+  height: 150px !important;
+}
+
+dashboard-footer {
+  min-height: 154px !important;
+  height: 154px !important;
+}
+
+ion-infinite-scroll {
+  min-height: 154px !important;
+  height: 154px !important;
+
+  .placeholder {
+    display: none;
+  }
+}
+
+.full-height {
+  min-height: 100vh !important;
+}
+
+.bottom-level {
+  pointer-events: none;
+}
+
+ion-infinite-scroll {
+  border-top: 4px solid color($colors, primary);
+
+  .infinite-loading-spinner .spinner-dots circle {
+    fill: white;
+  }
+}
+
+.no-margin-bottom {
+  margin-bottom: 0;
+}
+
+.split-pane-side {
+  border-right: 0 !important;
+}
+
+.side-menu-footer {
+  border-top: 4px solid color($colors, primary);
+  border-bottom: 4px solid color($colors, primary);
+  background: white;
+  background-image: radial-gradient(color($colors, secondary), rgba(32, 48, 69, 0.91));
+
+  small {
+    color: white;
+    font-weight: 700;
+  }
+
+  a {
+    text-decoration: none;
+    font-weight: 700;
+    color: color($colors, primary);
+  }
+}
+
+.round-lists ion-list>ion-item:first-child {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.round-lists ion-list>ion-item:last-child {
+  border-bottom-right-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.waiting-text,
+.infinite-loading-text {
+  font-weight: 700;
+  color: color($colors, secondary);
+}
+
+.infinite-loading-text {
+  color: white;
+  font-size: 1.69rem;
+  margin-top: -14px;
+}
+
+.eighty,
+ion-spinner {
+  width: 80px;
+  height: 80px;
+}
+
+#inner-segment {
+  position: relative;
+}
+
+.song-heart,
+.sidemenu-channel-title,
+#music-card,
+.time-container,
+.action-sheet-container,
+.action-sheet-container .button-inner {
+  text-shadow: 1px 1px rgba(0, 0, 0, 0.14);
+}
+
+.white-icon {
+  color: white;
+}
+
+.card-button-hover button {
+  transition: all 0.333s ease-in-out;
+}
+
+.card-button-hover button:hover {
+  background-color: #f5f5f5;
+}
+
+.card-button-hover button:active {
+  background-color: #f1f1f1;
+}
+
+.btn-spotify {
+  transition: all 0.333s ease-in-out;
+  background-color: #1DB954;
+
+  .ion-md-musical-notes:before {
+    content: url("/assets/icon/spotify.svg");
+    height: 21px;
+    width: 21px;
+  }
+}
+
+.btn-spotify:hover {
+  background-color: darken(#1DB954, 10%) !important;
+}
+
+.btn-spotify:active {
+  background-color: darken(#1DB954, 20%) !important;
+}
+
+.btn-youtube {
+  transition: all 0.333s ease-in-out;
+  background-color: #ff0000;
+}
+
+.btn-youtube:hover {
+  background-color: darken(#ff0000, 10%) !important;
+}
+
+.btn-youtube:active {
+  background-color: darken(#ff0000, 20%) !important;
+}
+
+.btn-soundcloud {
+  transition: all 0.333s ease-in-out;
+  background-color: #ff7700;
+}
+
+.btn-soundcloud:hover {
+  background-color: darken(#ff7700, 10%) !important;
+}
+
+.btn-soundcloud:active {
+  background-color: darken(#ff7700, 20%) !important
+}
+
+.btn-soundcloud .ion-md-musical-notes:before {
+  content: url("/assets/icon/soundcloud.svg");
+  width: 21px;
+}
+
+.btn-itunes {
+  transition: all 0.333s ease-in-out;
+  background-color: #7572ff;
+}
+
+.btn-itunes:hover {
+  background-color: darken(#7572ff, 10%) !important;
+}
+
+.btn-itunes:active {
+  background-color: darken(#7572ff, 20%) !important;
+}
+
+.btn-itunes .ion-md-musical-notes:before {
+  content: url("/assets/icon/itunes.svg");
+  width: 21px;
+}
+
+.btn-deezer {
+  transition: all 0.333s ease-in-out;
+  background-color: #00c7f2;
+  color: white;
+}
+
+.btn-deezer:hover {
+  background-color: darken(#00c7f2, 10%) !important;
+}
+
+.btn-deezer:active {
+  background-color: darken(#00c7f2, 20%) !important;
+}
+
+.facebook-share,
+.btn-facebook {
+  transition: all 0.333s ease-in-out;
+  background-color: color($social, facebook) !important;
+}
+
+.facebook-share:hover,
+.btn-facebook:hover {
+  background-color: darken(color($social, facebook), 10%) !important;
+}
+
+.facebook-share:active,
+.btn-facebook:active {
+  background-color: darken(color($social, facebook), 20%) !important;
+}
+
+.twitter-share,
+.btn-twitter {
+  transition: all 0.333s ease-in-out;
+  background-color: color($social, twitter) !important;
+}
+
+.twitter-share:hover,
+.btn-twitter:hover {
+  background-color: darken(color($social, twitter), 10%) !important;
+}
+
+.twitter-share:active,
+.btn-twitter:active {
+  background-color: darken(color($social, twitter), 20%) !important;
+}
+
+.btn-lastfm {
+  transition: all 0.333s ease-in-out;
+  background-color: #d51007;
+
+  .ion-md-musical-notes:before {
+    content: url("/assets/icon/lastfm.svg");
+    width: 21px;
+  }
+}
+
+.original-link.is-soundcloud {
+  background-color: #ff7700;
+}
+
+.original-link.is-soundcloud:active {
+  background-color: darken(#ff7700, 10%);
+}
+
+.original-link.is-soundcloud .ion-md-link:before {
+  content: url("/assets/icon/soundcloud.svg");
+  width: 21px;
+}
+
+.youtube-fab-link {
+  background-color: #ff0000;
+  color: white;
+}
+
+.youtube-fab-link:active {
+  background-color: darken(#ff0000, 10%);
+}
+
+.spotify-fab-link {
+  background-color: #84bd00;
+}
+
+.spotify-fab-link:active {
+  background-color: darken(#84bd00, 10%);
+}
+
+.spotify-fab-link .ion-md-link:before {
+  content: url("/assets/icon/spotify.svg");
+  width: 21px;
+  position: relative;
+  bottom: -1px;
+  left: -1px;
+}
+
+.itunes-fab-link {
+  background-color: #7572ff;
+}
+
+.itunes-fab-link:active {
+  background-color: darken(#7572ff, 10%);
+}
+
+.itunes-fab-link .ion-md-link:before {
+  content: url("/assets/icon/itunes.svg");
+  width: 21px;
+}
+
+.deezer-fab-link {
+  color: white;
+  background-color: #00c7f2;
+}
+
+.deezer-fab-link:active {
+  background-color: darken(#00c7f2, 10%);
+}
+
+.btn-lastfm:hover {
+  background-color: darken(#d51007, 10%) !important;
+}
+
+.btn-lastfm:active {
+  background-color: darken(#d51007, 20%) !important;
+}
+
+.google-plus-share,
+.btn-googleplus {
+  transition: all 0.333s ease-in-out;
+  background-color: color($social, googleplus) !important;
+}
+
+.google-plus-share:hover,
+.btn-googleplus:hover {
+  background-color: darken(color($social, googleplus), 10%) !important;
+}
+
+.google-plus-share:active,
+.btn-googleplus:active {
+  background-color: darken(color($social, googleplus), 20%) !important;
+}
+
+.btn-pinterest {
+  transition: all 0.333s ease-in-out;
+  background-color: color($social, pinterest) !important;
+}
+
+.btn-pinterest:hover {
+  background-color: darken(color($social, pinterest), 10%) !important;
+}
+
+.btn-pinterest:active {
+  background-color: darken(color($social, pinterest), 20%) !important;
+}
+
+.btn-tumblr {
+  transition: all 0.333s ease-in-out;
+  background-color: color($social, tumblr);
+}
+
+.btn-tumblr:hover {
+  background-color: darken(color($social, tumblr), 10%) !important;
+}
+
+.btn-tumblr:active {
+  background-color: darken(color($social, tumblr), 20%) !important;
+}
+
+.btn-reddit {
+  transition: all 0.333s ease-in-out;
+  background-color: color($colors, primary);
+}
+
+.btn-reddit:hover {
+  background-color: darken(color($colors, primary), 10%) !important;
+}
+
+.btn-reddit:active {
+  background-color: darken(color($colors, primary), 20%) !important;
+}
+
+.btn-phone {
+  transition: all 0.333s ease-in-out;
+  background-color: #4a8bfc;
+}
+
+.btn-phone:hover {
+  background-color: darken(#4a8bfc, 10%) !important;
+}
+
+.btn-phone:active {
+  background-color: darken(#4a8bfc, 20%) !important;
+}
+
+.btn-email,
+.btn-regular {
+  transition: all 0.333s ease-in-out;
+  background-color: color($colors, primary);
+}
+
+.btn-email:hover,
+.btn-regular:hover {
+  background-color: darken(color($colors, primary), 10%) !important;
+}
+
+.btn-email:active,
+.btn-regular:active {
+  background-color: darken(color($colors, primary), 20%) !important;
+}
+
+.btn-blue-hue {
+  transition: all 0.333s ease-in-out;
+  background-color: #55acee;
+}
+
+.btn-blue-hue:hover {
+  background-color: darken(#55acee, 10%) !important;
+}
+
+.btn-blue-hue:active {
+  background-color: darken(#55acee, 20%) !important;
+}
+
+.btn-dark-blue-hue {
+  transition: all 0.333s ease-in-out;
+  background-color: #4a8bfc;
+}
+
+.btn-dark-blue-hue:hover {
+  background-color: darken(#4a8bfc, 10%) !important;
+}
+
+.btn-dark-blue-hue:active {
+  background-color: darken(#4a8bfc, 20%) !important;
+}
+
+.btn-dark-secondary {
+  transition: all 0.333s ease-in-out;
+  background-color: color($colors, secondary);
+}
+
+.btn-dark-secondary:hover {
+  background-color: darken(color($colors, secondary), 10%) !important;
+}
+
+.btn-dark-secondary:active {
+  background-color: darken(color($colors, secondary), 20%) !important;
+}
+
+.button-md-danger {
+  transition: all 0.333s ease-in-out;
+}
+
+.button-md-danger:hover {
+  background-color: darken(color($colors, danger), 10%) !important;
+}
+
+.button-md-danger:active {
+  background-color: darken(color($colors, danger), 20%) !important;
+}
+
+ion-fab {
+  transition: all 0.333s ease-in-out;
+}
+
+.isviz ion-fab {
+  transform: translateY(50px);
+}
+
+ion-fab[bottom] {
+  display: none;
+  bottom: 114px;
+  right: 14px;
+}
+
+ion-fab.show {
+  display: block;
+}
+
+.ion-page .toolbar-md {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+* {
+  font-family: "Montserrat";
+  font-weight: 400;
+}
+
+.alert-title {
+  font-weight: 700;
+  color: color($colors, secondary);
+}
+
+.alert-message {
+  color: color($colors, secondary) !important;
+  overflow: hidden;
+}
+
+.alert-button-group {
+  padding: 8px !important;
+  margin: 0 auto !important;
+
+  .button-inner {
+    font-weight: 700;
+  }
+}
+
+.middle {
+  vertical-align: middle;
+  display: table-cell;
+}
+
+#hash-logo {
+  width: 48px;
+  height: 48px;
+  left: 48px;
+  position: absolute;
+  color: gray;
+}
+
+.toolbar-background {
+  //background: linear-gradient(color($colors, secondary), #3a4a5f);
+  background: color($colors, secondary);
+}
+
+#page-title {
+  width: 200px;
+  top: 2px;
+}
+
+.toolbar-content #page-title {
+  left: 74px;
+}
+
+ion-header>ion-navbar {
+  box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.14);
+}
+
+.button-md-light {
+  color: color($colors, secondary);
+}
+
+.menu-inner ion-header {
+  box-shadow: none;
+}
+
+#inner-segment {
+  padding-right: 0 !important;
+}
+
+.content-md,
+.action-sheet-md .action-sheet-button,
+.item-md {
+  color: color($colors, secondary);
+}
+
+.toolbar-title {
+  color: white;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  display: block;
+}
+
+.split-pane-md.split-pane-visible>.split-pane-side {
+  max-width: 290px;
+  min-width: 0;
+}
+
+ion-menu ion-list {
+  .sidemenu-service-icon {
+    width: 24px;
+    height: 24px;
+    margin-top: -2px;
+    position: absolute;
+  }
+
+  .sidemenu-channel-title {
+    padding-left: 30px;
+  }
+}
+
+/*ion-action-sheet {
+  .ion-logo-facebook:before {
+    color: color($social, facebook);
+  }
+  .ion-logo-twitter:before {
+    color: color($social, twitter);
+  }
+  .ion-logo-googleplus:before {
+    color: color($social, googleplus);
+  }
+  .ion-logo-pinterest:before {
+    color: color($social, pinterest);
+  }
+  .ion-logo-tumblr:before {
+    color: color($social, tumblr);
+  }
+}*/
+.action-sheet-title {
+  color: color($colors, secondary) !important;
+  opacity: 0.72;
+}
+
+#volume-container {
+  height: 100%;
+  display: table;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  touch-action: none;
+  opacity: 0;
+}
+
+#volume-cell {
+  vertical-align: middle;
+  display: table-cell;
+  pointer-events: none;
+  touch-action: none;
+}
+
+#volume-modal {
+  background-color: rgba(32, 48, 69, 0.95);
+  font-weight: 700;
+  pointer-events: none;
+  touch-action: none;
+  border-radius: 3px;
+  max-width: 400px;
+  width: 80%;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+  color: white;
+
+  ion-icon {
+    font-size: 9rem;
+    pointer-events: none;
+    touch-action: none;
+    margin-bottom: 24px;
+  }
+}
+
+.sort-by-icon {
+  position: absolute;
+  margin-left: 5px;
+}
+
+.segment-md .segment-button {
+  border-bottom-width: 4px;
+}
+
+.view-height-important {
+  min-height: 100vh !important;
+}
+
+.hide-bottom-widget .bottom-widget {
+  display: none;
+}
+
+.white-panel {
+  width: 100%;
+  min-height: 100vh;
+  background-color: white;
+  z-index: 1;
+}
+
+ion-segment.segment ion-segment-button.segment-button {
+  height: 46px;
+}
+
+ion-segment.segment {
+  opacity: 0.91; //border-top: 3px solid color($colors, primary);
+  z-index: 3;
+  height: 46px !important;
+  max-height: 46px;
+
+  ion-segment-button.segment-button {
+    padding: 0 !important;
+    transition: all 0.333s ease-in-out;
+    opacity: 1 !important;
+    border-bottom-color: lighten(color($colors, secondary), 54%);
+
+    button {
+      padding: 0 !important;
+      min-height: 42px !important;
+      background-color: transparent !important;
+    }
+
+    button.border-right {
+      border-right: 1px solid lighten(color($colors, secondary), 24%);
+    }
+
+    ion-icon {
+      font-size: 2.6rem !important;
+      line-height: 2rem !important;
+    }
+
+    ion-label {
+      color: color($colors, primary);
+      color: rgba(255, 255, 255, 0.69);
+      text-transform: uppercase;
+      font-weight: 700 !important;
+      margin: 0 !important;
+      text-align: center;
+    }
+
+    .item-inner {
+      padding: 0 !important;
+      border-bottom: 0 !important;
+    }
+
+    .input-wrapper {
+      background-color: rgba(32, 48, 69, 0.91) !important;
+      transition: all 0.333s ease-in-out;
+    }
+  }
+
+  ion-segment-button.segment-button .input-wrapper {
+    background-color: darken(color($colors, secondary), 0%) !important;
+  }
+
+  ion-segment-button.segment-button:hover .input-wrapper {
+    background-color: darken(color($colors, secondary), 5%) !important;
+  }
+
+  ion-segment-button.segment-button:active .input-wrapper {
+    background-color: darken(color($colors, secondary), 10%) !important;
+  }
+
+  ion-segment-button.segment-activated ion-label {
+    color: white;
+  }
+
+  ion-segment-button.segment-button.segment-activated .input-wrapper {
+    background-color: darken(color($colors, secondary), 20%) !important;
+  }
+}
+
+html.sort-transition {
+  .faux-row:not(.animated) {
+    opacity: 0 !important;
+  }
+}
+
+ion-header>ion-navbar {
+  position: absolute;
+  z-index: 5;
+}
+
+.white-panel,
+.virt-scroll {
+  display: block;
+  height: auto !important;
+}
+
+#header-segment {
+  position: absolute;
+  top: 10px;
+  transition: all 0.333s ease-in-out;
+}
+
+.sticky-bar #header-segment {
+  transform: translateY(46px);
+}
+
+/*.sticky-bar ion-segment {
+  position: fixed;
+  top: 56px;
+  z-index: 3;
+}*/
+#mini-waveform {
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.btn-swipe {
+  transition: all 0.333s ease-in-out;
+  width: 111px;
+
+  .button-inner {
+    font-weight: bold;
+  }
+}
+
+.swipe-favorite {
+  background-color: color($colors, secondary);
+  display: none !important;
+}
+
+@media(max-width: 850px) {
+  .swipe-favorite {
+    display: block !important;
+  }
+}
+
+.swipe-favorite:hover {
+  background-color: darken(color($colors, secondary), 8%) !important;
+}
+
+.swipe-favorite:active {
+  background-color: darken(color($colors, secondary), 16%) !important;
+}
+
+.swipe-is-favorite {
+  background-color: #f44336 !important;
+}
+
+.swipe-is-favorite:hover {
+  background-color: darken(#f44336, 8%) !important;
+}
+
+.swipe-is-favorite:active {
+  background-color: darken(#f44336, 16%) !important;
+}
+
+.swipe-share {
+  background-color: #55acee !important;
+}
+
+.swipe-share:hover {
+  background-color: darken(#55acee, 8%) !important;
+}
+
+.swipe-share:active {
+  background-color: darken(#55acee, 16%) !important;
+}
+
+.swipe-misc {
+  background-color: color($colors, secondary);
+}
+
+.swipe-misc:hover {
+  background-color: darken(color($colors, secondary), 8%) !important;
+}
+
+.swipe-misc:active {
+  background-color: darken(color($colors, secondary), 16%) !important;
+}
+
+.virt-scroll {
+  background-color: white;
+  transform: translate3d(0px, 0px, 0px);
+}
+
+.virt-scroll>div {
+  will-change: transform;
+}
+
+.no-pointer-events,
+.no-pointer-events * {
+  pointer-events: none !important;
+}
+
+html.hide-songs {
+  .faux-row {
+    opacity: 0 !important;
+  }
+}
+
+#volume-meter {
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.333);
+  border-radius: 3px;
+}
+
+#volume-level {
+  height: 5px;
+  background-color: rgba(255, 255, 255, 1);
+  transition: all 0.333s ease-in-out;
+}
+
+.hiddenText {
+  display: none;
+}
+
+.close-channels {
+  position: absolute;
+  left: 21px;
+  top: 15px;
+  font-size: 25px;
+  color: white;
+  cursor: pointer;
+  z-index: 1;
+  transition: all 0.333s ease-in-out;
+}
+
+@media(min-width: 1000px) {
+  ion-split-pane.is-split>ion-header {
+    max-width: calc(100% - 290px);
+    left: 290px;
+  }
+
+  ion-split-pane.is-split {
+    .bar-button-menutoggle {
+      display: none;
+    }
+
+    .header-out .bar-button-menutoggle {
+      display: block;
+    }
+
+    #hash-logo {
+      left: 14px;
+    }
+
+    .header-out #hash-logo {
+      left: 100px !important;
+    }
+
+    ion-nav {
+      max-width: calc(100% - 290px) !important;
+      position: absolute !important;
+      left: 290px !important;
+    }
+
+    #page-title {
+      left: 35px !important;
+    }
+
+    .header-out #page-title {
+      left: 120px !important;
+    }
+  }
+}
+
+@media(min-width: 601px) {
+  .bar-button-menutoggle>.button-inner>span {
+    color: white;
+    font-weight: 700;
+  }
+}
+
+@media(max-width: 600px) {
+  .bar-button-menutoggle>.button-inner>span {
+    display: none;
+  }
+}
+
+.split-pane-visible>.menu-z {
+  z-index: 999;
+}
+
+.split-pane-visible>.menu-out {
+  transition: all 0.333s ease-in-out;
+  transform: translateX(-291px) !important;
+}
+
+.split-pane-visible.player-open>ion-menu {
+  transition: all 0.333s ease-in-out;
+  margin-bottom: 100px !important;
+  transform: translateX(0);
+}
+
+.split-pane-visible>.header-out {
+  max-width: 100% !important;
+  position: absolute;
+  left: 0 !important;
+}
+
+.split-pane-visible>.nav-out {
+  max-width: 100% !important;
+  position: absolute;
+  left: 0 !important;
+}
+
+ion-menu {
+  ion-title {
+    height: 45px;
+    text-align: center;
+  }
+
+  .toolbar-background {
+    background: color($colors, primary);
+  }
+
+  .toolbar-title {
+    color: white;
+  }
+}
+
+.toast-wrapper {
+  background: none !important;
+}
+
+.toast-container {
+  background-color: rgba(0, 0, 0, 0.93);
+  border-radius: 5px;
+  box-shadow: 2px 2px solid rgba(0, 0, 0, 0.54);
+  padding-right: 9px;
+}
+
+.toast-message {
+  font-weight: 700;
+}
+
+.toolbar-content {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  height: 45px;
+
+  #channel-icon {
+    left: 50px;
+    position: absolute;
+  }
+
+  .page-title-icon {
+    left: 55px;
+    position: absolute;
+    top: 8px;
+  }
+
+  #page-title {
+    position: absolute;
+    height: 40px;
+  }
+}
+
+ion-navbar {
+  .bar-buttons ion-icon {
+    transition: all 0.333s ease-in-out;
+    color: white !important;
+  }
+
+  #menu-id {
+    transition: all 0.333s ease-in-out;
+    color: white !important;
+  }
+
+  .bar-buttons:hover ion-icon {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  .bar-buttons:active ion-icon {
+    color: rgba(255, 255, 255, 0.4) !important;
+  }
+
+  .bar-buttons:hover #menu-id {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  .bar-buttons:active #menu-id {
+    color: rgba(255, 255, 255, 0.4) !important;
+  }
+}
+
+img {
+  color: transparent;
+}
+
+.close-channels:hover {
+  opacity: 0.7;
+}
+
+.close-channels:active {
+  opacity: 0.4;
+}
+
+:active,
+:focus {
+  outline: unset;
+}
+
+ion-content {
+
+  >.fixed-content,
+  >.scroll-content {
+    margin-top: 56px !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+.scroll-content {
+  transform: translateZ(0) !important;
+}
+
+.full-table {
+  top: 40%;
+  height: 20%;
+  width: 100%;
+  display: table;
+}
+
+.action-sheet-group {
+  overflow: hidden;
+}
+
+.side-menu-copyright-policy {
+  text-align: center;
+
+  a {
+    cursor: pointer;
+  }
+}
+
+.song-push-notification {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 11px;
+}
+
+.song-push-notification.push-image {
+  height: auto;
+  width: 100%;
+}
+
+.song-push-fix .alert-message {
+  max-height: unset;
+}
+
+.top-level {
+  z-index: 2;
+}
+
+.bottom-level {
+  z-index: 3;
+}
+
+.full-width {
+  width: 100%;
+}
+
+@media (max-width: 400px) {
+  .toolbar-title {
+    font-size: 1.67rem;
+  }
+}
+
+@for $i from 1 through 14 {
+  .load-step-#{$i} {
+    -webkit-animation-delay: 0.26s + $i * 0.024s;
+    -o-animation-delay: 0.26s + $i * 0.024s;
+    animation-delay: 0.26s + $i * 0.024s;
+  }
+}
+
+.waiting-text {
+  margin-top: 0;
+}
+
+.loader>.waiting-text {
+  display: none;
+}
+
+.alert-title {
+  text-align: center !important;
+}
+
+.show-load-step {
+  display: block !important;
+}
+
+.load-step-50 {
+  -webkit-animation-delay: 50 * 0.111s;
+  -o-animation-delay: 50 * 0.111s;
+  animation-delay: 50 * 0.111s;
+}
+
+#google-cast {
+  width: 37px;
+  height: 37px;
+  z-index: 999;
+  position: fixed;
+  transform: translateZ(0);
+  right: 200px;
+  top: 10px;
+  background: transparent;
+}
+
+.legal-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 980px;
+}
+
+.side-menu-legal {
+  text-align: center;
+  margin-bottom: 0;
+
+  a {
+    cursor: pointer;
+  }
+}
+
+.side-menu-cta {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+  padding-left: 8px;
+  padding-right: 8px;
+  text-align: center;
+}
+
+.split-pane-side {
+  z-index: 99999;
+}
+
+.side-menu-btn-container {
+  text-align: center;
+  margin-top: 4px;
+}
+
+.side-menu-footer {
+  height: 159px;
+  padding-top: 16px;
+}
+
+@media (max-width: 430px) {
+  .side-menu-footer {
+    height: 180px;
+  }
+}
+
+.full-table h6 {
+  padding-left: 24px;
+  padding-right: 24px;
+  font-weight: 700;
+}
+
+.side-menu-share-btn {
+  margin-bottom: 11px;
+
+  .button-inner {
+    font-weight: 700;
+  }
+
+  .icon {
+    margin-left: 8px;
+    color: color($colors, danger);
+  }
+}
+
+.side-menu-copyright {
+  text-align: center;
+}
+
+.disable-fade-ins .full-width.fadeIn {
+  animation-name: unset !important;
+}
+
+ion-menu {
+  .item {
+    transition: all 0.333s ease-in-out;
+  }
+
+  .even.item {
+    background-color: #fafafa;
+  }
+
+  .item.current-page {
+    background-color: #e5e5e5;
+  }
+
+  .item:hover {
+    background-color: #f5f5f5;
+  }
+
+  .item.current-page:hover {
+    background-color: #d9d9d9;
+  }
+
+  .item:active {
+    background-color: #f1f1f1;
+  }
+
+  .item.current-page:active {
+    background-color: #d1d1d1;
+  }
+}
+
+@media (max-width: 850px) {
+  .hide-hearts-mobile {
+    song {
+      .score {
+        right: 5px;
+      }
+
+      .song-heart {
+        display: none;
+      }
+    }
+
+    song .metric .ion-md-heart.not-favorite {
+      color: color($colors, secondary);
+    }
+  }
+}
+
+.split-pane-visible {
+  ion-nav:not(.nav-out) {
+    #background-cover {
+      background-position-x: calc(100% + 600px);
+    }
+  }
+}
+
+@for $i from 1 through 24 {
+  $x: 1000px + $i * 50px;
+  $y: 600px - $i * 50px;
+
+  @media(min-width: $x) {
+    .split-pane-visible {
+      ion-nav:not(.nav-out) {
+        #background-cover {
+          background-position-x: calc(100% + #{$y});
+        }
+      }
+    }
+  }
+}
+
+@media(min-width: 900px) {
+  .full-table h6 {
+    padding-left: 50px;
+    padding-right: 50px;
+    max-width: 800px;
+    margin: 0 auto;
+    margin-top: 1.6rem;
+  }
+}
+
+.alert-wrapper {
+  min-width: 414px;
+}
+
+@media (max-width: 450px) {
+  .alert-wrapper {
+    min-width: 300px;
+  }
+}
+
+.mobile-only-segment {
+  display: none;
+}
+
+@media (max-width: 667px) {
+  .mobile-only-segment {
+    display: block;
+  }
+
+  .hide-mobile-segment {
+    display: none;
+  }
+}
+
+.max-button-height button,
+.max-button-height .item-inner {
+  max-height: 45px !important;
+}
+
+.max-button-height .has-icon .sidemenu-channel-title {
+  position: relative !important;
+  top: -3px !important;
+}
+
+.fixed-content h6>a {
+  pointer-events: all;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+@media (max-width: 360px) {
+  .original-link {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .custom-modal>div>div {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+.mini-load-spinner {
+  width: 21px !important;
+  height: 21px !important;
+  position: relative;
+  left: 14px !important;
+
+  circle {
+    stroke: white !important;
+  }
+}

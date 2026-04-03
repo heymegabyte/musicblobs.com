@@ -1,0 +1,249 @@
+<div id="email-login-background" class="animated custom-modal croppie round-lists" [class.fadeIn]="fadeIn"
+  [class.fadeOut]="!fadeIn">
+  <div id="email-login-container-cell">
+    <div id="email-login-container" class="animated" [class.bounceIn]="fadeIn" [class.bounceOut]="!fadeIn">
+      <div id="email-login-x">
+        <ion-icon name="close-circle" appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="closeModal()"
+          tappable></ion-icon>
+      </div>
+      <div id="email-login-header">
+        <ion-segment [(ngModel)]="submitLinkSection" color="primary">
+          <ion-segment-button value="submit" ripple-effect style="cursor: initial;">
+            Submit Link
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+      <div id="email-login-body">
+        <h4>Submit a Link</h4>
+        <p>Have some music that you think deserves a spot on our app? You can submit a link here and we'll start
+          tracking it. We support SoundCloud, Hype Machine, and MP3 links. If it's on SoundCloud or Hype Machine and it
+          performs well, we'll add it to our catalog. If it's an MP3, it will have to go through an editor review
+          process. <strong>Just paste the link below and hit submit!</strong></p>
+        <p>If you have music locally on your computer, you can use our <a class="underline-hover" appDebounceClick
+            [preventDefault]="true" [stopPropagation]="true" (debounceClick)="openUploader()">Upload feature</a> which
+          lets you choose the title,
+          artist, album art, genres, and MP3 source.</p>
+        <h6>Enter Track URL</h6>
+        <form [formGroup]="linkForm">
+          <ion-list>
+            <ion-item>
+              <ion-label color="primary" stacked>Track URL</ion-label>
+              <ion-input formControlName="link" type="url" placeholder="SoundCloud, HypeM, or MP3 URL" (ionChange)="updateEntry('link')"
+                (ionBlur)="onBlur('link')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.link }}</small>
+            </ion-item>
+          </ion-list>
+        </form>
+        <ion-row class="genre-checkboxes" *ngIf="!isMP3 && submitLinkData" style="margin-bottom:2.4rem;">
+          <ion-col col-12>
+            <ion-list style="margin-bottom:0;">
+              <ion-item style="padding-bottom:0;" text-wrap>
+                <ion-label>This song belongs in the {{ getTitleFromSlug(submitLinkData) }} category.</ion-label>
+                <ion-checkbox [(ngModel)]="preferences[submitLinkData]" (ionChange)="preferenceChange()" disabled="{{ !preferences[submitLinkData] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+            </ion-list>
+          </ion-col>
+        </ion-row>
+        <h6 *ngIf="isMP3">Additional Details Needed</h6>
+        <p *ngIf="isMP3">Looks like you want to upload an MP3. We need you to fill out a few more things before you can
+          submit the
+          link for review. <i>Please use proper grammar and capitalization</i>.</p>
+        <h6 *ngIf="isMP3">Title and Artist</h6>
+        <form [formGroup]="metaForm" *ngIf="isMP3">
+          <ion-list>
+            <ion-item>
+              <ion-label color="primary" stacked>Title</ion-label>
+              <ion-input formControlName="title" type="text" placeholder="Title of the track" (ionChange)="updateEntryMeta('title')"
+                (ionBlur)="onBlurMeta('title')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.title }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>Artist</ion-label>
+              <ion-input formControlName="artist" type="text" placeholder="Artist name" (ionChange)="updateEntryMeta('artist')"
+                (ionBlur)="onBlurMeta('artist')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.artist }}</small>
+            </ion-item>
+          </ion-list>
+        </form>
+        <h6 *ngIf="isMP3">Genres</h6>
+        <p *ngIf="isMP3">Select up to 2 genres to categorize this song:</p>
+        <ion-row class="genre-checkboxes" *ngIf="isMP3">
+          <ion-col col-12>
+            <ion-list style="margin-bottom:5px;">
+              <ion-item>
+                <ion-label>Popular Music</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['popular']" (ionChange)="preferenceChange()" disabled="{{ !preferences['popular'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>All Music</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['all-music']" (ionChange)="preferenceChange()" disabled="{{ !preferences['all-music'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Alternative Rock</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['alternative-rock']" (ionChange)="preferenceChange()" disabled="{{ !preferences['alternative-rock'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Ambient</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['ambient']" (ionChange)="preferenceChange()" disabled="{{ !preferences['ambient'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Classical</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['classical']" (ionChange)="preferenceChange()" disabled="{{ !preferences['classical'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Country</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['country']" (ionChange)="preferenceChange()" disabled="{{ !preferences['country'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Dance & EDM</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['dance-edm']" (ionChange)="preferenceChange()" disabled="{{ !preferences['dance-edm'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Dancehall</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['dancehall']" (ionChange)="preferenceChange()" disabled="{{ !preferences['dancehall'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Deep House</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['deep-house']" (ionChange)="preferenceChange()" disabled="{{ !preferences['deep-house'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Disco</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['disco']" (ionChange)="preferenceChange()" disabled="{{ !preferences['disco'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Drum & Bass</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['drum-bass']" (ionChange)="preferenceChange()" disabled="{{ !preferences['drum-bass'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Dubstep</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['dubstep']" (ionChange)="preferenceChange()" disabled="{{ !preferences['dubstep'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Electronic</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['electronic']" (ionChange)="preferenceChange()" disabled="{{ !preferences['electronic'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Folk & Singer-Songwriter</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['folk-singer-songwriter']" (ionChange)="preferenceChange()"
+                  disabled="{{ !preferences['folk-singer-songwriter'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Hip-Hop & Rap</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['hip-hop-rap']" (ionChange)="preferenceChange()" disabled="{{ !preferences['hip-hop-rap'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>House</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['house']" (ionChange)="preferenceChange()" disabled="{{ !preferences['house'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Indie</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['indie']" (ionChange)="preferenceChange()" disabled="{{ !preferences['indie'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Jazz & Blues</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['jazz-blues']" (ionChange)="preferenceChange()" disabled="{{ !preferences['jazz-blues'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Latin</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['latin']" (ionChange)="preferenceChange()" disabled="{{ !preferences['latin'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Metal</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['metal']" (ionChange)="preferenceChange()" disabled="{{ !preferences['metal'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Piano</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['piano']" (ionChange)="preferenceChange()" disabled="{{ !preferences['piano'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Pop</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['pop']" (ionChange)="preferenceChange()" disabled="{{ !preferences['pop'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>R&B & Soul</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['rb-soul']" (ionChange)="preferenceChange()" disabled="{{ !preferences['rb-soul'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Reggae</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['reggae']" (ionChange)="preferenceChange()" disabled="{{ !preferences['reggae'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Reggaeton</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['reggaeton']" (ionChange)="preferenceChange()" disabled="{{ !preferences['reggaeton'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Rock</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['rock']" (ionChange)="preferenceChange()" disabled="{{ !preferences['rock'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Soundtrack</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['soundtrack']" (ionChange)="preferenceChange()" disabled="{{ !preferences['soundtrack'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Techno</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['techno']" (ionChange)="preferenceChange()" disabled="{{ !preferences['techno'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Trance</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['trance']" (ionChange)="preferenceChange()" disabled="{{ !preferences['trance'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Trap</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['trap']" (ionChange)="preferenceChange()" disabled="{{ !preferences['trap'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item>
+                <ion-label>Triphop</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['triphop']" (ionChange)="preferenceChange()" disabled="{{ !preferences['triphop'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+              <ion-item style="padding-bottom:0;">
+                <ion-label>World</ion-label>
+                <ion-checkbox [(ngModel)]="preferences['world']" (ionChange)="preferenceChange()" disabled="{{ !preferences['world'] && checkedCount > 1 }}"></ion-checkbox>
+              </ion-item>
+            </ion-list>
+          </ion-col>
+        </ion-row>
+        <div class="album-art" *ngIf="isMP3">
+          <h6>Album Art</h6>
+          <p>Upload a JPG or PNG file that represents the song.</p>
+          <ul>
+            <li>Use the official album art if available</li>
+            <li>Album art will be resized to 500px x 500px</li>
+            <li>Use the zoom and drag features to get the perfect crop</li>
+            <li>Upload an image with the highest possible resolution</li>
+          </ul>
+          <div id="croppie"></div>
+          <mini-message *ngFor="let message of albumArtMiniMessages; let i = index;" [text]="message.text" [title]="message.title"
+            [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeAlbumArtMiniMessage($event, i)"></mini-message>
+          <p *ngIf="localAlbumArtName" style="margin-top:0;margin-bottom:0;">Local file to upload:
+            <strong>{{ localAlbumArtName }}</strong>
+          </p>
+          <div class="hover-effect-for-upload" [class.croppie-not-ready]="!croppieReady" appDebounceClick
+            (debounceClick)="return;">
+            <input *ngIf="isMobile" type="file" (change)="artUpload($event)" class="file-input">
+            <input *ngIf="!isMobile" type="file" (change)="artUpload($event)" class="file-input" accept=".jpg,.jpeg,.png">
+            <button class="heavy-font btn-regular" ion-button block color="secondary" [disabled]="!croppieReady"
+              icon-start>
+              <ion-icon name="image"></ion-icon>{{ localAlbumArtName ? 'Select Different Album Art' : 'Select Album
+              Art' }}
+            </button>
+          </div>
+        </div>
+        <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+          [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+        <button class="heavy-font btn-dark-secondary" ion-button block color="secondary" appDebounceClick
+          (debounceClick)="submitLink()" [disabled]="(!isMP3 && !linkForm.valid) || (isMP3 && (!linkForm.valid || !metaForm.valid || !validImageSize || !croppieDone || !validImageType) || isUploading)"
+          icon-start>
+          <div class="upload-progress-bar" *ngIf="uploadStatus === 'Uploading Album Art'" [style.max-width]="uploadProgress + '%'"></div>
+          <ion-icon name="add-circle"></ion-icon>{{ isUploading ? uploadStatus : 'Submit Link' }}
+          <ion-spinner name="crescent" *ngIf="isUploading" class="mini-load-spinner animated fadeIn"></ion-spinner>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

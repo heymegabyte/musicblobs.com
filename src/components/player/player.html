@@ -1,0 +1,26 @@
+<div id="mini-waveform" class="animated" [class.fadeIn]="fadeIn" [class.fadeOut]="!fadeIn" [waveform]="'play-bar'"
+  [active]="active" (fadeIn)="handleFade($event)">
+</div>
+<swiper #swiper [config]="config" [(index)]="audioPlayer.playlistIndex" (indexChange)="indexChange($event)"
+  keyboard-audio-controls [class.show]="(audioPlayer.isSongPlaying() || audioPlayer.playerOpen)">
+  <div class="row audio-bar" *ngFor="let track of audioPlayer.playlist; let i = index;">
+      <div class="background-image">
+        <div class="opaque-layer"></div>
+      </div>
+      <a class="audio-bar-image href-injector" href="{{ getLink(track) }}" #thumbnail appDebounceClick [preventDefault]="true"
+        (debounceClick)="openVisualizer()" tappable>
+        <div class="viz-icon">
+          <div class="middle">
+            <ion-icon name="eye"></ion-icon>
+          </div>
+        </div>
+        <div class="audio-loading" *ngIf="shouldShow(i)" [style.opacity]="audioPlayer.isSongLoading() ? '0.67' : '0'">
+          <div class="middle" *ngIf="audioPlayer.isSongLoading()">
+            <ion-spinner icon="android"></ion-spinner>
+          </div>
+        </div>
+        <img #thisTrackArt [src]="getAlbumArt(track)" (error)="thisTrackArt.src = '/assets/images/placeholder-100.png'" alt="Album art for {{ track.title }}{{ track.artist !== '' ? ' by ' + track.artist : '' }}">
+      </a>
+      <audio-control-bar *ngIf="track" [track]="track" [updater]="update(track)"></audio-control-bar>
+  </div>
+</swiper>

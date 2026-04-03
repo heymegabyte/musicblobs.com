@@ -1,0 +1,74 @@
+<ion-content [class.player-open]="audioPlayer.playerOpen">
+  <div ion-fixed class="bottom-level full-table animated fadeIn" *ngIf="tracksProd.length === 0 && !userHasNoTracks && waitingOnFavorites" [style.padding-right]="scrollbarWidth + 'px'">
+    <div class="middle full-width animated loader" text-center>
+      <ion-spinner class="eighty" name="dots"></ion-spinner>
+      <h6 class="waiting-text" [class.show-load-step]="loadStep === 0">&nbsp;</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 1">Hold on... This is taking awhile.</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 2">Calling in the calvary</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 3">Sometimes it takes awhile...</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep > 3">Slow internet connection? Try reloading the app.</h6>
+    </div>
+  </div>
+  <page-title [title]="getFavoritesTitle()" [icon]="'heart'" [ionIcon]="'heart'" [playlistUID]="playlistUID" [unregisteredUser]="unregisteredUsername" [needsToRegister]="needsToRegisterUsername"></page-title>
+  <ion-segment id="inner-segment" [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
+    <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'latest'" (debounceClick)="lastSeg = 'latest';" value="latest" tappable ripple-effect>
+      <button class="border-right" ion-item>
+        Latest
+      </button>
+    </ion-segment-button>
+    <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'popular'" (debounceClick)="lastSeg = 'popular';" value="popular" tappable ripple-effect>
+      <button class="border-right" ion-item>Popular</button>
+    </ion-segment-button>
+    <ion-segment-button value="sort" appDebounceClick (debounceClick)="lastSeg = 'sort'; openSortBy()" tappable ripple-effect>
+      <button ion-item class="hide-mobile-segment">Sort{{ getSortBy() }}
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+      <button ion-item class="mobile-only-segment">Sort
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+    </ion-segment-button>
+  </ion-segment>
+  <div ion-fixed class="no-search-query full-table animated fadeIn" *ngIf="tracksProd.length === 0 && (!waitingOnFavorites || userHasNoTracks)" [style.padding-right]="scrollbarWidth + 'px'">
+    <div class="middle full-width no-results-middle" text-center>
+      <ion-icon name="heart" class="animated infinite pulse heart-favorites"></ion-icon>
+      <h6 *ngIf="!isMobile && !isOtherUser">Add favorites by clicking the big hearts next to songs. If you are a mobile user, you can swipe left on a song to find
+        the heart. Your favorite songs will show up here.</h6>
+      <h6 *ngIf="isMobile && !isOtherUser">You can add a song to your favorites list by clicking the heart. Swipe left on a song to find the heart. Your favorites
+        will then be saved and shown here.</h6>
+      <h6 *ngIf="isOtherUser && !signedIn">This user does not currently have any favorites. Would you like to make your own page to show off the songs you like?
+        <a class="underline-hover" appDebounceClick (debounceClick)="openLogin()">Click here to sign in</a>.</h6>
+      <h6 *ngIf="isOtherUser && signedIn">This user does not currently have any favorites. Want to check out your own favorites page?
+        <a class="underline-hover" appDebounceClick (debounceClick)="navigateToUserFavorites()">Click here to navigate to your own favorites page</a>.</h6>
+    </div>
+  </div>
+  <div class="white-panel" itemprop="mainContentOfPage" (window:resize)="onResize()">
+    <notify-panel *ngIf="dragAndDropNotificationIsActive && actionSheet.sortBy === 'dragndrop' && authProvider.userData && tracksProd.length > 3 && authProvider.userData.messages && !authProvider.userData.messages.dragndropfavorites"
+      [notifyTitle]="dragAndDropTitle" [notifyMessage]="dragAndDropMessage" [notifyIcon]="dragAndDropIcon" [messageId]="'dragndropfavorites'"
+      (onDismiss)="dragAndDropNotificationIsActive = false"></notify-panel>
+    <div #virtualCanvas class="top-level virt-scroll" (window:resize)="windowResize()" [class.dragndrop-mode]="actionSheet.sortBy === 'dragndrop'">
+      <ion-list class="song-ion-list" dragula="{{ dragulaName }}" [dragulaModel]="tracksProd">
+        <ion-item-sliding #slidingItem *ngFor="let track of tracksProd | sortMusic: [actionSheet.sortBy, date] | shuffle: [shuffle, pageInitTime] | dragndrop: [actionSheet.sortBy, lastDropTime]; let i = index;">
+          <ion-item class="song-ion-item">
+            <song (swipeLeft)="emulateSwipeLeft(slidingItem)" (swipeRight)="emulateSwipeRight(slidingItem)" class="full-width fadeIn" [class.animated]="!disableSongFadeIn" #song [trackInfo]="track" [songIndex]="i" appDebounceClick [stopPropagation]="true" (debounceClick)="playTrack(track, i)"
+              tappable></song>
+          </ion-item>
+          <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="right">
+            <button class="swipe-favorite btn-swipe" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
+              <ion-icon name="heart"></ion-icon>{{ song.isFavorite ? 'Remove' : 'Favorite' }}</button>
+            <button class="swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
+              <ion-icon name="share"></ion-icon>Share</button>
+          </ion-item-options>
+          <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="left">
+            <button class="swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
+              <ion-icon name="list"></ion-icon>Meta</button>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-list>
+    </div>
+  </div>
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)" [ngSwitch]="endOfList" *ngIf="tracksProd.length !== 0">
+    <music-list-footer *ngSwitchCase="true" class="bottom-widget" [isOtherUserFavorites]="isOtherUser"></music-list-footer>
+    <ion-infinite-scroll-content *ngSwitchCase="false" loadingSpinner="dots" loadingText="Grabbing more music...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

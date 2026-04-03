@@ -1,0 +1,583 @@
+$player-height: 100px;
+$player-height-500: 85px;
+$player-height-400: 70px;
+$hover-thumbnail-size: 300px;
+.player-open {
+  >.fixed-content,
+  >.scroll-content {
+    transition: margin 0.333s ease-in-out;
+    margin-bottom: $player-height !important;
+  }
+}
+
+ion-footer {
+  bottom: -$player-height;
+}
+
+.swiper {
+  margin-top: -$player-height;
+  transition: all 0.333s ease-in-out;
+}
+
+@media (max-width: 500px) {
+  ion-fab[bottom] {
+    bottom: 14px + $player-height-500;
+  }
+}
+
+@media (max-width: 400px) {
+  ion-fab[bottom] {
+    bottom: 14px + $player-height-400;
+  }
+}
+
+#mini-waveform {
+  height: 100px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  padding-left: $player-height;
+  top: -200px;
+  color: navajowhite;
+  overflow: hidden;
+  svg {
+    overflow: hidden;
+    max-height: 100px;
+    position: absolute;
+    bottom: 0;
+    opacity: 1;
+    transition: all 0.59s ease-in-out;
+  }
+}
+
+#mini-waveform.isviz {
+  svg {
+    max-height: 0;
+    opacity: 0;
+  }
+  pointer-events: none;
+}
+
+@media (max-width: 500px) {
+  .player-open {
+    >.fixed-content,
+    >.scroll-content {
+      margin-bottom: $player-height-500 !important;
+    }
+  }
+  ion-footer {
+    bottom: -$player-height-500;
+  }
+  .swiper {
+    margin-top: -$player-height-500;
+  }
+  #mini-waveform {
+    height: $player-height-500;
+    padding-left: $player-height-500;
+    top: -2 * $player-height-500;
+    svg {
+      max-height: $player-height-500;
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  .player-open {
+    >.fixed-content,
+    >.scroll-content {
+      margin-bottom: $player-height-400 !important;
+    }
+  }
+  ion-footer {
+    bottom: -$player-height-400;
+  }
+  .swiper {
+    margin-top: -$player-height-400;
+  }
+  #mini-waveform {
+    height: $player-height-400;
+    padding-left: $player-height-400;
+    top: -2 * $player-height-400;
+    svg {
+      max-height: $player-height-500;
+    }
+  }
+}
+audio-control-bar, swiper {
+  width: 100%;
+    height: 100%;
+    display: block;
+}
+player {
+  .audio-bar-image {
+    pointer-events: all;
+  }
+  pointer-events: none;
+  .audio-bar-image:after, .viz-icon, .audio-loading {
+    pointer-events: none;
+    img {
+      pointer-events: all;
+    }
+  }
+  img {
+    width: $player-height !important;
+    height: $player-height !important;
+  }
+  .swiper-container {
+    pointer-events: all;
+    background-color: rgba(32, 48, 69, 0.83);
+  }
+  swiper.automated-click-fix {
+    .swiper-container {
+      pointer-events: none;
+    }
+  }
+  .song-heart.favorite ion-icon {
+    color: #f44336 !important;
+  }
+  .song-heart.over:not(.favorite) {
+    ion-icon:before {
+      color: white !important;
+    }
+  }
+  .ion-md-heart {
+    margin-right: 1.4rem !important;
+    transition: all 0.333s ease-in-out;
+  }
+  .ion-md-heart:hover:before {
+    color: #f44336 !important;
+  }
+  .ion-md-heart:active:before {
+    color: #b71c1c !important;
+  }
+  .third {
+    width: 33.3333%;
+    top: 0;
+    position: absolute;
+  }
+  .time {
+    color: white;
+    font-weight: 400;
+    position: absolute;
+    right: 3rem;
+    bottom: 10px;
+    font-size: 14px;
+    width: 194px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .audio-bar {
+    height: $player-height;
+    background-color: transparent;
+    z-index: 11;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    overflow: hidden !important;
+    transition: all 0.333s ease-in-out;
+    min-width: 100vw;
+  }
+  .swiper {
+    height: $player-height !important;
+  }
+  .audio-bar-image {
+    transition: all 0.333s ease-in-out;
+    z-index: 99;
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: table;
+    height: 100%;
+    width: 100%;
+    max-width: $player-height;
+    cursor: pointer;
+  }
+  .audio-bar-controls {
+    right: 60px !important;
+    position: absolute;
+  }
+  .song-heart {
+    right: 125px !important;
+    position: absolute;
+  }
+  .prev-song-control {
+    position: absolute;
+    right: 170px !important;
+  }
+  .audio-bar-image img {
+    transition: all 0.333s ease-in-out;
+    max-height: $player-height;
+  }
+  .audio-bar-image.clicked {
+    margin-top: -200px;
+    opacity: 0.95;
+    max-width: $hover-thumbnail-size;
+  }
+  .audio-bar-image.clicked {
+    transform: translate3d(150px, -150px, 0px);
+    opacity: 0;
+  }
+  swiper.show:not(.isviz) {
+    .swiper {
+      will-change: transform;
+      transform: translateY(-$player-height);
+    }
+  }
+  .swiper-wrapper {
+    will-change: transform;
+  }
+  .next-song {
+    position: absolute;
+    left: 100%;
+    top: 0;
+  }
+  .disable-transition {
+    transition: margin 0.333s !important;
+  }
+  .prev-song {
+    position: absolute;
+    top: 0;
+    left: -100%;
+  }
+  .audio-bar-image.clicked img {
+    max-height: $hover-thumbnail-size;
+  }
+  .background-image {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 1;
+    z-index: 98;
+    height: 100%;
+    width: 100%;
+    max-width: $player-height;
+  }
+  .background-image img {
+    max-height: $player-height;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+  .audio-bar-image .audio-loading {
+    transition: all 0.333s ease-in-out;
+    max-width: $hover-thumbnail-size;
+  }
+  .audio-progress-toggle {
+    width: 100%;
+    padding-left: $player-height;
+    top: 0;
+    left: 0;
+    height: $player-height;
+    position: absolute;
+  }
+  .audio-bar-meta {
+    position: absolute;
+    display: block;
+    left: $player-height;
+    top: 0;
+    margin-left: 24px;
+    margin-top: 26px;
+    width: calc(100% - 370px);
+    text-align: left;
+    h4,
+    h6 {
+      color: white;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      display: block;
+    }
+    h4.no-artist {
+      margin-top: 11px;
+    }
+    h6 {
+      margin-top: 5px;
+    }
+  }
+  .audio-bar-controls,
+  .song-heart,
+  .next-song-control,
+  .prev-song-control {
+    height: $player-height;
+    position: absolute;
+    display: table;
+    right: 0;
+    top: 0;
+    ion-icon {
+      font-size: 4rem;
+      color: white;
+      margin-right: 3rem;
+      cursor: pointer;
+      transition: all 0.333s ease-in-out;
+    }
+    ion-icon:before {
+      transition: all 0.333s ease-in-out;
+    }
+    ion-icon:hover:before {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    ion-icon:active:before {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+  .audio-bar-progress {
+    left: $player-height;
+    height: $player-height;
+    position: absolute;
+    top: 0;
+    background-color: rgba(32, 48, 69, 0.69);
+    transition: all 240ms linear; // Fix for iOS/Chrome inspect shaky text
+    transform: translateZ(0);
+  }
+  .audio-loading,
+  .viz-icon,
+  .background-image,
+  .opaque-layer {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    max-width: $player-height;
+    z-index: 9;
+    background-color: color($colors, secondary);
+    display: table;
+    transition: all 1s ease-in-out;
+    .middle {
+      text-align: center;
+    }
+    ion-spinner {
+      width: 50px;
+      height: 50px;
+    }
+    .spinner-md-crescent circle {
+      stroke: white;
+    }
+    .ion-md-eye {
+      color: white;
+      font-size: 4rem;
+    }
+  }
+  .viz-icon {
+    opacity: 0;
+    transition: all 0.333s ease-in-out;
+  }
+  .opaque-layer {
+    opacity: 0.72;
+  }
+  .audio-bar-image:hover {
+    .viz-icon {
+      opacity: 0.72;
+    }
+  }
+  .background-image {
+    height: $player-height;
+    width: $player-height;
+  }
+  .audio-loading,
+  .viz-icon {
+    height: $player-height;
+    width: $player-height;
+  }
+  @media (max-width: 850px) {
+    .prev-song-control,
+    .next-song-control {
+      display: none;
+    }
+    .audio-bar-controls {
+      right: 0px !important;
+    }
+    .song-heart {
+      right: 55px !important;
+    }
+    .audio-bar-meta {
+      width: calc(100% - 220px);
+    }
+    .time {
+      width: 68px !important;
+    }
+  }
+  @media (max-width: 750px) {
+    .audio-bar-image.clicked {
+      transform: translate3d(120px, -150px, 0px);
+    }
+  }
+  @media (max-width: 650px) {
+    .audio-bar-image.clicked {
+      transform: translate3d(90px, -150px, 0px);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 500px) {
+    img {
+      width: $player-height-500 !important;
+      height: $player-height-500 !important;
+    }
+    .swiper {
+      height: $player-height-500 !important;
+    }
+    .audio-loading,
+    .viz-icon {
+      height: $player-height-500;
+      width: $player-height-500;
+    }
+    .audio-bar-image.clicked {
+      transform: translate3d(30px, -150px, 0px);
+      opacity: 0;
+    }
+    .song-heart {
+      right: 54px !important;
+      .ion-md-heart {
+        margin-right: 0 !important;
+      }
+    }
+    .time {
+      right: 2rem !important;
+      width: 63px !important;
+      font-size: 11px;
+    }
+    swiper.show:not(.isviz) {
+      height: $player-height-500;
+      .swiper {
+        transform: translateY(-$player-height-500);
+      }
+    }
+    .background-image {
+      max-width: $player-height-500;
+      height: $player-height-500;
+      width: $player-height-500;
+      bottom: auto;
+    }
+    .background-image img {
+      max-height: $player-height-500;
+    }
+    .audio-bar-image {
+      max-width: $player-height-500;
+    }
+    .audio-bar-image img {
+      max-height: $player-height-500;
+    }
+    .audio-progress-toggle {
+      padding-left: $player-height-500;
+      height: $player-height-500;
+    }
+    .audio-bar-meta {
+      left: $player-height-500;
+      margin-left: 14px;
+      margin-top: 25px;
+      width: calc(100% - 189px);
+      h4 {
+        font-size: 1.4rem;
+      }
+      h4.no-artist {
+        margin-top: 9px;
+      }
+      h6 {
+        font-size: 1.1rem;
+      }
+    }
+    .audio-bar-controls,
+    .song-heart {
+      height: $player-height-500;
+      ion-icon {
+        font-size: 3.5rem;
+        margin-right: 2rem;
+      }
+    }
+    .audio-bar-progress {
+      left: $player-height-500;
+      height: $player-height-500;
+    }
+    .audio-loading {
+      ion-spinner {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  }
+  @media (max-width: 400px) {
+    img {
+      width: $player-height-400 !important;
+      height: $player-height-400 !important;
+    }
+    .swiper {
+      height: $player-height-400 !important;
+    }
+    .audio-loading,
+    .viz-icon {
+      height: $player-height-400;
+      width: $player-height-400;
+    }
+    .audio-bar-image.clicked {
+      transform: translate3d(11px, -150px, 0px);
+      opacity: 0;
+    }
+    .song-heart {
+      right: 44px !important;
+      .ion-md-heart {
+        margin-right: 0 !important;
+      }
+    }
+    .time {
+      right: 15px !important;
+      width: 49px !important;
+      font-size: 10px;
+      bottom: 7px;
+    }
+    swiper.show:not(.isviz) {
+      height: $player-height-400;
+      .swiper {
+        transform: translateY(-$player-height-400);
+      }
+    }
+    .background-image {
+      max-width: $player-height-400;
+      height: $player-height-400;
+      width: $player-height-400;
+    }
+    .background-image img {
+      max-height: $player-height-400;
+    }
+    .audio-bar-image {
+      max-width: $player-height-400;
+    }
+    .audio-bar-image img {
+      max-height: $player-height-400;
+    }
+    .audio-progress-toggle {
+      padding-left: $player-height-400;
+      height: $player-height-400;
+    }
+    .audio-bar-meta {
+      left: $player-height-400;
+      margin-left: 8px;
+      margin-top: 19px;
+      width: calc(100% - 144px);
+      h4 {
+        font-size: 1.2rem;
+      }
+      h6 {
+        font-size: 1rem;
+      }
+    }
+    .audio-bar-controls,
+    .song-heart {
+      height: $player-height-400;
+      ion-icon {
+        font-size: 3rem;
+        margin-right: 1.4rem;
+      }
+    }
+    .audio-bar-progress {
+      left: $player-height-400;
+      height: $player-height-400;
+    }
+    .audio-loading {
+      ion-spinner {
+        width: 35px;
+        height: 35px;
+      }
+    }
+  }
+}

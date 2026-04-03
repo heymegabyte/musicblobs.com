@@ -1,0 +1,731 @@
+<ion-content padding [class.player-open]="audioPlayer.playerOpen">
+  <div id="page-title-background">
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <h1 ion-text text-center>Account Settings</h1>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+  <ion-grid class="settings-container" itemprop="mainContentOfPage" style="padding-top: 0;">
+    <ion-row style="height: 50px;">
+      <ion-segment [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
+        <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'general'" (debounceClick)="lastSeg = 'general';"
+          value="general" tappable ripple-effect>
+          <button class="border-right" ion-item>
+            General
+          </button>
+        </ion-segment-button>
+        <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'customize'" (debounceClick)="lastSeg = 'customize';"
+          value="customize" tappable ripple-effect>
+          <button class="border-right" ion-item>Customize</button>
+        </ion-segment-button>
+        <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'security'" (debounceClick)="lastSeg = 'security';"
+          value="security" tappable ripple-effect>
+          <button ion-item>Security
+          </button>
+        </ion-segment-button>
+      </ion-segment>
+    </ion-row>
+    <ion-row *ngIf="(user && user.isAnonymous && !closeAnonBanner) || !user" id="anonymous-user-banner" class="animated fadeIn">
+      <ion-col>
+        <div id="anonymous-user-banner-close">
+          <ion-icon name="close" appDebounceClick (debounceClick)="closeAnonBanner = true"></ion-icon>
+        </div>
+        <div class="notify-panel-content">
+          <h4>You're Not Signed In</h4>
+          <p>You are currently signed in as an anonymous user. This page is intended for logged in users. With your
+            current
+            anonymous user details, you will not be able to access any of the functionality on this settings page. If
+            you
+            don't already have an account, you should totally
+            <strong>
+              <a class="underline-hover" class="underline-hover" appDebounceClick (debounceClick)="messages.openEmailLogin()">sign
+                up</a>
+            </strong> or
+            <strong>
+              <a class="underline-hover" class="underline-hover" appDebounceClick (debounceClick)="changePage('home')">take
+                a look at our
+                homepage</a>
+            </strong>. Once you get to the homepage, make sure to play a song and check out the visualizer as well
+            (accessible by
+            clicking the "More" button in the top right).</p>
+        </div>
+      </ion-col>
+    </ion-row>
+    <div *ngIf="segment === 'general'" class="content-padding">
+      <ion-row class="animated fadeIn">
+        <ion-col col-md-6 col-12>
+          <ion-card>
+            <ion-card-content>
+              <ion-card-title text-center>
+                Linked Accounts
+              </ion-card-title>
+              <p>
+                Manage the different types of connections that are linked to your account.
+
+              </p>
+              <ul>
+                <li>Connect with your social accounts for advanced features.</li>
+                <li>Connect with Spotify to sync your play status and Favorites playlist.</li>
+                <li>Connect your Twitter account to automatically tweet your favorites.</li>
+                <li>Connect with your e-mail address to gain access to our exclusive newsletter.</li>
+                <li>Add your phone number for easy sign-ins.</li>
+              </ul>
+              <h4 ion-text text-center *ngIf="(!currentProviders.facebook || !currentProviders.twitter || !currentProviders.google || !currentProviders.phone || !currentProviders.email)">Connect
+                More Accounts</h4>
+              <div text-center style="margin-bottom:14px;">
+                <button class="btn-facebook heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('facebook')"
+                  ion-button icon-start *ngIf="!currentProviders.facebook" [disabled]="(user && user.isAnonymous) || !user">
+                  <ion-icon name="logo-facebook"></ion-icon>Facebook
+                </button>
+                <button class="btn-twitter heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('twitter')"
+                  ion-button icon-start *ngIf="!currentProviders.twitter" [disabled]="(user && user.isAnonymous) || !user">
+                  <ion-icon name="logo-twitter"></ion-icon>Twitter
+                </button>
+                <button class="btn-googleplus heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('google')"
+                  ion-button icon-start *ngIf="!currentProviders.google" [disabled]="(user && user.isAnonymous) || !user">
+                  <ion-icon name="logo-googleplus"></ion-icon>Google+
+                </button>
+                <button class="btn-spotify heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('spotify')"
+                  [disabled]="!spotifyEnabled || (user && user.isAnonymous) || !user" ion-button icon-start *ngIf="!currentProviders.spotify">
+                  <ion-icon name="musical-notes"></ion-icon>Spotify
+                </button>
+                <button class="btn-phone heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('phone')"
+                  ion-button icon-start *ngIf="!currentProviders.phone" [disabled]="(user && user.isAnonymous) || !user">
+                  <ion-icon name="call"></ion-icon>Phone
+                </button>
+                <button class="btn-email heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('email')"
+                  ion-button icon-start *ngIf="!currentProviders.email" [disabled]="(user && user.isAnonymous) || !user">
+                  <ion-icon name="mail"></ion-icon>E-mail
+                </button>
+              </div>
+              <mini-message *ngFor="let message of miniMessagesForLinks; let i = index;" [text]="message.text" [title]="message.title"
+                [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessageForLinks($event, i)"></mini-message>
+              <h4 ion-text text-center *ngIf="!lastFMConnected">Integrate Last.fm</h4>
+              <p *ngIf="!lastFMConnected">Integrate your Music Blobs account with your Last.fm account to automatically
+                scrobble your plays, sync your
+                favorites, and more. Please note that we do not allow users to login with Last.fm.</p>
+              <div text-center *ngIf="!lastFMConnected">
+                <button class="btn-lastfm heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('lastfm')"
+                  ion-button icon-start [disabled]="(user && user.isAnonymous) || !user">
+                  <ion-icon name="musical-notes"></ion-icon>Integrate Last.fm
+                </button>
+              </div>
+              <h4 ion-text text-center *ngIf="currentProviders.facebook || currentProviders.twitter || currentProviders.google || currentProviders.phone || currentProviders.email || currentProviders.spotify">Connected
+                Account Details</h4>
+              <ul>
+                <li *ngIf="currentProviders.facebook">You are linked with your Facebook account.
+                  <a class="underline-hover" class="underline-hover" appDebounceClick (debounceClick)="disconnectAccount('facebook')"
+                    *ngIf="currentProviders.length > 1">Disconnect
+                    Facebook</a>
+                </li>
+                <li *ngIf="currentProviders.twitter">You are linked with your Twitter account.
+                  <a class="underline-hover" appDebounceClick (debounceClick)="disconnectAccount('twitter')" *ngIf="currentProviders.length > 1">Disconnect
+                    Twitter</a>
+                  <ul>
+                    <li>Your favorites will automatically be tweeted.</li>
+                  </ul>
+                </li>
+                <li *ngIf="currentProviders.google">You are linked with your Google+ account.
+                  <a class="underline-hover" appDebounceClick (debounceClick)="disconnectAccount('google')" *ngIf="currentProviders.length > 1">Disconnect
+                    Google+</a>
+                </li>
+                <li *ngIf="currentProviders.spotify">You are linked with your Spotify Account. <a class="underline-hover"
+                    appDebounceClick (debounceClick)="disconnectAccount('spotify')" *ngIf="currentProviders.length > 1">Disconnect
+                    Spotify</a>
+                  <ul>
+                    <li>Your favorites will automatically sync to a Spotfiy playlist titled "Music Blobs Favorites" if
+                      they are available on Spotify.</li>
+                  </ul>
+                </li>
+                <li *ngIf="currentProviders.phone">You are permitting phone logins from {{ currentProviders.phone }}.
+                  <a class="underline-hover" appDebounceClick (debounceClick)="disconnectAccount('phone')" *ngIf="currentProviders.length > 1">Disable
+                    Phone Logins</a>
+                </li>
+                <li *ngIf="currentProviders.email">You are permitting e-mail/password logins from
+                  <strong>{{ currentProviders.email }}</strong>.
+                  <a class="underline-hover" appDebounceClick (debounceClick)="disconnectAccount('email')" *ngIf="currentProviders.length > 1">Disable
+                    E-mail Address Logins</a>
+                </li>
+                <li *ngIf="lastFMConnected">You are linked with your Last.fm account. <a class="underline-hover"
+                    appDebounceClick (debounceClick)="disconnectAccount('lastfm')">Disconnect
+                    Last.fm</a>
+                  <ul>
+                    <li>Your plays will automatically be scrobbled.</li>
+                    <li>Your LastFM play status will update.</li>
+                    <li>Your favorites will be synced with LastFM.</li>
+                  </ul>
+                </li>
+              </ul>
+            </ion-card-content>
+          </ion-card>
+          <ion-card>
+            <ion-card-content>
+              <ion-card-title text-center>
+                Account Details
+              </ion-card-title>
+              <p>
+                Set your e-mail address, username, or first name here. By adding your e-mail address you will gain
+                access to updates on trending
+                music. Your username and first name will be used to personalize your experience. Your username will be
+                used
+                to identify your public pages.
+              </p>
+              <form [formGroup]="updateForm" *ngIf="updateForm">
+                <ion-list>
+                  <ion-item>
+                    <ion-label color="primary" stacked>E-mail Address</ion-label>
+                    <ion-input formControlName="email" type="email" autocomplete="true" placeholder="E-mail Address"
+                      (ionChange)="updateEntry('email', false)" (ionBlur)="onBlur('email', false)" [value]="userData.email"></ion-input>
+                  </ion-item>
+                  <ion-item *ngIf="formErrors.email !== ''" class="form-error-message">
+                    <small>{{ formErrors.email }}</small>
+                  </ion-item>
+                  <ion-item *ngIf="formErrors.email === ''" class="form-error-message">
+                    <small>{{ emailAvailableStatus() }}</small>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label color="primary" stacked>Username</ion-label>
+                    <ion-input formControlName="username" [value]="userData.displayName" type="text" placeholder="Username"
+                      (ionChange)="updateEntry('username', false)" (ionBlur)="onBlur('username', false)"></ion-input>
+                  </ion-item>
+                  <ion-item *ngIf="formErrors.username !== ''" class="form-error-message">
+                    <small>{{ formErrors.username }}</small>
+                  </ion-item>
+                  <ion-item *ngIf="formErrors.username === ''" class="form-error-message">
+                    <small>{{ usernameAvailableStatus() }}</small>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label color="primary" stacked>First Name</ion-label>
+                    <ion-input formControlName="firstname" [value]="userData.name" type="text" placeholder="First Name"
+                      (ionChange)="updateEntry('firstname', false)" (ionBlur)="onBlur('firstname', false)"></ion-input>
+                  </ion-item>
+                  <ion-item class="form-error-message">
+                    <small>{{ formErrors.firstname }}</small>
+                  </ion-item>
+                  <p text-center style="margin-bottom: 14px;margin-top: 10px;">By updating your account information you
+                    agree to our
+                    <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+                      (debounceClick)="changePage('terms-of-service')">Terms
+                      of Service</a>,
+                    <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+                      (debounceClick)="changePage('privacy-policy')">Privacy
+                      Policy</a>, and
+                    <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+                      (debounceClick)="changePage('copyright')">Copyright
+                      Policy</a>.
+                  </p>
+                  <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+                    [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+                  <button *ngIf="user && !user.isAnonymous" ion-button appDebounceClick [stopPropagation]="true"
+                    (debounceClick)="updateUsernameAndFirstName()" block class="heavy-font full-width-mobile"
+                    [disabled]="!updateForm || !updateForm.valid || updateUsernameAndFirstNameDisabled()" icon-start>
+                    <ion-icon name="done-all"></ion-icon>Update My Information
+                  </button>
+                </ion-list>
+              </form>
+            </ion-card-content>
+          </ion-card>
+          <ion-card class="mobile-fix" *ngIf="userData && userData.email">
+            <ion-card-content>
+              <ion-card-title text-center>
+                E-mail Preference
+              </ion-card-title>
+              <p>
+                We will occasionally e-mail you with updates based on your musical preferences (which you can
+                customize in the Customize section). You can opt-in or opt-out here.
+              </p>
+              <ion-list>
+                <ion-item text-wrap>
+                  <ion-label>I wish to receive e-mails with updates based on my preferences.</ion-label>
+                  <ion-checkbox [(ngModel)]="emailPreference" (ionChange)="emailPreferenceChange()"></ion-checkbox>
+                </ion-item>
+              </ion-list>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col col-md-6 col-12 class="mobile-adjust-padding">
+          <ion-card class="card-button-hover">
+            <ion-card-content>
+              <ion-card-title text-center>
+                Account Stats
+              </ion-card-title>
+              <p>
+                Find stats generated based on your user activity below. Neato.
+              </p>
+            </ion-card-content>
+            <button ion-item appDebounceClick (debounceClick)="openHistory()">
+              <ion-icon name='play' item-start style="color: #62D6B8"></ion-icon>
+              Songs Finished
+              <ion-badge item-end>{{ userData.songsFinished ? userData.songsFinished : 0 }}</ion-badge>
+            </button>
+            <button ion-item appDebounceClick (debounceClick)="openFavorites()">
+              <ion-icon name='heart' item-start style="color: #f44336"></ion-icon>
+              Favorites
+              <ion-badge item-end>{{ numberOfFavorites }}</ion-badge>
+            </button>
+            <ion-item>
+              <ion-icon name='people' item-start style="color: #203045"></ion-icon>
+              Followed By (Coming Soon)
+              <ion-badge item-end>{{ userData.follows ? userData.follows : 0 }}</ion-badge>
+            </ion-item>
+            <button ion-item appDebounceClick (debounceClick)="openManageUploads()">
+              <ion-icon name='cloud-upload' item-start style="color: #55acee"></ion-icon>
+              Songs Uploaded
+              <ion-badge item-end>{{ userData.songsUploaded ? userData.songsUploaded : 0 }}</ion-badge>
+            </button>
+            <ion-item class="no-border-bottom">
+              <ion-icon name='time' item-start style="color: #4a8bfc"></ion-icon>
+              Account Age
+              <ion-badge *ngIf="userData.accountAge" item-end>{{ getDays(userData.accountAge) }} {{
+                getDays(userData.accountAge) === 1 ? 'day' :
+                'days' }}</ion-badge>
+              <ion-badge *ngIf="!userData.accountAge" item-end>Unknown</ion-badge>
+            </ion-item>
+          </ion-card>
+          <ion-card>
+            <ion-card-content>
+              <ion-card-title text-center>
+                Public Links
+              </ion-card-title>
+              <p>
+                Below is a list of all the public links you have with us. Share your links with your friends. Click any
+                of the links below and you will be prompted to either copy, open, or share the link.
+              </p>
+              <ion-item>
+                <ion-icon name='home' item-start style="color: #4E342E"></ion-icon>
+                Your Dashboard
+                <br />
+                <small class="pre-wrap">Your customized dashboard with music tailored to your tastes.</small>
+                <small>
+                  <a class="underline-hover break-all" href="https://musicblobs.com/home/{{ userData.displayName || user.uid }}"
+                    appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="handleLink('home', 'your personalized Dashboard', 'Check out my personalized dashboard on Music Blobs!')">https://musicblobs.com/home/{{
+                    userData.displayName || user.uid }}</a>
+                </small>
+              </ion-item>
+              <ion-item>
+                <ion-icon name='heart' item-start style="color: #f44336"></ion-icon>
+                Your Favorites
+                <br />
+                <small class="pre-wrap">A list of all the songs you saved by clicking on hearts.</small>
+                <small>
+                  <a href="https://musicblobs.com/favorites/{{userData.displayName || user.uid }}" class="underline-hover break-all"
+                    appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="handleLink('favorites', 'your Favorites', 'Check out my favorite tracks on Music Blobs!')">https://musicblobs.com/favorites/{{
+                    userData.displayName || user.uid }}</a>
+                </small>
+              </ion-item>
+              <ion-item>
+                <ion-icon name='time' item-start style="color: black"></ion-icon>
+                Your History
+                <br />
+                <small class="pre-wrap">Browse through all the music you have ever listened to on Music Blobs.</small>
+                <small>
+                  <a href="https://musicblobs.com/history/{{userData.displayName || user.uid }}" class="underline-hover break-all"
+                    appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="handleLink('history', 'your Play History', 'So... This is my play history on Music Blobs. Fun stuff.')">https://musicblobs.com/history/{{
+                    userData.displayName || user.uid }}</a>
+                </small>
+              </ion-item>
+              <ion-item>
+                <ion-icon name='cloud-upload' item-start style="color: #55acee"></ion-icon>
+                Your Uploads
+                <br />
+                <small class="pre-wrap">Manage and view the songs you have uploaded.</small>
+                <small>
+                  <a href="https://musicblobs.com/uploads/{{userData.displayName || user.uid }}" class="underline-hover break-all"
+                    appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="handleLink('user-uploads', 'your Uploads', 'Look at all the music I uploaded to Music Blobs!')">https://musicblobs.com/uploads/{{
+                    userData.displayName || user.uid }}</a>
+                </small>
+              </ion-item>
+              <ion-item>
+                <ion-icon name='logo-rss' item-start style="color: #f26522"></ion-icon>
+                Your Dashboard (RSS)
+                <br />
+                <small class="pre-wrap">A data feed of your dashboard for consumption by RSS readers.</small>
+                <small>
+                  <a href="https://musicblobs.com/rss/home/{{
+                    userData.displayName || user.uid }}.xml"
+                    class="underline-hover break-all" appDebounceClick [preventDefault]="true" [stopPropagation]="true"
+                    (debounceClick)="handleLink('home-rss', 'your personalized Dashboard RSS feed', '')">https://musicblobs.com/rss/home/{{
+                    userData.displayName || user.uid }}.xml</a>
+                </small>
+              </ion-item>
+              <ion-item>
+                <ion-icon name='logo-rss' item-start style="color: #f26522"></ion-icon>
+                Your Favorites (RSS)
+                <br />
+                <small class="pre-wrap">A data feed of your favorites for consumption by RSS readers.</small>
+                <small>
+                  <a href="https://musicblobs.com/rss/favorites/{{
+                    userData.displayName || user.uid }}.xml"
+                    class="underline-hover break-all" appDebounceClick [preventDefault]="true" [stopPropagation]="true"
+                    (debounceClick)="handleLink('favorites-rss', 'your Favorites RSS feed', '')">https://musicblobs.com/rss/favorites/{{
+                    userData.displayName || user.uid }}.xml</a>
+                </small>
+              </ion-item>
+              <ion-item class="no-border-bottom">
+                <ion-icon name='logo-rss' item-start style="color: #f26522"></ion-icon>
+                Your History (RSS)
+                <br />
+                <small class="pre-wrap">A data feed of your play history for consumption by RSS readers.</small>
+                <small>
+                  <a href="https://musicblobs.com/rss/history/{{
+                    userData.displayName || user.uid }}.xml"
+                    class="underline-hover break-all" appDebounceClick [preventDefault]="true" [stopPropagation]="true"
+                    (debounceClick)="handleLink('history-rss', 'your Play History RSS feed', '')">https://musicblobs.com/rss/history/{{
+                    userData.displayName || user.uid }}.xml</a>
+                </small>
+              </ion-item>
+              <ion-item>
+                <ion-icon name='logo-rss' item-start style="color: #f26522"></ion-icon>
+                Your Uploads (RSS)
+                <br />
+                <small class="pre-wrap">A data feed of your uploads for consumption by RSS readers.</small>
+                <small>
+                  <a href="https://musicblobs.com/rss/uploads/{{
+                    userData.displayName || user.uid }}.xml"
+                    class="underline-hover break-all" appDebounceClick [preventDefault]="true" [stopPropagation]="true"
+                    (debounceClick)="handleLink('user-uploads-rss', 'your Uploads RSS feed', '')">https://musicblobs.com/rss/uploads/{{
+                    userData.displayName || user.uid }}.xml</a>
+                </small>
+              </ion-item>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </div>
+    <div *ngIf="segment === 'customize'" class="content-padding">
+      <ion-row class="animated fadeIn" style="display:none;">
+        <ion-col col-12>Artist Information</ion-col>
+        <ion-col>Cover Art and Logo</ion-col>
+        <ion-col>Select Featured Tracks</ion-col>
+      </ion-row>
+      <ion-row class="animated fadeIn">
+        <ion-col col-md-6 col-12 class="customize-column-fix">
+          <ion-card class="mobile-fix customize-mobile-fix">
+            <ion-card-content>
+              <ion-card-title text-center>
+                Music Preferences
+              </ion-card-title>
+              <p>
+                Select all of the genres that interest you and we will customize your homepage to show you only the
+                music you're interest
+                in.
+              </p>
+              <ion-row class="mobile-column-fix" style="margin-top: 14px;">
+                <ion-col col-xl-6 col-12 style="padding-top: 0;">
+                  <ion-list>
+                    <ion-item>
+                      <ion-label>Popular Music</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['popular']" (ionChange)="preferenceChange('popular')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>All Music</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['all-music']" (ionChange)="preferenceChange('all-music')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Alternative Rock</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['alternative-rock']" (ionChange)="preferenceChange('alternative-rock')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Ambient</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['ambient']" (ionChange)="preferenceChange('ambient')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Classical</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['classical']" (ionChange)="preferenceChange('classical')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Country</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['country']" (ionChange)="preferenceChange('country')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Dance & EDM</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['dance-edm']" (ionChange)="preferenceChange('dance-edm')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Dancehall</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['dancehall']" (ionChange)="preferenceChange('dancehall')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Deep House</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['deep-house']" (ionChange)="preferenceChange('deep-house')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Disco</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['disco']" (ionChange)="preferenceChange('disco')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Drum & Bass</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['drum-bass']" (ionChange)="preferenceChange('drum-bass')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Dubstep</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['dubstep']" (ionChange)="preferenceChange('dubstep')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Electronic</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['electronic']" (ionChange)="preferenceChange('electronic')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Folk & Singer-Songwriter</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['folk-singer-songwriter']" (ionChange)="preferenceChange('folk-singer-songwriter')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Hip-Hop & Rap</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['hip-hop-rap']" (ionChange)="preferenceChange('hip-hop-rap')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item class="mobile-line-fix">
+                      <ion-label>House</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['house']" (ionChange)="preferenceChange('house')"></ion-checkbox>
+                    </ion-item>
+                  </ion-list>
+                </ion-col>
+                <ion-col col-xl-6 col-12 style="padding-top:0;">
+                  <ion-list>
+                    <ion-item>
+                      <ion-label>Indie</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['indie']" (ionChange)="preferenceChange('indie')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Jazz & Blues</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['jazz-blues']" (ionChange)="preferenceChange('jazz-blues')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Latin</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['latin']" (ionChange)="preferenceChange('latin')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Metal</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['metal']" (ionChange)="preferenceChange('metal')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Piano</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['piano']" (ionChange)="preferenceChange('piano')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Pop</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['pop']" (ionChange)="preferenceChange('pop')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>R&B & Soul</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['rb-soul']" (ionChange)="preferenceChange('rb-soul')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Reggae</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['reggae']" (ionChange)="preferenceChange('reggae')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Reggaeton</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['reggaeton']" (ionChange)="preferenceChange('reggaeton')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Rock</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['rock']" (ionChange)="preferenceChange('rock')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Soundtrack</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['soundtrack']" (ionChange)="preferenceChange('soundtrack')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Techno</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['techno']" (ionChange)="preferenceChange('techno')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Trance</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['trance']" (ionChange)="preferenceChange('trance')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Trap</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['trap']" (ionChange)="preferenceChange('trap')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>Triphop</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['triphop']" (ionChange)="preferenceChange('triphop')"></ion-checkbox>
+                    </ion-item>
+                    <ion-item>
+                      <ion-label>World</ion-label>
+                      <ion-checkbox [(ngModel)]="preferences['world']" (ionChange)="preferenceChange('world')"></ion-checkbox>
+                    </ion-item>
+                  </ion-list>
+                </ion-col>
+              </ion-row>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col col-md-6 col-12 class="mobile-adjust-padding customize-column-fix">
+          <ion-card>
+            <ion-card-content>
+              <ion-card-title text-center>
+                Set Your Avatar
+              </ion-card-title>
+              <p>
+                Set up your avatar that is shown on your pages and alongside links to your pages. Upload your own
+                avatar, choose from our
+                list of sweet avatars, or search through a huge database of icons below.
+              </p>
+              <ng-container *ngIf="userData.avatar">
+                <h6 id="current-avatar-title">Your Current Avatar</h6>
+                <div class="current-avatar-container">
+                  <img #avatarImage id="avatar-image" [src]="userData.avatar" (error)="avatarImage.src = '/assets/avatars/avatar-error.jpg'"
+                    alt="Your Avatar">
+                </div>
+              </ng-container>
+              <mini-message *ngFor="let message of avatarMiniMessages; let i = index;" [text]="message.text" [title]="message.title"
+                [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeAvatarMiniMessage($event, i)"></mini-message>
+              <div class="hover-effect-for-upload" [class.croppie-not-ready]="!croppieReady" appDebounceClick
+                (debounceClick)="return;">
+                <input *ngIf="isMobile" #fileInput type="file" (change)="fileUpload($event)" id="file-input">
+                <input *ngIf="!isMobile" #fileInput type="file" (change)="fileUpload($event)" id="file-input" accept=".jpg,.jpeg,.png">
+                <button class="heavy-font btn-dark-secondary" ion-button block color="secondary" [disabled]="!croppieReady"
+                  icon-start>
+                  <ion-icon name="image" style="position:relative;top:-1px;"></ion-icon>Select Avatar from Local File
+                </button>
+              </div>
+              <form [formGroup]="avatarSearchForm">
+                <ion-list>
+                  <ion-item style="padding-left: 0;">
+                    <ion-label color="primary" stacked>Search for Avatars</ion-label>
+                    <ion-input formControlName="avatar" type="text" autocomplete="true" placeholder='Try searching for "monster"'></ion-input>
+                  </ion-item>
+                </ion-list>
+              </form>
+              <ion-scroll scrollY="true" style="min-height: 350px;" *ngIf="avatars.length === 0">
+                <p class="avatar-select-text animated fadeIn" *ngIf="(!avatarSearchForm.value.avatar || avatarSearchForm.value.avatar === '') && !avatarsLoading">Enter
+                  a search query above to find an avatar or use one of our pre-selected avatars below. Just
+                  <strong>click on an image to make it your avatar</strong>.</p>
+                <p class="avatar-select-text animated fadeIn" *ngIf="avatarSearchForm.value.avatar && avatarSearchForm.value.avatar !== '' && !avatarsLoading">Sorry,
+                  we couldn't find anything for the search term "{{ avatarSearchForm.value.avatar }}".</p>
+                <div class="avatars-loading-dots animated fadeIn" style="margin-top: 30px;" text-center *ngIf="avatarsLoading">
+                  <p text-center style="font-weight: bold;">Hold on a sec..</p>
+                  <ion-spinner class="eighty" name="dots"></ion-spinner>
+                </div>
+                <div class="avatar-images" *ngIf="(!avatarSearchForm.value.avatar || avatarSearchForm.value.avatar === '') && !avatarsLoading">
+                  <div class="one-image" *ngFor="let avatar of defaultAvatars">
+                    <div class="avatar-container animated zoomIn" appDebounceClick (debounceClick)="setAvatarFromNounProject(avatar.url)"
+                      ripple-effect>
+                      <img src="{{ avatar.url }}" alt="One of the Music Blobs default avatars">
+                    </div>
+                  </div>
+                </div>
+              </ion-scroll>
+              <ion-scroll scrollY="true" style="min-height: 350px;" *ngIf="avatars.length > 0">
+                <div class="avatars-loading-dots animated fadeIn" style="margin-top: 30px;" text-center *ngIf="avatarsLoading && avatarSearchForm.value.avatar !== ''">
+                  <p text-center style="font-weight: bold;">Hold on a sec..</p>
+                  <ion-spinner class="eighty" name="dots"></ion-spinner>
+                </div>
+                <div class="avatar-images" *ngIf="!avatarsLoading && avatarSearchForm.value.avatar !== ''">
+                  <div class="one-image" *ngFor="let avatar of avatars">
+                    <div class="avatar-container animated zoomIn" appDebounceClick (debounceClick)="setAvatarFromNounProject(avatar.preview_url)"
+                      ripple-effect>
+                      <img src="{{ avatar.preview_url_84 }}" alt="{{ avatar.attribution }}">
+                    </div>
+                  </div>
+                </div>
+                <p class="avatar-select-text animated fadeIn" *ngIf="avatarSearchForm.value.avatar === ''">Enter a
+                  search query above to find an avatar or use one of our pre-selected avatars below. Just
+                  <strong>click on an image to make it your avatar</strong>.</p>
+                <div class="avatar-images default-two" *ngIf="avatarSearchForm.value.avatar === ''">
+                  <div class="one-image" *ngFor="let avatar of defaultAvatars">
+                    <div class="avatar-container animated zoomIn" appDebounceClick (debounceClick)="setAvatarFromNounProject(avatar.url)"
+                      ripple-effect>
+                      <img src="{{ avatar.url }}" alt="One of the Music Blobs default avatars">
+                    </div>
+                  </div>
+                </div>
+              </ion-scroll>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </div>
+    <div *ngIf="segment === 'security'" class="content-padding">
+      <ion-row class="animated fadeIn">
+        <ion-col col-md-6 col-12>
+          <ion-card>
+            <ion-card-content>
+              <ion-card-title text-center>
+                Change Password
+              </ion-card-title>
+              <p>
+                You can change your password here. Please note that you will have to sign in again after your password
+                is changed.
+              </p>
+              <form [formGroup]="passwordResetForm" *ngIf="passwordResetForm">
+                <ion-list>
+                  <ion-item>
+                    <ion-label color="primary" stacked>New Password</ion-label>
+                    <ion-input formControlName="password" type="password" autocomplete="true" placeholder="New Password"
+                      (ionChange)="updateEntry('password')" (ionBlur)="onBlur('password')"></ion-input>
+                  </ion-item>
+                  <ion-item class="form-error-message">
+                    <small>{{ formErrors.password }}</small>
+                  </ion-item>
+                </ion-list>
+                <button style="margin-top: 14px;" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="updatePassword()"
+                  block class="heavy-font full-width-mobile btn-regular" [disabled]="!passwordResetForm || !passwordResetForm.valid || (user && user.isAnonymous) || !user"
+                  icon-start>
+                  <ion-icon name="lock"></ion-icon>Change Password
+                </button>
+              </form>
+            </ion-card-content>
+          </ion-card>
+          <ion-card class="mobile-fix">
+            <ion-card-content>
+              <ion-card-title text-center>
+                Delete Account
+              </ion-card-title>
+              <p>
+                If you don't want to be a part of Music Blobs anymore or you just feel like cleaning up your
+                information that's spread across
+                the web, you can delete your account here. All of your information will be deleted except for your
+                contribution
+                to play and favorite stats.
+              </p>
+              <mini-message *ngFor="let message of miniMessagesForPassword; let i = index;" [text]="message.text"
+                [title]="message.title" [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor"
+                (destroyMe)="removeMiniMessageForPassword($event, i)"></mini-message>
+              <button *ngIf="user && !user.isAnonymous" block class="heavy-font full-width-mobile" color="danger"
+                appDebounceClick (debounceClick)="deleteAccount()" ion-button icon-start style="margin-top: 14px;">
+                <ion-icon name="trash"></ion-icon>Delete Account
+              </button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col col-md-6 col-12 class="mobile-adjust-padding">
+          <ion-card>
+            <ion-card-content>
+              <ion-card-title text-center>
+                Account History
+              </ion-card-title>
+              <p>
+                View your account history. This may be useful if you think someone else logged into your account or if
+                you just feel like
+                browsing. Please note that we do not track log outs.
+              </p>
+              <ion-scroll scrollY="true" style="min-height: 400px;" *ngIf="historyActions.length > 0">
+                <ion-item *ngFor="let action of historyActions">
+                  <ion-icon *ngIf="action.action === 'Played track'" name='play' item-start style="color: #62D6B8"></ion-icon>
+                  <ion-icon *ngIf="action.action === 'Logged in'" name='log-in' item-start style="color: #01579B"></ion-icon>
+                  <ion-icon *ngIf="action.action === 'Finished track'" name='checkmark' item-start style="color: #203045"></ion-icon>
+                  <ion-icon *ngIf="action.action === 'Logged out'" name="log-out" item-start style="color: #01579B"></ion-icon>
+                  {{ action.action }}
+                  <small>{{ getActionDate(action.ts) | amTimeAgo }}</small>
+                  <small *ngIf="action.action === 'Played track' || action.action === 'Finished track'">
+                    <a class="underline-hover" appDebounceClick (debounceClick)="changePageToTrack(action.track)">{{
+                      formatTrack(action.track)
+                      }}</a>
+                  </small>
+                </ion-item>
+              </ion-scroll>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </div>
+  </ion-grid>
+</ion-content>
+<ng-container *ngIf="phoneLoginActive">
+  <settings-phone-connect [fadeIn]="phoneLoginFadeIn"></settings-phone-connect>
+</ng-container>

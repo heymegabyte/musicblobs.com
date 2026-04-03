@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "music-blobs",
+  "private_key_id": "0b3430ceda9a49739a048d702be7fa3369ab1d87",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCjpSlugJREQLOz\nfSa7ap8Xe8qmpQ2COF6iFqvoeTxSJe6jqFUSY0vzoFjYcjp1MNXI6N9JZ8Fsp7hf\nZXWqEC0ZcvHReZmG0bQPt0SsBGEoF1wTUYJXeMiTAlaqbPjHAlNBHdrk7iI5SLBc\nJ8vk55T5dYcr+rJljMH8ZsJHcS5WalSZSSUiTtFdARf8AZUFqy/ghrgj9HtjuR0s\nx8bXApmaaiR09l1c4uja3ZA5LDa/lfenJ6cXZtLn60jTNPxHUNpbWVMmxkgGuB5W\n420xT2OTBEgkJTzegVj2Kb5LaJIq20FxUN/u3N0hRvU/hhlyZOZZnofTGAddVDdn\nQ+1sDhOXAgMBAAECggEAIsVEIWOWnU32IMwVv7qu5Ql7jJ8DWMjraptQmYuxAm9m\n3kU1Fjwc9j36wrq6qw3eTtsUHn+6PIECjtp6/tCDFKY0tWKV+WxzSueQ4s/naOJV\nwREPldBnJb1YdsvCrF5VHD/gs8XZZbyJJHucOh3urHaJaxHQd/1JdnzLCO0GgHut\n7rNLvCEQH/y70ngghR+pJt83P+LixdTGr1Zols8LmpXq6/HwfBM1gGsSkgIB3YXP\nRfDfmu9+AUm4hXdcAqtl02g9G4Qaz2sCuif0mAV30BG7zUT/6FuAGxkihSqdRfY6\nwXfcOV+Zz2sX2wsOe7F+7EnlJup6z+y5ThuSbEDi0QKBgQDhSmkBYGCTSmwz6uHX\nmPvdPOeLFfTIX/ZGKXCeu2iyl/US3EcnXgvrQQohD65CGK+/REpQEdSMLIOpgVrB\nYvPteIO/EYJXaMzj/D/QK2LvbbiooSLnRQJF/CINmWMdxSTZsAXVXkc+rP9UmJIa\nAoeyNXZc6pxIsyNYobLXwQBwjwKBgQC585y3gOjQgHdxYexpVKKPIbsLUVsmCA2L\nNoCBC+0aCFSl54ACwijAwYsqiEnpjnkA440jVDLmcIyiHFaXJLf0bVup0VT1KqKE\nCO1bZFgBGxm7EdI88Jfdq30Bvuyu3erluqnasCKMgsllhqwM/aACfU4kKiPfkKnt\nCn3KNEkgeQKBgHjcCFT6tRSPOljnytx0b7mSMM0GrFjKUj31gTtGYrZcmtbRYUKX\nS2GbdKmj1eITiETdh9hImHPSdZd7k4pnYWCl5FeeNwRZboFoE3vDqsGzZPrh5u2W\nsc+FoWcWQHv6BPjbW2XJvAK9oARsDQTzEoTh9WuHWOwPXgjwRhdErM21AoGARHcf\n4qjCD9LdJ5AIfZe96rlepwIjb1NTuUgt9FWxzP34PMWJ6noWizI3zUc0/5uHjf46\nfyGHRDV4ck/AyhGo8YQ6VcJPZ511DOxEiHvfsziJNsmPAQUMxX9YnYXwm0n2LPOX\nin+DmPymrozxWC8h9Qix9rrVToFzL2XHfuXVbvECgYBcd5vVFc2EpFvN18fRbndC\nM6BfpvLe9hxz7vnJ/sGtLdOdLnIc4wYH5BTJVReZdgpHuPXPoQ86BWg5s6ajcqS7\nGR8QI7RGsA5hFZTEq0JlUClu0zXSSS1BVbcM+GjiIEgdTTd2/p7BvwvRn/v6WMmS\nRM7+Hma5T3gDtZZ0/6fvDg==\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-00quf@music-blobs.iam.gserviceaccount.com",
+  "client_id": "108831959444709607223",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://accounts.google.com/o/oauth2/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-00quf%40music-blobs.iam.gserviceaccount.com"
+}

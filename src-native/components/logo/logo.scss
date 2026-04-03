@@ -1,0 +1,42 @@
+logo {
+    cursor: pointer;
+    #hash-logo {
+        left: 114px;
+    }
+    #page-title {
+      left: 132px !important;
+    }
+
+    @media(max-width: 600px) {
+      #hash-logo {
+        left: 48px;
+      }
+      #page-title {
+        left: 68px !important;
+      }
+    }
+
+    @media(max-width: 420px) {
+        #hash-logo, #page-title {
+            height: 37px !important;
+            top: 4px;
+        }
+        #hash-logo {
+            left: 43px;
+        }
+        #page-title {
+            width: 167px;
+        }
+    }
+
+    @media (max-width: 367px) {
+        #hash-logo {
+            display: none;
+        }
+        #page-title {
+          height: 28px !important;
+          top: 9px;
+          left: 19px !important;
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "MusicBlobs",
+  "integrations": {
+    "cordova": {},
+    "gulp": {}
+  },
+  "type": "ionic-angular",
+  "gulp": {
+    "enabled": false
+  },
+  "pro_id": "42d87643"
+}

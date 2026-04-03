@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+
+  <channel>
+    <title>{{ channelTitle }}</title>
+    <link>{{ canonical }}</link>
+    <atom:link href="{{ rssLink }}" rel="self" type="application/rss+xml" />
+    <description>{{{ description }}}</description>
+    <language>en-US</language>
+    <lastBuildDate>{{ date }}</lastBuildDate>
+    <managingEditor>help@musicblobs.com (Music Blobs Help)</managingEditor>
+    <webMaster>help@musicblobs.com (Music Blobs Help)</webMaster>
+    <generator>Music Blobs RSS (Mustache)</generator>
+    <category>{{ category }}</category>
+    <ttl>{{ ttl }}</ttl>
+    <image>
+      <url>https://musicblobs.com/assets/icon/rss.png</url>
+      <title>{{ channelTitle }}</title>
+      <link>{{ canonical }}</link>
+      <width>144</width>
+      <height>144</height>
+    </image>
+
+    {{#each songs}}
+    <item>
+      <title>Listen to {{ this.title }}</title>
+      <link>{{ this.url }}</link>
+      <pubDate>{{ this.firstSeen }}</pubDate>
+      <description>
+        <![CDATA[
+        <a href="{{ this.url }}" style="text-decoration: none;">
+          <img src="{{{ this.art }}}" alt="{{{ this.title }}}" />
+        </a>
+        <br />
+        <div style="width: 100%;display:block;">
+          <a href="https://www.facebook.com/sharer.php?u={{{ this.encodedShortUrl }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Share on Facebook" border="0" src="https://musicblobs.com/assets/icon/rss-facebook.png" />
+          </a>
+          <a href="https://twitter.com/share?via=MusicBlobs&text={{{ this.shareDescription }}}&url={{{ this.encodedShortUrl }}}&hashtags={{{ this.tags }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Tweet on Twitter" border="0" src="https://musicblobs.com/assets/icon/rss-twitter.png" />
+          </a>
+          <a href="https://plus.google.com/share?url={{{ this.encodedShortUrl }}}&text={{{ this.shareDescription }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Post on Google+" border="0" src="https://musicblobs.com/assets/icon/rss-google.png" />
+          </a>
+          <a href=""http://pinterest.com/pin/create/link/?url={{{ this.encodedShortUrl }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Pin on Pinterest" border="0" src="https://musicblobs.com/assets/icon/rss-pinterest.png" />
+          </a>
+          <a href="https://www.tumblr.com/widgets/share/tool?canonicalUrl={{{ this.encodedShortUrl }}}&title={{{ this.encodedTitle }}}&caption={{{ this.shareDescription }}}&tags={{{ this.tags }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Post on Tumblr" border="0" src="https://musicblobs.com/assets/icon/rss-tumblr.png" />
+          </a>
+        </div>
+        <p>{{{ this.description }}} <a href="https://musicblobs.com/home">https://musicblobs.com</a></p>]]>
+      </description>
+      <content:encoded>
+        <![CDATA[
+        <a href="{{ this.url }}" style="text-decoration: none;">
+          <img src="{{{ this.art }}}" alt="{{{ this.title }}}" />
+        </a>
+        <br />
+        <div style="width: 100%;display:block;">
+          <a href="https://www.facebook.com/sharer.php?u={{{ this.encodedShortUrl }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Share on Facebook" border="0" src="https://musicblobs.com/assets/icon/rss-facebook.png" />
+          </a>
+          <a href="https://twitter.com/share?via=MusicBlobs&text={{{ this.shareDescription }}}&url={{{ this.encodedShortUrl }}}&hashtags={{{ this.tags }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Tweet on Twitter" border="0" src="https://musicblobs.com/assets/icon/rss-twitter.png" />
+          </a>
+          <a href="https://plus.google.com/share?url={{{ this.encodedShortUrl }}}&text={{{ this.shareDescription }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Post on Google+" border="0" src="https://musicblobs.com/assets/icon/rss-google.png" />
+          </a>
+          <a href="http://pinterest.com/pin/create/link/?url={{{ this.encodedShortUrl }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Pin on Pinterest" border="0" src="https://musicblobs.com/assets/icon/rss-pinterest.png" />
+          </a>
+          <a href="https://www.tumblr.com/widgets/share/tool?canonicalUrl={{{ this.encodedShortUrl }}}&title={{{ this.encodedTitle }}}&caption={{{ this.shareDescription }}}&tags={{{ this.tags }}}" style="margin: 5px; display: inline-block; text-decoration: none;">
+            <img alt="Post on Tumblr" border="0" src="https://musicblobs.com/assets/icon/rss-tumblr.png" />
+          </a>
+        </div>
+        <p>{{{ this.description }}} <a href="https://musicblobs.com/home">https://musicblobs.com</a></p>]]>
+      </content:encoded>
+      <source url="{{ this.source }}">{{ this.author }}</source>
+      {{#each this.channels}}
+      <category>{{ this }}</category>
+      {{/each}}
+      <guid isPermaLink="true">{{ this.url }}</guid>
+      <enclosure url="{{ this.srccors }}" length="{{ this.srclength }}" type="audio/mpeg" />
+    </item>
+    {{/each}}
+  </channel>
+</rss>

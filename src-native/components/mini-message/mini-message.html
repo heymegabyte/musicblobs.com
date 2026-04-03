@@ -1,0 +1,16 @@
+<div id="mini-message-container" class="animated" [class.zoomOut]="flipOutX">
+  <div id="mini-message-thumbnail" [style.background-color]="iconBackgroundColor">
+    <ion-icon name="{{ icon }}"></ion-icon>
+  </div>
+  <div id="mini-message-body">
+    <div id="mini-message-close">
+      <ion-icon name="close" appDebounceClick (debounceClick)="destroyElement()"></ion-icon>
+    </div>
+    <div id="mini-message-title">
+      <h6>{{ title }}</h6>
+    </div>
+    <div id="mini-message-text">
+      <p>{{ text }}</p>
+    </div>
+  </div>
+</div>

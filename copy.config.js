@@ -1,0 +1,9 @@
+module.exports = {
+  copyWorkbox: {
+  src: [/*'./node_modules/workbox-sw/build/workbox-sw.js',
+        './node_modules/workbox-core/build/workbox-core.prod.js',
+        './node_modules/workbox-precaching/build/workbox-precaching.prod.js',*/
+        './src/single-page-app.html'],
+	dest: '{{WWW}}'
+  }
+}

@@ -1,0 +1,191 @@
+<ion-content padding [class.player-open]="audioPlayer.playerOpen">
+  <ion-grid class="legal-container" itemprop="mainContentOfPage">
+    <ion-row>
+      <ion-col>
+        <h1 ion-text text-center>Report Copyright Infringement</h1>
+        <p>If you find any content that infringes <strong>your copyright</strong>, you can file an expedited removal
+          request here after reading the <a class="underline-hover" appDebounceClick [stopPropagation]="true"
+            [preventDefault]="true" href="https://musicblobs.com/copyright" (debounceClick)="changePage('copyright')">Copyright
+            Policy</a> in its entirity. This is the fastest, easiest way of
+          submitting a complaint.</p>
+        <form [formGroup]="copyrightReportForm">
+          <h3 ion-text style="margin-top:2.4rem;">How are you Involved?</h3>
+          <div class="underline"></div>
+          <ion-list radio-group formControlName="relationship">
+            <ion-item>
+              <ion-label>I own or exclusively control rights that are being infringed.</ion-label>
+              <ion-radio value="owner"></ion-radio>
+            </ion-item>
+            <ion-item>
+              <ion-label>I am authorized to act on behalf of the entity that owns or exclusively controls rights
+                that are being infringed.</ion-label>
+              <ion-radio value="authorized"></ion-radio>
+            </ion-item>
+            <ion-item>
+              <ion-label>I wish to report infringement but am not directly involved.</ion-label>
+              <ion-radio value="indirect"></ion-radio>
+            </ion-item>
+          </ion-list>
+
+          <h3 ion-text>Enter Claim Details</h3>
+          <div class="underline"></div>
+          <p><strong>Instructions:</strong> <i>All fields are required.</i> To get the Track Visualizer URL(s), play
+            the song(s) and then click on the
+            album art in the
+            bottom left. The Track URL will be the URL of the song in the visualizer mode. The URL will start with
+            https://musicblobs.com/visualizer/.</p>
+          <ion-list>
+            <ion-item>
+              <ion-label color="primary" stacked>Track Visualizer URL(s)</ion-label>
+              <ion-textarea rows="5" formControlName="urls" (ionChange)="updateEntry('urls')" (ionBlur)="onBlur('urls')"
+                placeholder="Example:&#10;https://musicblobs.com/visualizer/track-1&#10;https://musicblobs.com/visualizer/track-2"></ion-textarea>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.urls }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>Details of the Infringement</ion-label>
+              <ion-textarea rows="5" formControlName="details" (ionChange)="updateEntry('details')" (ionBlur)="onBlur('details')"
+                placeholder="In as much detail as possible, identify the copyright(s) that you believe are being infringed upon."></ion-textarea>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.details }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>First Name</ion-label>
+              <ion-input formControlName="first" type="text" placeholder="First Name" (ionChange)="updateEntry('first')"
+                (ionBlur)="onBlur('first')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.first }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>Last Name</ion-label>
+              <ion-input formControlName="last" type="text" placeholder="Last Name" (ionChange)="updateEntry('last')"
+                (ionBlur)="onBlur('last')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.last }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>Copyright Holder</ion-label>
+              <ion-input formControlName="holder" type="text" placeholder="Name of Copyright Holder that you Represent"
+                (ionChange)="updateEntry('holder')" (ionBlur)="onBlur('holder')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.holder }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>Street Address</ion-label>
+              <ion-input formControlName="address" type="text" placeholder="Street Address (e.g. 1414 Haggarty Road, Office 7B)"
+                (ionChange)="updateEntry('address')" (ionBlur)="onBlur('address')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.address }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>City</ion-label>
+              <ion-input formControlName="city" type="text" placeholder="City" (ionChange)="updateEntry('city')"
+                (ionBlur)="onBlur('city')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.city }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>Postal Code</ion-label>
+              <ion-input formControlName="zip" type="text" placeholder="Postal Code" (ionChange)="updateEntry('zip')"
+                (ionBlur)="onBlur('zip')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.zip }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>Country</ion-label>
+              <ion-input formControlName="country" type="text" placeholder="Country" (ionChange)="updateEntry('country')"
+                (ionBlur)="onBlur('country')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.country }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>E-mail Address</ion-label>
+              <ion-input formControlName="email" type="email" placeholder="E-mail Address" (ionChange)="updateEntry('email')"
+                (ionBlur)="onBlur('email')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.email }}</small>
+            </ion-item>
+            <ion-item>
+              <ion-label color="primary" stacked>Phone Number</ion-label>
+              <ion-input formControlName="phone" type="tel" placeholder="Phone Number with Country Code" (ionChange)="updateEntry('phone')"
+                (ionBlur)="onBlur('phone')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.phone }}</small>
+            </ion-item>
+          </ion-list>
+          <h3 ion-text style="margin-top:3rem;">Legal Agreements</h3>
+          <div class="underline"></div>
+          <p>Please read the following statements and check the boxes to confirm your agreement.</p>
+          <ion-list class="genres-list">
+            <ion-item text-wrap>
+              <ion-label>I have a good faith belief that use of the copyrighted work described above is not
+                authorized by the copyright owner, its agent or the law.</ion-label>
+              <ion-checkbox formControlName="faith"></ion-checkbox>
+            </ion-item>
+            <ion-item text-wrap>
+              <ion-label>I confirm that the information in this notification is accurate.</ion-label>
+              <ion-checkbox formControlName="accurate"></ion-checkbox>
+            </ion-item>
+            <ion-item text-wrap>
+              <ion-label>I acknowledge that Music Blobs may suspend or disable my account if I make false,
+                malicious, or bad faith allegations of copyright infringement, and that I may also be liable for
+                damages (including costs and attorney's fees) incurred by Music Blobs, the alleged infringer, or
+                the
+                copyright owner or its authorized licensee as the result of any such allegations.</ion-label>
+              <ion-checkbox formControlName="acknowledge"></ion-checkbox>
+            </ion-item>
+            <ion-item text-wrap>
+              <ion-label>I confirm that I am the copyright owner or am authorized to act on behalf of the owner of
+                an exclusive right that is allegedly infringed. Where I am making notice persuant to the United
+                States Digital Millennium Copyright Act U.S.C.17§512(c), I make this statement under penalty of
+                perjury.</ion-label>
+              <ion-checkbox formControlName="copyright"></ion-checkbox>
+            </ion-item>
+          </ion-list>
+          <p>By submitting this copyright infringement complaint you agree to our
+            <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+              (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+            <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+              (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+            <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+              (debounceClick)="changePage('copyright')">Copyright Policy</a>. You also agree to have the information
+            you supplied in this copyright infringement claim shared with the uploader and any other parties that may
+            be
+            involved.
+            <p>Sign below with your full name. This signature will act as your legally binding digital signature.</p>
+            <ion-item>
+              <ion-label color="primary" stacked>Full Name</ion-label>
+              <ion-input formControlName="fullname" type="text" placeholder="Full Name" (ionChange)="updateEntry('fullname')"
+                (ionBlur)="onBlur('fullname')"></ion-input>
+            </ion-item>
+            <ion-item class="form-error-message">
+              <small>{{ formErrors.fullname }}</small>
+            </ion-item>
+            <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
+              [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
+            <ion-row>
+              <ion-col>
+                <button style="margin-top:2.4rem;" type="submit" ion-button block class="heavy-font" appDebounceClick
+                  [stopPropagation]="true" [disabled]="!copyrightReportForm.valid || wasSubmitted" (debounceClick)="submitContactForm()" icon-start>
+                  <ion-icon name="alert"></ion-icon>
+                  Submit Infringement Complaint
+                  <ion-spinner name="crescent" *ngIf="submitInProgress" class="mini-load-spinner animated fadeIn"></ion-spinner>
+                </button>
+              </ion-col>
+            </ion-row>
+        </form>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

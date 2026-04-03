@@ -1,0 +1,5 @@
+<div class="search-container" [class.showing]="isShowing || delayedDisplayNone">
+  <ion-searchbar #searchbar class="animated" [class.fadeInDown]="isShowing" [class.fadeOutUp]="!isShowing && ready" [(ngModel)]="searchQuery" [showCancelButton]="shouldShowCancel" (ionInput)="onInput($event)"
+    (ionCancel)="onCancel($event)" (focus)="hasFocus = true" (blur)="hasFocus = false">
+  </ion-searchbar>
+</div>

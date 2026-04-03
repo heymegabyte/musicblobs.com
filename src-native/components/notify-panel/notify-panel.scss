@@ -1,0 +1,40 @@
+notify-panel {
+  h4 {
+    margin-top: 0;
+    font-weight: bold;
+    color: color($colors, secondary);
+  }
+  .notify-container {
+    position: relative;
+    padding: 24px;
+    background-color: #e3e3e3;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .notify-panel-content {
+    max-width: 830px;
+    margin: 0 auto;
+  }
+  .notify-panel-icon {
+    margin-right: 8px;
+    position: relative;
+    bottom: -1px;
+  }
+  .ion-md-close {
+    position: absolute;
+    top: 14px;
+    right: 24px;
+    font-size: 3rem;
+    color: color($colors, secondary);
+    transition: all 0.333s ease-in-out;
+    cursor: pointer;
+  }
+  .ion-md-close:hover {
+    opacity: 0.8;
+  }
+  .ion-md-close:active {
+    opacity: 0.69;
+  }
+}

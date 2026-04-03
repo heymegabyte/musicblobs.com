@@ -1,0 +1,11 @@
+<ion-content>
+  <div class="visualizer" style="background: -webkit-gradient(linear, 0% 0%, 100% 0%, from(rgba(62, 35, 255, 1)), to(rgba(255, 35, 98, 1)));"></div>
+  <swiper #swiper [config]="config" [(index)]="audioPlayer.playlistIndex" (indexChange)="indexChange($event)" (setTranslate)="setTranslate($event)"
+    [class.translucent]="isIdle" itemprop="mainContentOfPage">
+    <div *ngFor="let track of audioPlayer.playlist; let i = index;">
+      <music-card [track]="track" [index]="i" [favorites]="isFavorite[i]" [dateTrigger]="dateTrigger" (changeFavorite)="changeFavorite($event)"></music-card>
+    </div>
+  </swiper>
+  <div id="waveform" class="animated" *ngIf="showVisualizer" [class.fadeIn]="fadeIn" [class.fadeOut]="!fadeIn" waveform (fadeIn)="fadeIn = $event"></div>
+  <visualizer-progress [favorite]="isFavoriteTrack()"></visualizer-progress>
+</ion-content>

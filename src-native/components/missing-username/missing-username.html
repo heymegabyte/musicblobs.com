@@ -1,0 +1,76 @@
+<div id="missing-username-background" class="animated custom-modal" [class.fadeIn]="fadeIn" [class.fadeOut]="!fadeIn">
+  <div id="missing-username-container-cell">
+    <div id="missing-username-container" class="animated" [class.bounceIn]="fadeIn" [class.bounceOut]="!fadeIn">
+      <div id="email-login-x">
+        <ion-icon name="close-circle" appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="closeModal()"
+          tappable></ion-icon>
+      </div>
+      <div id="missing-username-header">
+        <ion-segment [(ngModel)]="usernameSection" color="primary">
+          <ion-segment-button value="username" ripple-effect style="cursor: initial;">
+            Missing Information
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+      <div id="missing-username-body">
+        <h4>We're Missing Some Information</h4>
+        <p>In order to provide a better experience, we recommend submitting the following information.</p>
+        <ul>
+          <li *ngIf="emailRequested">Submit an e-mail address so we can notify you about important updates and hot
+            trending music.</li>
+          <li *ngIf="usernameRequested">Set your username so your public pages can be accessible from a customized URL
+            (e.g. Your favorites
+            page will be hosted at <strong>https://musicblobs.com/favorites/YourUserName</strong>).</li>
+          <li *ngIf="firstnameRequested">Set your first name so we can give you a personalized experience.</li>
+        </ul>
+        <form [formGroup]="usernameForm">
+          <ion-list>
+            <ion-item *ngIf="emailRequested">
+              <ion-label color="primary" stacked>E-mail Address</ion-label>
+              <ion-input formControlName="email" type="email" placeholder="E-mail Address" (ionChange)="updateEntry('email')"
+                (ionBlur)="onBlur('email')"></ion-input>
+            </ion-item>
+            <ion-item *ngIf="emailRequested && formErrors.email !== ''" class="form-error-message">
+              <small>{{ formErrors.email }}</small>
+            </ion-item>
+            <ion-item *ngIf="emailRequested && formErrors.email === ''" class="form-error-message">
+              <small>{{ emailAvailableStatus() }}</small>
+            </ion-item>
+            <ion-item *ngIf="usernameRequested">
+              <ion-label color="primary" stacked>Username</ion-label>
+              <ion-input formControlName="username" type="text" placeholder="Username" (ionChange)="updateEntry('username')"
+                (ionBlur)="onBlur('username')"></ion-input>
+            </ion-item>
+            <ion-item *ngIf="usernameRequested && formErrors.username !== ''" class="form-error-message">
+              <small>{{ formErrors.username }}</small>
+            </ion-item>
+            <ion-item *ngIf="usernameRequested && formErrors.username === ''" class="form-error-message">
+              <small>{{ usernameAvailableStatus() }}</small>
+            </ion-item>
+            <ion-item *ngIf="firstnameRequested">
+              <ion-label color="primary" stacked>First Name</ion-label>
+              <ion-input formControlName="firstname" type="text" placeholder="First Name" (ionChange)="updateEntry('firstname')"
+                (ionBlur)="onBlur('firstname')"></ion-input>
+            </ion-item>
+            <ion-item *ngIf="firstnameRequested" class="form-error-message">
+              <small>{{ formErrors.firstname }}</small>
+            </ion-item>
+          </ion-list>
+          <p>By submitting this information you agree to our
+            <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+              (debounceClick)="changePage('terms-of-service')">Terms of Service</a>,
+            <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy"
+              (debounceClick)="changePage('privacy-policy')">Privacy Policy</a>, and
+            <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright"
+              (debounceClick)="changePage('copyright')">Copyright Policy</a>.</p>
+          <ion-row>
+            <ion-col>
+              <button ion-button block class="heavy-font" appDebounceClick (debounceClick)="submitInformation()"
+                [disabled]="!usernameForm.valid">Submit</button>
+            </ion-col>
+          </ion-row>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

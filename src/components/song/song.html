@@ -1,0 +1,71 @@
+<a class="faux-row fadeIn href-injector" href="{{ getLink() }}" draggable="false" onclick="event.preventDefault();"
+  ripple-effect [class.current-track]="isCurrentSong()" [class.animated]="isAnimated" [class.disable-transition]="disableTransition">
+  <ion-icon name="arrow-dropright" class="arrow-drag-left"></ion-icon>
+  <ion-icon name="swap" class="drag-indicator"></ion-icon>
+  <div class="thumbnail-holder dragula-hook" appDebounceClick [stopPropagation]="true" [preventDefault]="true"
+    (debounceClick)="emulateSwipeRight();">
+    <div class="music-playing-indicator dragula-hook" *ngIf="isPlaying()">
+      <div class="middle dragula-hook">
+        <div class="music-playing dragula-hook">
+          <div class="bar bar1 dragula-hook" style="height: 15%;"></div>
+          <div class="bar bar2 dragula-hook" style="height: 75%;"></div>
+          <div class="bar bar3 dragula-hook" style="height: 25%;"></div>
+          <div class="bar bar4 dragula-hook" style="height: 90%;"></div>
+        </div>
+      </div>
+    </div>
+    <img #songImage [src]="albumArt" (error)="songImage.src = '/assets/images/placeholder-100.png'" (window:onresize)="albumArt = getAlbumArt()"
+      class="dragula-hook" alt="Album art for {{ track.title }}{{ track.artist !== '' ? ' by ' + track.artist : '' }}">
+  </div>
+  <div class="song-details-table">
+    <div class="song-details">
+      <span>{{track.title}}</span>
+      <h6 *ngIf="track.artist !== ''">{{track.artist}}</h6>
+      <div class="song-genres">
+        <ul>
+          <li class="duration-li">({{ track.duration | trackTime }})</li>
+          <li *ngFor="let genre of genres; let i = index;"><a href="{{ getGenreLink(genre) }}" appDebounceClick
+              [stopPropagation]="true" [preventDefault]="true" (debounceClick)="changeToGenre(genre)" class="underline-hover href-injector">{{
+              genre.title }}</a>{{ i !== (genres.length - 1) ? ', ' : ''}}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="meta-container" [class.disable-transition]="disableTransition" #row>
+    <div class="song-heart" appDebounceClick [stopPropagation]="true" [preventDefault]="true" [throttleTime]="1414"
+      (debounceClick)="toggleFavorite();mouseOver=true;" tappable [class.favorite]="isFavorite && authService.signedIn"
+      [class.over]="mouseOver" (mouseleave)="$event.stopPropagation(); mouseLeave()">
+      <div class="middle">
+        <ion-icon name="heart"></ion-icon>
+      </div>
+    </div>
+    <div class="score" appDebounceClick [stopPropagation]="true" [preventDefault]="true" (debounceClick)="emulateSwipeLeft();">
+      <div class="middle">
+        <div class="metric last-listened" *ngIf="isHistoryPage()">
+          <ion-icon name=""></ion-icon>
+          <span>Played {{ getDate(track.ts) | amTimeAgo }}</span>
+        </div>
+        <div class="metric" *ngIf="isSortedByHours()">
+          <ion-icon name="flame"></ion-icon>
+          <span>{{ track.hoursNumberOne | trackHours }}</span>
+        </div>
+        <div class="metric first-added" *ngIf="isSortedByDate()">
+          <ion-icon name="time"></ion-icon>
+          <span>{{ getDate(track.firstSeen) | date: 'shortDate' }}</span>
+        </div>
+        <div class="metric">
+          <ion-icon name="trending-up"></ion-icon>
+          <span>{{ track.musicblob | blobScore }}</span>
+        </div>
+        <div class="metric">
+          <ion-icon name="play"></ion-icon>
+          <span>{{ track.plays | blobScore }}</span>
+        </div>
+        <div class="metric">
+          <ion-icon name="heart" [class.not-favorite]="!isFavorite && authService.signedIn"></ion-icon>
+          <span>{{ track.favorites | blobScore }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</a>

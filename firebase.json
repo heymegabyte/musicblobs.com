@@ -1,0 +1,404 @@
+{
+  "hosting": {
+    "public": "www",
+    "trailingSlash": false,
+    "redirects": [{
+      "source": "/",
+      "destination": "/home",
+      "type": 301
+    }, {
+      "source": "/rss",
+      "destination": "/rss.xml",
+      "type": 301
+    }, {
+      "source": "/rss/",
+      "destination": "/rss.xml",
+      "type": 301
+    }, {
+      "source": "/rss/uploads",
+      "destination": "/rss/uploads.xml",
+      "type": 301
+    }, {
+      "source": "/rss/uploads/",
+      "destination": "/rss/uploads.xml",
+      "type": 301
+    }],
+    "rewrites": [{
+        "source": "/image/**",
+        "function": "SocialImageGenerator"
+      },
+      {
+        "source": "/embed/",
+        "destination": "/assets/players/embed.html"
+      },
+      {
+        "source": "/api/avatars/**",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/download/**",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/auth/url/spotify",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/play/add",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/favorite/add",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/validation",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/catalog/add",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/delete",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/catalog/remove",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/submit/link",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/copyright/report",
+        "function": "PublicAPI"
+      },
+      {
+        "source": "/api/auth/lastfm",
+        "function": "PublicAPI"
+      },
+      {
+        "source": "/api/mailchimp/unsubscribe",
+        "function": "PublicAPI"
+      },
+      {
+        "source": "/api/mailchimp/subscribe",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/lastfm/nowplaying",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/api/auth/spotify",
+        "function": "PublicAPI"
+      },
+      {
+        "source": "/api/firebase/topic/subscribe",
+        "function": "PublicAPI"
+      },
+      {
+        "source": "/api/firebase/topic/unsubscribe",
+        "function": "PublicAPI"
+      },
+      {
+        "source": "/rss.xml",
+        "function": "RSSHomeFeed"
+      },
+      {
+        "source": "/sitemap.xml",
+        "function": "SiteMap"
+      },
+      {
+        "source": "/rss/history/**",
+        "function": "RSSHistoryFeed"
+      },
+      {
+        "source": "/rss/home/**",
+        "function": "RSSDashboardFeed"
+      },
+      {
+        "source": "/rss/favorites/**",
+        "function": "RSSFavoritesFeed"
+      },
+      {
+        "source": "/rss/uploads.xml",
+        "function": "RSSUploadsFeed"
+      },
+      {
+        "source": "/rss/uploads/**",
+        "function": "RSSUserUploadsFeed"
+      },
+      {
+        "source": "/rss/**",
+        "function": "RSSChannelFeed"
+      },
+      {
+        "source": "/meta/**",
+        "function": "MetaEngine"
+      },
+      {
+        "source": "/opensearch/**",
+        "function": "OpenSearch"
+      },
+      {
+        "source": "/api/favorite/remove",
+        "function": "AuthenticatedAPI"
+      },
+      {
+        "source": "/home",
+        "destination": "/single-page-app.html"
+      },
+      {
+        "source": "/chromecast",
+        "destination": "/assets/players/receiver.html"
+      },
+      {
+        "source": "/chart/hypem/popular",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/all-music",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/alternative-rock",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/ambient",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/classical",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/country",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/dance-edm",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/dancehall",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/deep-house",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/disco",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/drum-bass",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/dubstep",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/electronic",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/folk-singer-songwriter",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/hip-hop-rap",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/house",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/indie",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/jazz-blues",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/latin",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/metal",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/piano",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/pop",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/rb-soul",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/reggae",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/reggaeton",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/rock",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/soundtrack",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/techno",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/trance",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/trap",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/triphop",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/chart/soundcloud/world",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/recent-uploads",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/help",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/home/**",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/uploads",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/uploads/**",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/history/**",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/favorites/**",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/search/**",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/privacy-policy",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/settings",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/terms-of-service",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/unsubscribe",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/copyright",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/copyright/report",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/visualizer/**",
+        "function": "TemplateEngine"
+      },
+      {
+        "source": "/api/search/**",
+        "function": "PublicAPI"
+      },
+      {
+        "source": "/api/uploadtrack",
+        "function": "AuthenticatedAPI"
+      }
+    ],
+    "headers": [{
+        "source": "**",
+        "headers": [{
+            "key": "Cache-Control",
+            "value": "max-age=0, must-revalidate"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self' https://musicblobs.com https://*.musicblobs.com googleads.g.doubleclick.net; script-src 'self' 'unsafe-inline' 'unsafe-eval' console.re https://*.googleapis.com https://cdnjs.cloudflare.com https://*.google.com https://*.algolianet.com http://localhost:* https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src 'self' data: https://*.googleusercontent.com https://platform-lookaside.fbsbx.com https://graph.facebook.com http://www.googletagmanager.com https://musicblobs.com blob: https://*.cloudfront.net https://*.googleapis.com https://*.musicblobs.com https://stats.g.doubleclick.net https://www.google.com https://www.google-analytics.com https://pagead2.googlesyndication.com; font-src 'self' https://fonts.googleapis.com; connect-src * 'self' console.re https://*.algolia.net https://*.google.com https://stats.g.doubleclick.net https://www.gstatic.com https://www.google-analytics.com https://fcm.googleapis.com https://firebasestorage.googleapis.com data: https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://api.ionicjs.com ws://localhost:* https://ipinfo.io https://musicblobs.com https://*.musicblobs.com; media-src 'self' https://*.musicblobs.com; object-src 'self' ; frame-src 'self' https://music-blobs.firebaseapp.com https://www.google.com https://embed.musicblobs.com; frame-ancestors 'self' ; report-uri https://musicblobs.report-uri.com/r/d/csp/enforce;"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(jpg|jpeg|gif|png|svg|json|ico|xml|js|css|woff2|eot|woff|ttf|map|txt)$",
+        "headers": [{
+          "key": "Cache-Control",
+          "value": "max-age=31536000"
+        }]
+      },
+      {
+        "source": "manifest.json",
+        "headers": [{
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }, {
+          "key": "Cache-Control",
+          "value": "max-age=0, must-revalidate"
+        }]
+      },
+      {
+        "source": "service-worker.js",
+        "headers": [{
+          "key": "Cache-Control",
+          "value": "max-age=0, must-revalidate"
+        }]
+      }
+    ]
+  },
+  "functions": {
+    "predeploy": [
+      "npm --prefix functions run lint",
+      "npm --prefix functions run build"
+    ],
+    "source": "functions"
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

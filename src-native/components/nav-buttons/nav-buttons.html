@@ -1,0 +1,42 @@
+<div id="cast" class="middle animated connecting" [class.fadeIn]="cast.isAvailable" [class.connecting]="cast.isConnecting" [class.connected]="cast.connected">
+  <button ion-button block appDebounceClick (debounceClick)="toggleCast()" tappable color="light">
+    <svg id="" x="0px" y="0px" width="100%" height="100%" viewBox="0 0 24 24">
+      <g>
+        <path id="arch0" class="svg arch" d="M1,18 L1,21 L4,21 C4,19.34 2.66,18 1,18 L1,18 Z"></path>
+        <path id="arch1" class="svg arch" d="M1,14 L1,16 C3.76,16 6,18.24 6,21 L8,21 C8,17.13 4.87,14 1,14 L1,14 Z"></path>
+        <path id="arch2" class="svg arch" d="M1,10 L1,12 C5.97,12 10,16.03 10,21 L12,21 C12,14.92 7.07,10 1,10 L1,10 Z"></path>
+        <path id="box" class="svg" d="M21,3 L3,3 C1.9,3 1,3.9 1,5 L1,8 L3,8 L3,5 L21,5 L21,19 L14,19 L14,21 L21,21 C22.1,21 23,20.1 23,19 L23,5 C23,3.9 22.1,3 21,3 L21,3 Z"></path>
+        <path id="boxfill" class="svg" d="M5,7 L5,8.63 C8,8.63 13.37,14 13.37,17 L19,17 L19,7 Z"></path>
+      </g>
+    </svg>
+    <span class="nav-button-text">Cast</span>
+  </button>
+</div>
+<div id="search" class="middle">
+  <button ion-button block appDebounceClick (debounceClick)="toggleSearch()" tappable color="light">
+    <ion-icon name="search"></ion-icon>
+    <span class="nav-button-text">Search</span>
+  </button>
+</div>
+<!--<div id="login" class="middle" *ngIf="!authProvider.signedIn">
+  <button ion-button block appDebounceClick (debounceClick)="actionSheet.openLoginMenu()" color="light">
+    <ion-icon name="log-in"></ion-icon>
+  </button>
+</div>-->
+<div id="options" class="middle">
+  <button ion-button block appDebounceClick (debounceClick)="actionSheet.openLoggedInMenu()" tappable color="light">
+    <ion-icon name="more"></ion-icon>
+    <span class="nav-button-text">More</span>
+  </button>
+</div>
+<div id="log-in" class="middle">
+  <button ion-button block appDebounceClick (debounceClick)="openLogin()" tappable color="light">
+    <ion-icon name="{{ authProvider.signedIn ? 'log-out' : 'log-in' }}"></ion-icon>
+    <span class="nav-button-text">{{ authProvider.signedIn ? 'Log Out' : 'Login' }}</span>
+  </button>
+</div>
+<!--<div id="sort-by" class="middle">
+  <button ion-button block appDebounceClick (debounceClick)="actionSheet.openSortMenu()" tappable color="light">
+    <ion-icon name="funnel"></ion-icon>
+  </button>
+</div>-->

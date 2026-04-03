@@ -1,0 +1,58 @@
+<ion-content [class.player-open]="audioPlayer.playerOpen">
+  <div ion-fixed class="bottom-level full-table animated fadeIn" [style.padding-right]="scrollbarWidth + 'px'" *ngIf="tracksProd.length === 0">
+    <div class="middle full-width animated loader" text-center>
+      <ion-spinner class="eighty" name="dots"></ion-spinner>
+      <h6 class="waiting-text" [class.show-load-step]="loadStep === 0">&nbsp;</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 1">Hold on... This is taking awhile.</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 2">Calling in the calvary</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 3">Sometimes it takes awhile...</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep > 3">Slow internet connection? Try reloading the app.</h6>
+    </div>
+  </div>
+  <page-title [title]="playListTitle" [icon]="iconSrc" [isChart]="true" [slug]="navParams.get('slug')"></page-title>
+  <ion-segment id="inner-segment" [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
+    <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'latest'" (debounceClick)="lastSeg = 'latest';" value="latest" tappable ripple-effect>
+      <button class="border-right" ion-item>
+        Latest
+      </button>
+    </ion-segment-button>
+    <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'popular'" (debounceClick)="lastSeg = 'popular';" value="popular" tappable ripple-effect>
+      <button class="border-right" ion-item>Popular</button>
+    </ion-segment-button>
+    <ion-segment-button value="sort" appDebounceClick (debounceClick)="lastSeg = 'sort';openSortBy()" tappable ripple-effect>
+      <button ion-item class="hide-mobile-segment">Sort{{ getSortBy() }}
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+      <button ion-item class="mobile-only-segment">Sort
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+    </ion-segment-button>
+  </ion-segment>
+  <div class="white-panel" itemprop="mainContentOfPage">
+    <div class="top-level virt-scroll" #virtualCanvas (window:resize)="windowResize()">
+      <ion-list class="song-ion-list">
+        <ion-item-sliding #slidingItem *ngFor="let track of tracksProd | shuffle: [shuffle, pageInitTime]; let i = index;">
+          <ion-item class="song-ion-item">
+            <song (swipeLeft)="emulateSwipeLeft(slidingItem)" (swipeRight)="emulateSwipeRight(slidingItem)" class="full-width" [trackInfo]="track" [songIndex]="i" appDebounceClick [stopPropagation]="true" (debounceClick)="playTrack(track, i)" tappable
+              #song></song>
+          </ion-item>
+          <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="right">
+            <button class="swipe-favorite btn-swipe" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
+              <ion-icon name="heart"></ion-icon>{{ song.isFavorite ? 'Remove' : 'Favorite' }}</button>
+            <button class="swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
+              <ion-icon name="share"></ion-icon>Share</button>
+          </ion-item-options>
+          <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="left">
+            <button class="swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
+              <ion-icon name="list"></ion-icon>Meta</button>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-list>
+    </div>
+  </div>
+  <ion-infinite-scroll [ngSwitch]="endOfList" (ionInfinite)="doInfinite($event)" *ngIf="hasData">
+    <music-list-footer *ngSwitchCase="true"></music-list-footer>
+    <ion-infinite-scroll-content *ngSwitchCase="false" loadingSpinner="dots" loadingText="Grabbing more music...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

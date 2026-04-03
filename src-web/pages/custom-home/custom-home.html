@@ -1,0 +1,285 @@
+<ion-content [class.player-open]="audioPlayer.playerOpen">
+  <page-title [title]="getTitle()" [ionIcon]="'home'" [playlistUID]="playlistUID" [unregisteredUser]="unregisteredUsername" [needsToRegister]="needsToRegisterUsername"></page-title>
+  <ion-segment id="inner-segment" [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
+    <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'latest'" (debounceClick)="lastSeg = 'latest'" value="latest" tappable ripple-effect>
+      <button class="border-right" ion-item>
+        Latest
+      </button>
+    </ion-segment-button>
+    <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'popular'" (debounceClick)="lastSeg = 'popular'" value="popular" tappable ripple-effect>
+      <button class="border-right" ion-item>Popular</button>
+    </ion-segment-button>
+    <ion-segment-button value="sort" appDebounceClick (debounceClick)="lastSeg = 'sort'; openSortBy()" tappable ripple-effect>
+      <button ion-item class="hide-mobile-segment">Sort{{ getSortBy() }}
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+      <button ion-item class="mobile-only-segment">Sort
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+    </ion-segment-button>
+  </ion-segment>
+  <div ion-fixed class="bottom-level full-table animated fadeIn" *ngIf="!hasNoPreferences && !musicReady" [style.padding-right]="scrollbarWidth + 'px'">
+    <div class="middle full-width loader" text-center>
+      <ion-spinner class="eighty" name="dots"></ion-spinner>
+      <h6 class="waiting-text" [class.show-load-step]="loadStep === 0">&nbsp;</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 1">Hold on... This is taking awhile.</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 2">Calling in the calvary</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 3">Sometimes it takes awhile...</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep > 3">Slow internet connection? Try reloading the app.</h6>
+    </div>
+  </div>
+  <div ion-fixed class="opacity-zero bottom-level full-table animated fadeIn load-step-14" [style.padding-right]="scrollbarWidth + 'px'"
+    *ngIf="hasNoPreferences && !waitingOnPreferences && ((!isOtherUser && !signedIn) || (isOtherUser && !signedIn) || (isOtherUser && signedIn)) && musicReady">
+    <div class="middle full-width animated" text-center>
+      <ion-icon name="home" class="dashboard-icon"></ion-icon>
+      <h6 *ngIf="!isOtherUser && !signedIn">
+        You are not currently signed in. Would you like to
+        <a class="underline-hover" appDebounceClick (debounceClick)="openLogin()">sign in</a> so you can set up your dashboard?</h6>
+      <h6 *ngIf="isOtherUser && !signedIn">This user has not set up their music preferences yet. Want to create your own customized dashboard that only shows
+        you the type of music you like?
+        <a class="underline-hover" appDebounceClick (debounceClick)="openLogin()">Sign in and create your personalized dashboard</a>.</h6>
+      <h6 *ngIf="isOtherUser && signedIn">This user has not set up their music preferences yet.
+        <a class="underline-hover" appDebounceClick (debounceClick)="navigateToUserDashboard()">Click here to navigate to your own dashboard</a>.</h6>
+    </div>
+  </div>
+  <div class="white-background">
+    <ion-row id="dashboard-overview" class="animated fadeIn content-padding" *ngIf="!hasNoPreferences && musicReady" style="background-color:#f5f5f5 !important;">
+      <ion-col>
+        <ion-card class="mobile-fix">
+          <ion-card-content>
+            <ion-card-title text-center>
+              Quick Actions
+            </ion-card-title>
+            <button ion-button block class="heavy-font btn-dark-secondary" appDebounceClick (debounceClick)="uploadSong()" style="margin-top:21px;" icon-start>
+              <ion-icon name="cloud-upload"></ion-icon>Upload Music</button>
+            <button ion-button block class="heavy-font btn-regular" appDebounceClick (debounceClick)="shuffleAndPlay()" style="margin-top:10px;" icon-start>
+              <ion-icon name="play"></ion-icon>Shuffle and Play</button>
+            <button ion-button block class="heavy-font btn-blue-hue" appDebounceClick (debounceClick)="openCustomize()" style="margin-top:11px;" icon-start>
+              <ion-icon name="brush"></ion-icon>{{ waitingOnPreferences ? 'Close Preferences' : 'Customize this Page' }}</button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col class="mobile-fix">
+        <ion-card class="card-button-hover">
+          <ion-card-content>
+            <ion-card-title text-center>
+              Overview
+            </ion-card-title>
+          </ion-card-content>
+          <button ion-item appDebounceClick (debounceClick)="openManageUploads()">
+            <ion-icon name='cloud-upload' item-start style="color: #55acee"></ion-icon>
+            Songs Uploaded
+            <ion-badge item-end>{{ userData.songsUploaded ? userData.songsUploaded : 0 }}</ion-badge>
+          </button>
+          <button ion-item appDebounceClick (debounceClick)="openHistory()">
+            <ion-icon name='play' item-start style="color: #62D6B8"></ion-icon>
+            Songs Finished
+            <ion-badge item-end>{{ userData.songsFinished ? userData.songsFinished : 0 }}</ion-badge>
+          </button>
+          <button ion-item appDebounceClick (debounceClick)="openFavorites()" class="no-border-bottom" style="margin-bottom: 4px;">
+            <ion-icon name='heart' item-start style="color: #f44336"></ion-icon>
+            Favorites
+            <ion-badge item-end>{{ numberOfFavorites ? numberOfFavorites : 0 }}</ion-badge>
+          </button>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </div>
+  <div class="virt-scroll white-panel" [class.full-height]="makeFullHeight" (window:resize)="onResize()">
+    <div class="white-panel-for-preferences">
+      <div id="select-preferences" class="full-table animated fadeIn" *ngIf="userData && (hasNoPreferences || waitingOnPreferences) && signedIn && !isOtherUser">
+        <h2 text-center class="direction-padding">Customize Your Preferences</h2>
+        <p class="direction-padding">Select genres you're interested in for your personalized homepage. When you're done, click the refresh button at
+          the bottom to see your homepage. You can manage and update your preferences later in the settings section (click
+          the "More" button in the top right).</p>
+        <ion-row>
+          <ion-col col-xl-3 col-md-6 col-12 class="no-padding-top-bottom">
+            <ion-item>
+              <ion-label>Popular Music</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['popular']" (ionChange)="preferenceChange('popular')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>All Music</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['all-music']" (ionChange)="preferenceChange('all-music')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Alternative Rock</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['alternative-rock']" (ionChange)="preferenceChange('alternative-rock')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Ambient</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['ambient']" (ionChange)="preferenceChange('ambient')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Classical</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['classical']" (ionChange)="preferenceChange('classical')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Country</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['country']" (ionChange)="preferenceChange('country')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Dance & EDM</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['dance-edm']" (ionChange)="preferenceChange('dance-edm')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Dancehall</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['dancehall']" (ionChange)="preferenceChange('dancehall')"></ion-checkbox>
+            </ion-item>
+          </ion-col>
+          <ion-col col-xl-3 col-md-6 col-12 class="no-padding-top-bottom">
+            <ion-item>
+              <ion-label>Deep House</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['deep-house']" (ionChange)="preferenceChange('deep-house')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Disco</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['disco']" (ionChange)="preferenceChange('disco')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Drum & Bass</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['drum-bass']" (ionChange)="preferenceChange('drum-bass')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Dubstep</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['dubstep']" (ionChange)="preferenceChange('dubstep')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Electronic</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['electronic']" (ionChange)="preferenceChange('electronic')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Folk & Singer-Songwriter</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['folk-singer-songwriter']" (ionChange)="preferenceChange('folk-singer-songwriter')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Hip-Hop & Rap</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['hip-hop-rap']" (ionChange)="preferenceChange('hip-hop-rap')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>House</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['house']" (ionChange)="preferenceChange('house')"></ion-checkbox>
+            </ion-item>
+          </ion-col>
+          <ion-col col-xl-3 col-md-6 col-12 class="no-padding-top-bottom">
+            <ion-item>
+              <ion-label>Indie</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['indie']" (ionChange)="preferenceChange('indie')"></ion-checkbox>
+            </ion-item>
+            <ion-item class="mobile-line-fix">
+              <ion-label>Jazz & Blues</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['jazz-blues']"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Latin</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['latin']" (ionChange)="preferenceChange('latin')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Metal</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['metal']" (ionChange)="preferenceChange('metal')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Piano</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['piano']" (ionChange)="preferenceChange('piano')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Pop</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['pop']" (ionChange)="preferenceChange('pop')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>R&B & Soul</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['rb-soul']" (ionChange)="preferenceChange('rb-soul')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Reggae</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['reggae']" (ionChange)="preferenceChange('reggae')"></ion-checkbox>
+            </ion-item>
+          </ion-col>
+          <ion-col col-xl-3 col-md-6 col-12 class="no-padding-top-bottom">
+            <ion-item>
+              <ion-label>Reggaeton</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['reggaeton']" (ionChange)="preferenceChange('reggaeton')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Rock</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['rock']" (ionChange)="preferenceChange('rock')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Soundtrack</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['soundtrack']" (ionChange)="preferenceChange('soundtrack')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Techno</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['techno']" (ionChange)="preferenceChange('techno')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Trance</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['trance']" (ionChange)="preferenceChange('trance')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Trap</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['trap']" (ionChange)="preferenceChange('trap')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Triphop</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['triphop']" (ionChange)="preferenceChange('triphop')"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>World</ion-label>
+              <ion-checkbox [(ngModel)]="preferences['world']" (ionChange)="preferenceChange('world')"></ion-checkbox>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col text-center>
+            <button ion-button icon-start class="heavy-font btn-dark-blue-hue" appDebounceClick (debounceClick)="submitNewPreferences()" [disabled]="submitDisabled()"
+              style="margin-bottom:14px;">
+              <ion-icon name="refresh"></ion-icon>Refresh with New Preferences</button>
+          </ion-col>
+        </ion-row>
+      </div>
+    </div>
+    <div class="white-panel" itemprop="mainContentOfPage" *ngIf="!hasNoPreferences && musicReady">
+      <div class="animated fadeIn">
+        <div *ngFor="let preference of userPreferences">
+          <div class="genre-title btn-regular" appDebounceClick (debounceClick)="changeToChart(preference)">
+            <div class="middle">
+              <h2>{{ preference.chart }}</h2>
+            </div>
+          </div>
+          <ng-container *ngIf="music[preference.slug]">
+            <ion-list class="song-ion-list">
+              <ng-container *ngFor="let track of music[preference.slug] | shuffle: [shuffle, pageInitTime]; let i = index;">
+                <ion-item-sliding #item class="song-ion-item-sliding" *ngIf="i < 6 || loadMore[preference.slug]">
+                  <ion-item class="song-ion-item">
+                    <song (swipeLeft)="emulateSwipeLeft(item)" (swipeRight)="emulateSwipeRight(item)" #song class="full-width" [trackInfo]="track" [songIndex]="i" tappable appDebounceClick [stopPropagation]="true" (debounceClick)="playTrack(track, i, preference)"></song>
+                  </ion-item>
+                  <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="right">
+                    <button class="swipe-favorite btn-swipe" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
+                      <ion-icon name="heart"></ion-icon>{{ song.isFavorite ? 'Remove' : 'Favorite' }}</button>
+                    <button class="swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
+                      <ion-icon name="share"></ion-icon>Share</button>
+                  </ion-item-options>
+                  <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="left">
+                    <button class="swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
+                      <ion-icon name="list"></ion-icon>Meta</button>
+                  </ion-item-options>
+                </ion-item-sliding>
+              </ng-container>
+            </ion-list>
+            <!--<song class="full-width" *ngFor="let track of tracksProd | shuffle: [shuffle, pageInitTime]; let i = index;" [trackInfo]="track"
+        [songIndex]="i" appDebounceClick [stopPropagation]="true" (debounceClick)="playTrack(track, i)" tappable #song (mousedown)="touchStart(i);"
+        (touchstart)="touchStart(i)"></song>-->
+          </ng-container>
+          <ion-row *ngIf="!loadMore[preference.slug]">
+            <ion-col text-center>
+              <button style="margin-bottom: 14px;" ion-button icon-start class="heavy-font btn-regular" appDebounceClick (debounceClick)="loadMore[preference.slug] = true">
+                <ion-icon name="add"></ion-icon>Load More {{ preference.chart === 'All Music' ? 'From All' : preference.chart }} Music</button>
+            </ion-col>
+          </ion-row>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dashboard-footer *ngIf="!hasNoPreferences && musicReady" class="animated fadeIn bottom-widget"></dashboard-footer>
+</ion-content>

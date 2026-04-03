@@ -1,0 +1,20 @@
+import { NgModule } from '@angular/core';
+import { IonicPageModule } from 'ionic-angular';
+
+import { SearchPage } from './search';
+import { ComponentsModule } from '../../components/components.module';
+import { PipesModule } from '../../pipes/pipes.module';
+import { DirectivesModule } from "../../directives/directives.module";
+
+@NgModule({
+  declarations: [
+    SearchPage,
+  ],
+  imports: [
+    IonicPageModule.forChild(SearchPage),
+    ComponentsModule,
+    PipesModule,
+    DirectivesModule
+  ],
+})
+export class SearchPageModule {}

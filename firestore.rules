@@ -1,0 +1,97 @@
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function userIsAdmin() {
+      return get(/databases/$(database)/documents/permissions/$(request.auth.uid)).data.isAdmin == true;
+    }
+    function userIsEditor() {
+      return get(/databases/$(database)/documents/permissions/$(request.auth.uid)).data.isEditor == true;
+    }
+    function userOwnsDocument(document) {
+      return exists(/databases/$(database)/documents/permissions/$(request.auth.uid)/documentsOwned/$(document));
+    }
+    function userCanUpdateTrack(track) {
+      return userIsAdmin() || userIsEditor() || userOwnsDocument(track);
+    }
+
+    match /{document=**} {
+    	allow read: if true;
+      allow write: if false;
+    }
+    match /permissions/{uid} {
+      allow read: if false;
+      allow write: if false;
+    }
+    match /music/{track} {
+      allow read: if true;
+      allow create: if false;
+      allow update: if request.auth != null && userCanUpdateTrack(track);
+      allow delete: if request.auth != null && userIsSuperAdmin();
+    }
+    match /music/{track}/docHistory/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /submits/{document} {
+      allow read: if false;
+      allow write: if false;
+    }
+    match /devices/{document} {
+    	allow read: if false;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null && userIsSuperAdmin();
+    }
+    match /music/{song}/usersWhoFavor/{uid} {
+    	allow read: if request.auth.uid == uid;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid} {
+    	allow read: if request.auth.uid == uid;
+      allow write: if request.auth.uid == uid
+    }
+    match /users/{uid}/favorites/{document} {
+      allow read: if true;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/geo/{ip} {
+    	allow read: if false;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/devices/{document} {
+    	allow read: if false;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/playStats/{document} {
+    	allow read: if true;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/userHistory/{document} {
+    	allow read: if false;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/submits/{document} {
+      allow read: if false;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/uploads/{document} {
+    	allow read: if true;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/oauth/{document} {
+      allow read: if request.auth.uid == uid;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/profiles/{document} {
+      allow read: if request.auth.uid == uid;
+      allow write: if request.auth.uid == uid;
+    }
+    match /users/{uid}/pushsubs/{document} {
+      allow read: if request.auth.uid == uid;
+      allow write: if request.auth.uid == uid;
+    }
+    match /avatars/{uid} {
+    	allow read: if true;
+      allow write: if request.auth.uid == uid;
+    }
+  }
+}

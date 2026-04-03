@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Music Blobs Chromecast</title>
+  <!--<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://musicblobs.com https://*.musicblobs.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://ajax.googleapis.com https://cdnjs.cloudflare.com https://storage.googleapis.com https://apis.google.com https://www.google.com https://*.algolianet.com http://localhost:* https://www.googletagmanager.com https://www.gstatic.com https://www.google-analytics.com http://www.gstatic.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com ; img-src 'self' data: https://*.googleusercontent.com https://platform-lookaside.fbsbx.com https://graph.facebook.com http://www.googletagmanager.com https://musicblobs.com blob: https://*.cloudfront.net https://storage.googleapis.com https://*.musicblobs.com https://stats.g.doubleclick.net https://www.google.com https://firebasestorage.googleapis.com https://www.google-analytics.com; font-src 'self' https://fonts.googleapis.com; connect-src 'self' https://*.algolia.net https://*.google.com https://stats.g.doubleclick.net https://www.gstatic.com https://www.google-analytics.com https://fcm.googleapis.com https://firebasestorage.googleapis.com data: https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://api.ionicjs.com ws://localhost:* https://ipinfo.io https://musicblobs.com https://*.musicblobs.com; media-src 'self' https://*.musicblobs.com; frame-src 'self' https://music-blobs.firebaseapp.com https://www.google.com https://embed.musicblobs.com;">
+  <meta http-equiv="X-UA-Compatible" content="chrome=1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="x-rim-auto-match" content="none" />-->
+  <meta name="description" content="Want to find the best new music before it's on the radio? Music Blobs is a new music finding service that's currently in beta but open to the public. Listen to the next Cardi B single before the rest of your friends!">
+  <meta name="keywords" content="free music popular tracks visualizer playlists audio new webapp download android ios app beta alt-rock alternative hypem soundcloud classical country dance edm house disco drums bass dubstep electronic folk hiphop rap house indie jazz metal piano pop rnb reggae reggaeton rock techno trance">
+  <meta name="theme-color" content="#203045">
+  <meta name="geography" content="USA">
+  <meta name="contact" content="help@musicblobs.com" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icon/favicon-16x16.png">
+  <style>
+    body {
+      background: #203045;
+      --playback-logo-image: url("https://musicblobs.com/assets/icon/logo-chromecast.png");
+      --background-color: #203045;
+      --theme-hue: 50;
+      --background-image: url("https://musicblobs.com/assets/icon/logo-chromecast.png");
+      --background-size: auto;
+      --progress-color: #62d6b8;
+      --pause-image: url('data:image/svg+xml;utf8,<svg width="1792" height="1792" viewBox="0 0 1792 1792" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M1664 192v1408q0 26-19 45t-45 19h-512q-26 0-45-19t-19-45v-1408q0-26 19-45t45-19h512q26 0 45 19t19 45zm-896 0v1408q0 26-19 45t-45 19h-512q-26 0-45-19t-19-45v-1408q0-26 19-45t45-19h512q26 0 45 19t19 45z"/></svg>');
+    }
+
+  </style>
+  <script type="text/javascript" src="https://embed.musicblobs.com/assets/js/receiver-framework.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-33859815-10"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'UA-33859815-10');
+
+  </script>
+</head>
+
+<body>
+  <cast-media-player></cast-media-player>
+  <script>
+    function sendMessage(senderId, type, message) {
+      window.receiverContext.sendCustomMessage('urn:x-cast:com.musicblobs.receiver', senderId[0], {
+        type: 'status',
+        message: message
+      });
+    }
+    window.senderId = [];
+    window.receiverContext = cast.framework.CastReceiverContext.getInstance();
+    window.receiverContext.addCustomMessageListener('urn:x-cast:com.musicblobs', (event) => {
+      console.error('customMessage', event);
+    });
+    window.receiverPlayerManager = window.receiverContext.getPlayerManager();
+    window.receiverPlayerManager.addEventListener(
+      cast.framework.events.EventType.ALL, (event) => {
+        if (event.type !== "TIME_UPDATE") {
+          console.log(event);
+        }
+        switch (event.type) {
+          case 'TIME_UPDATE':
+            break;
+          case 'CAN_PLAY':
+            break;
+          case 'CAN_PLAY_THROUGH':
+            break;
+          case 'DURATION_CHANGE':
+            break;
+          case 'EMPTIED':
+            break;
+          case 'ENDED':
+            break;
+          case 'LOADED_DATA':
+            break;
+          case 'LOADED_METADATA':
+            break;
+          case 'LOAD_START':
+            break;
+          case 'PAUSE':
+            break;
+          case 'PLAY':
+            break;
+          case 'PLAYING':
+            break;
+          case 'PROGRESS':
+            break;
+          case 'RATE_CHANGE':
+            break;
+          case 'SEEKED':
+            break;
+          case 'SEEKING':
+            break;
+          case 'STALLED':
+            break;
+          case 'TIME_UPDATE':
+            break;
+          case 'SUSPEND':
+            break;
+          case 'WAITING':
+            break;
+          case 'BITRATE_CHANGED':
+            break;
+          case 'BREAK_STARTED':
+            break;
+          case 'BREAK_ENDED':
+            break;
+          case 'BREAK_CLIP_LOADING':
+            break;
+          case 'BREAK_CLIP_STARTED':
+            break;
+          case 'BREAK_CLIP_ENDED':
+            break;
+          case 'BUFFERING':
+            break;
+          case 'CACHE_LOADED':
+            break;
+          case 'CACHE_HIT':
+            break;
+          case 'CACHE_INSERTED':
+            break;
+          case 'CLIP_STARTED':
+            break;
+          case 'CLIP_ENDED':
+            break;
+          case 'EMSG':
+            break;
+          case 'ERROR':
+            break;
+          case 'ID3':
+            break;
+          case 'MEDIA_STATUS':
+            break;
+          case 'MEDIA_INFORMATION_CHANGED':
+            break;
+          case 'MEDIA_FINISHED':
+            break;
+          case 'PLAYER_PRELOADING':
+            break;
+          case 'PLAYER_PRELOADING_CANCELLED':
+            break;
+          case 'PLAYER_LOAD_COMPLETE':
+            //window.audioTracksManager = window.receiverPlayerManager.getAudioTracksManager();
+            //console.warn('audioTracksManager', window.audioTracksManager);
+            //const tracks = window.audioTracksManager.getTracks();
+            //console.log('Tracks', tracks);
+            break;
+          case 'PLAYER_LOADING':
+            break;
+          case 'SEGMENT_DOWNLOADED':
+            break;
+          case 'REQUEST_SEEK':
+            break;
+          case 'REQUEST_LOAD':
+            break;
+          case 'REQUEST_STOP':
+            break;
+          case 'REQUEST_PAUSE':
+            break;
+          case 'REQUEST_PRECACHE':
+            break;
+          case 'REQUEST_PLAY':
+            break;
+          case 'REQUEST_SKIP_AD':
+            break;
+          case 'REQUEST_PLAY_AGAIN':
+            break;
+          case 'REQUEST_PLAYBACK_RATE_CHANGE':
+            break;
+          case 'REQUEST_VOLUME_CHANGE':
+            break;
+          case 'REQUEST_EDIT_TRACKS_INFO':
+            break;
+          case 'REQUEST_EDIT_AUDIO_TRACKS':
+            break;
+          case 'REQUEST_SET_CREDENTIALS':
+            break;
+          case 'REQUEST_LOAD_BY_ENTITY':
+            break;
+          case 'REQUEST_USER_ACTION':
+            break;
+          case 'REQUEST_DISPLAY_STATUS':
+            break;
+          case 'REQUEST_CUSTOM_COMMAND':
+            break;
+          case 'REQUEST_FOCUS_STATE':
+            break;
+          case 'REQUEST_QUEUE_LOAD':
+            if (window.senderId.indexOf(event.senderId) === -1) {
+              window.senderId.push(event.senderId);
+            }
+            var capabilities = window.receiverContext.getDeviceCapabilities();
+            if (capabilities.display_supported && event.requestData && event.requestData.items && event.requestData.items
+              .length >
+              0) {
+              var items = event.requestData.items;
+              var paras = document.getElementsByClassName('preload-album-art');
+              while (paras[0]) {
+                paras[0].parentNode.removeChild(paras[0]);
+              }
+              for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                if (item.media && item.media.metadata && item.media.metadata.images && item.media.metadata.images[0] &&
+                  item.media.metadata.images[0].url) {
+                  var preloadLink = document.createElement("link");
+                  preloadLink.href = item.media.metadata.images[0].url;
+                  preloadLink.rel = "preload";
+                  preloadLink.as = "image";
+                  preloadLink.class = "preload-album-art";
+                  document.head.appendChild(preloadLink);
+                }
+              }
+            }
+            break;
+          case 'REQUEST_QUEUE_INSERT':
+            break;
+          case 'REQUEST_QUEUE_UPDATE':
+            if (event.requestData && event.requestData.jump) {
+              const indexChange = event.requestData.jump;
+              sendMessage(event.senderId, 'index_change', indexChange);
+            }
+            break;
+          case 'REQUEST_QUEUE_REMOVE':
+            break;
+          case 'REQUEST_QUEUE_REORDER':
+            break;
+          case 'REQUEST_QUEUE_GET_ITEM_RANGE':
+            break;
+          case 'REQUEST_QUEUE_GET_ITEMS':
+            break;
+          case 'REQUEST_QUEUE_GET_ITEM_IDS':
+            break;
+          case 'LIVE_ENDED':
+            break;
+          default:
+            break;
+        }
+      }
+    );
+    window.receiverContext.start({
+      customNamespaces: {
+        'urn:x-cast:com.musicblobs.receiver': cast.framework.system.MessageType.JSON
+      },
+      statusText: 'Ready to blobcast?',
+      touchScreenOptimizedApp: true,
+      supportedCommands: cast.framework.messages.Command.ALL_BASIC_MEDIA | cast.framework.messages.Command.QUEUE_PREV |
+        cast.framework.messages.Command.QUEUE_NEXT
+    });
+
+  </script>
+</body>
+
+</html>

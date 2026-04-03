@@ -1,0 +1,50 @@
+<div class="page-title" itemscope itemtype="http://schema.org/WPHeader">
+  <ion-grid>
+    <ion-row>
+      <ion-col text-center>
+        <div class="center-fix" [class.fix-charts]="ionIcon !== 'heart' && ionIcon !== 'time' && ionIcon !== 'home' && ionIcon !== 'cloud-upload'">
+          <ng-container *ngIf="getAvatar()">
+            <meta itemprop="thumbnailUrl" content="{{ 'https://musicblobs.com' + getAvatar() }}" />
+            <img #avatarImage id="user-avatar" [class.custom-avatar]="isCustomAvatar" *ngIf="ionIcon === 'home' || ionIcon === 'heart' || ionIcon === 'time' || ionIcon === 'cloud-upload'"
+              [src]="getAvatar()" alt="User avatar" (error)="avatarImage.src = '/assets/avatars/avatar-error.jpg'">
+          </ng-container>
+          <ng-container *ngIf="ionIcon !== 'heart' && ionIcon !== 'time' && ionIcon !== 'home' && ionIcon !== 'cloud-upload' && ionIcon !== 'people'">
+            <meta itemprop="thumbnailUrl" content="{{ 'https://musicblobs.com' + icon }}" />
+            <img class="page-title-icon-image" src="{{ icon }}" alt="{{ title }} Icon">
+          </ng-container>
+          <ng-container *ngIf="ionIcon === 'people'">
+            <ion-icon name="{{ ionIcon }}" class="cloud-upload-icon"></ion-icon>
+          </ng-container>
+          <div class="table">
+            <div class="middle">
+              <h1 itemprop="headline" *ngIf="!titleMobile">{{ title }}</h1>
+              <h1 itemprop="headline" *ngIf="titleMobile">{{ titleMobile }}</h1>
+              <a class="href-injector" href="{{ getRSSUrl() }}" onclick="event.preventDefault();" itemprop="sameAs">
+                <ion-icon class="rss-link" name="logo-rss" appDebounceClick (debounceClick)="openRSS()"></ion-icon>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="upload-new-song" *ngIf="ionIcon === 'cloud-upload' || ionIcon === 'people'" [class.is-user-uploads]="isUserUploads">
+          <div class="upload-new-song-cell">
+            <button class="btn-regular" ion-button icon-start appDebounceClick (debounceClick)="uploadNewSong()">
+              <ion-icon name="add"></ion-icon>Upload New Song
+            </button>
+          </div>
+        </div>
+        <div class="upload-new-song is-user-uploads is-chart" *ngIf="isChart">
+          <div class="upload-new-song-cell">
+            <button class="btn-regular" ion-button icon-start appDebounceClick (debounceClick)="uploadNewLink()">
+              <ion-icon name="add"></ion-icon>Add New Song
+            </button>
+          </div>
+        </div>
+        <h6 class="register-status-message" *ngIf="unregisteredUsername">This username is not currently registered. <a
+            class="underline-hover" appDebounceClick (debounceClick)="openLogin()">Sign up today</a> and claim this
+          page as your own.</h6>
+        <h6 class="register-status-message" *ngIf="needsToRegisterUsername">This user has not registered a username. If
+          this is your page, you can change your username (and avatar) in the settings section.</h6>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</div>

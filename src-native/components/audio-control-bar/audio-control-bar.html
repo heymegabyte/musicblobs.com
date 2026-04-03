@@ -1,0 +1,42 @@
+<div *ngIf="track" #toggle class="audio-progress-toggle" appDebounceClick [disableHaptic]="true" (debounceClick)="setProgress($event);"
+  tappable>
+  <div *ngIf="track.id === audioPlayer.trackData.id" class="audio-bar-progress" [style.display]="audioPlayer.progressNotReady ? 'none' : 'block'"
+    [style.width]="audioPlayer.progressNotReady ? 0 : progressWidth() | progress">
+  </div>
+  <div class="audio-bar-meta">
+    <h4 [class.no-artist]="track.artist === ''">{{ track.title }}</h4>
+    <h6>{{ track.artist }}</h6>
+  </div>
+  <div class="click-mask"></div>
+  <div class="prev-song-control">
+    <div class="middle">
+      <div class="ignore-seek" (mouseover)="ignoreSeek = true;" (mouseleave)="ignoreSeek = false;">
+        <ion-icon name="skip-backward" (tap)="logTap();prevSong()" tappable></ion-icon>
+      </div>
+    </div>
+  </div>
+  <div class="song-heart" [class.favorite]="isFavorite && authService.signedIn" [class.over]="mouseOver">
+    <div class="middle">
+      <div class="ignore-seek" (mouseover)="ignoreSeek = true" (mouseleave)="mouseLeave(); ignoreSeek = false;">
+        <ion-icon name="heart" (tap)="logTap();toggleFavorite();mouseOver=true;" tappable></ion-icon>
+      </div>
+    </div>
+  </div>
+  <div class="audio-bar-controls">
+    <div class="middle">
+      <div class="ignore-seek" (mouseover)="ignoreSeek = true;" (mouseleave)="ignoreSeek = false;">
+        <ion-icon name="{{ audioPlayer.isSongPlaying() && track.id === audioPlayer.trackData.id ? 'pause' : 'play' }}"
+          (tap)="logTap();audioPlayer.togglePlay();" tappable></ion-icon>
+      </div>
+    </div>
+  </div>
+  <div class="next-song-control">
+    <div class="middle">
+      <div class="ignore-seek" (mouseover)="ignoreSeek = true;" (mouseleave)="ignoreSeek = false;">
+        <ion-icon name="skip-forward" (tap)="logTap();nextSong()" tappable></ion-icon>
+      </div>
+    </div>
+  </div>
+  <span *ngIf="track.id === audioPlayer.trackData.id" class="time" [style.display]="!audioPlayer.progressNotReady && totalTime() ? 'block' : 'none'">{{
+    currentTime() | trackTime }} / {{ totalTime() | trackTime }}</span>
+</div>

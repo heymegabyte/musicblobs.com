@@ -1,0 +1,33 @@
+page-history {
+  #heart {
+    font-size: 2.4rem;
+    color: #00BCD4;
+  }
+  .history-icon {
+    font-size: 5rem;
+  }
+  .opacity-zero {
+    opacity: 0;
+  }
+  .toolbar-content #page-title {
+    left: 74px;
+  }
+  @media (max-width: 850px) {
+    song .score .metric:nth-child(4) {
+      display: block;
+    }
+    song .score .metric:nth-child(5) {
+      display: none;
+    }
+  }
+  @media (min-width: 901px) {
+    song .song-details {
+      width: calc(100% - 437px);
+    }
+  }
+  @media(min-width: 1000px) {
+    song .song-details {
+      width: calc(100% - 450px);
+    }
+  }
+}

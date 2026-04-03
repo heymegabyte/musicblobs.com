@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "production": "music-blobs",
+    "default": "music-blobs"
+  }
+}

@@ -1,0 +1,56 @@
+page-favorites {
+    #heart {
+        font-size: 2.4rem;
+        color: #f44336;
+    }
+
+    .drag-and-drop-close {
+      position: absolute;
+      right: 24px;
+      top: 14px;
+      font-size: 3rem;
+      color: color($colors, secondary);
+    }
+
+    #drag-and-drop-notify {
+      margin-top: 48px;
+      position: relative;
+      padding: 24px;
+      background-color: blue;
+      h6 {
+        margin-top: 0;
+        font-weight: bold;
+      }
+      .drag-and-drop-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+    }
+
+    .toolbar-content #page-title {
+        left: 74px;
+    }
+    .no-results-middle {
+      .icon {
+        font-size: 5rem;
+      }
+    }
+    .ion-md-heart {
+      text-shadow: none;
+    }
+
+    .heart-favorites:before {
+      color: color($colors, danger);
+    }
+    a {
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.333s ease-in-out;
+    }
+    a:hover {
+      opacity: 0.8;
+    }
+    a:active {
+      opacity: 0.69;
+    }
+}

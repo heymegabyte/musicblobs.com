@@ -1,0 +1,7 @@
+{
+  "name": "tumblr-test",
+  "version": "1",
+  "dependencies": {
+    "tumblr": "^0.4.1"
+  }
+}

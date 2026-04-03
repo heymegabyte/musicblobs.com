@@ -1,0 +1,10 @@
+{
+  "name": "acr-refresh",
+  "version": "1",
+  "dependencies": {
+    "acrcloud": "^1.3.0",
+    "firebase-admin": "^6.0.0",
+    "fs": "0.0.1-security",
+    "mp3-cutter": "^1.0.0"
+  }
+}

@@ -1,0 +1,334 @@
+page-home {
+  .slider-nav-arrow {
+    position: absolute;
+    top: 50%;
+    position: absolute;
+    font-size: 9rem;
+    z-index: 5;
+    color: white;
+    margin-top: -4.5rem;
+    cursor: pointer;
+    transition: all 0.333s ease-in-out;
+  }
+  .slider-nav-arrow:hover {
+    opacity: 0.69;
+  }
+  .slider-nav-arrow:active {
+    opacity: 0.41;
+  }
+  .slider-nav-arrow-right {
+    right: 11px;
+  }
+  .slide-nav-arrow-left {
+    left: 11px;
+  }
+  .slide-zoom {
+    display: table;
+  }
+  .white-background {
+    background-color: white;
+  }
+  #channel-icon {
+    float: left;
+    display: inline-block;
+    margin-left: 4px;
+  }
+  .toolbar-title {
+    padding: 0 30px !important;
+  }
+  .white-panel {
+    position: relative;
+    z-index: 1;
+  }
+  .intro-text-container {
+    background-color: rgba(32, 48, 69, 0.69);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 3px;
+    position: relative;
+  }
+  #home-loading-table {
+    pointer-events: none;
+    z-index: 3;
+    background-color: transparent;
+  }
+  .top-level {
+    background-color: white;
+  }
+  #background-cover {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    background: url('../assets/images/headphone-girl.png');
+    background-repeat: no-repeat;
+  }
+  #particles-js {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    opacity: 0;
+  }
+  #color-fade {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    opacity: 0.49;
+  }
+  .z-index-fix {
+    z-index: 3;
+  }
+  .sticky.hero {
+    width: 100%;
+  }
+  ion-infinite-scroll {
+    position: relative;
+    bottom: 0;
+    z-index: 2;
+  }
+  ion-segment.segment ion-segment-button.segment-button {
+    height: 50px;
+  }
+  /*.sticky-bar ion-segment {
+    top: 54px;
+  }*/
+  ion-segment-button {
+    border-top: 4px solid color($colors, primary);
+  }
+  .intro {
+    text-align: center;
+    pointer-events: none;
+    display: table-cell;
+    vertical-align: middle;
+    margin: 0 auto;
+    h1, h2 {
+      font-weight: 700;
+      padding-left: 24px;
+      padding-right: 24px;
+      color: white;
+    }
+    p {
+      padding-left: 24px;
+      padding-right: 24px;
+      color: white;
+      font-size: 1.69rem;
+      line-height: 1.32;
+    }
+    button {
+      pointer-events: all;
+    }
+    .button-inner {
+      color: white;
+      font-weight: 700;
+    }
+  }
+  .intro,
+  .sticky.hero {
+    height: 450px;
+    max-height: calc(100vh - 333px);
+    min-height: 350px;
+  }
+  #background-cover,
+  #particles-js {
+    height: 100%;
+    max-height: 100%;
+    background-size: 1500px;
+  }
+  #top-ranking-music {
+    position: absolute;
+    transform: translateY(-100%);
+    opacity: 0.91;
+  }
+  @media (max-width: 3500px) {}
+  @media (max-width: 3000px) {}
+  @media (max-width: 2500px) {}
+  @media (max-width: 2000px) {}
+  @media (max-width: 1750px) {
+    #background-cover {
+      background-position-x: calc(100% - 300px);
+    }
+  }
+  @media (max-width: 1500px) {
+    #background-cover {
+      background-position-x: calc(100% - 140px);
+    }
+  }
+  @media (max-width: 1250px) {
+    #background-cover {
+      background-position-x: calc(100% + 100px);
+    }
+  }
+  @media (max-width: 1000px) {
+    #background-cover {
+      background-position-x: calc(100% + 200px);
+    }
+  }
+  @media (max-width: 900px) {
+    #background-cover {
+      background-position-x: calc(100% + 300px);
+    }
+  }
+  @media (max-width: 800px) {
+    #background-cover {
+      background-position-x: calc(100% + 400px);
+    }
+  }
+  @media (max-width: 700px) {
+    #background-cover {
+      background-position-x: calc(100% + 500px);
+    }
+  }
+  @media (max-width: 600px) {
+    #background-cover {
+      background-position-x: calc(100% + 430px);
+      background-size: 1200px;
+    }
+    .intro {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+    .intro-text-container {
+      max-width: 480px;
+    }
+    .intro,
+    .sticky.hero,
+    #background-cover,
+    #particles-js {
+      height: 369px;
+    }
+  }
+  @media (max-width: 500px) {
+    #background-cover {
+      background-position-x: calc(100% + 400px);
+      background-size: 1100px;
+    }
+    .intro {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+      h1, h2 {
+        font-size: 2.1rem;
+        line-height: 1;
+      }
+    }
+    .intro-text-container {
+      max-width: 380px;
+    }
+    .intro,
+    .sticky.hero,
+    #background-cover,
+    #particles-js {
+      height: 350px;
+    }
+  }
+  @media (max-width: 400px) {
+    .zoom-on-mobile {
+      zoom: 0.9;
+    }
+    #background-cover {
+      background-position-x: calc(100% + 380px);
+      background-size: 1000px;
+    }
+    .intro,
+    .sticky.hero,
+    #background-cover,
+    #particles-js {
+      height: 330px;
+    }
+    .hidden-on-mobile {
+      display: none;
+    }
+    .intro {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      h1, h2 {
+        font-size: 1.9rem;
+        margin-top: 9px;
+      }
+      p {
+        margin-top: 5px;
+        margin-bottom: 5px;
+      }
+    }
+    .intro-text-container {
+      max-width: 330px;
+    }
+  }
+  @media (max-width: 350px) {
+    .zoom-on-mobile {
+      zoom: 0.86;
+    }
+    #background-cover {
+      background-position-x: calc(100% + 390px);
+      background-size: 1000px;
+    }
+    .intro,
+    .sticky.hero,
+    #background-cover,
+    #particles-js {
+      height: 350px;
+    }
+    .intro {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+    .intro-text-container {
+      max-width: 320px;
+    }
+  }
+  #editors-picks {
+    border-bottom: 4px solid color($colors, primary);
+    #title-container {
+      padding: 24px;
+      background-color: color($colors, secondary);
+      width: 100%;
+    }
+    h3 {
+      text-align: center;
+      font-weight: 700;
+      color: white;
+      margin: 0;
+    }
+  }
+  #home-loading-table {
+    display: table;
+    width: 100%;
+    height: 200px;
+    position: absolute;
+  }
+}
+
+@media(max-width: 540px) {
+  page-home .intro {
+    p {
+      font-size: 1.44rem;
+      line-height: 1.81rem;
+    }
+  }
+}
+
+@media (max-height: 400px) {
+  .intro,
+  .sticky.hero,
+  #background-cover,
+  #particles-js {
+    height: 240px;
+  }
+}
+
+@media (max-height: 500px) {
+  .intro,
+  .sticky.hero,
+  #background-cover,
+  #particles-js {
+    height: 260px;
+  }
+}
+
+@media (max-height: 600px) {
+  .intro,
+  .sticky.hero,
+  #background-cover,
+  #particles-js {
+    height: 300px;
+  }
+}

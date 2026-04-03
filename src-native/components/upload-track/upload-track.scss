@@ -1,0 +1,57 @@
+upload-track {
+  h6 {
+    margin-top: 2.4rem;
+  }
+  ion-segment.segment ion-segment-button.segment-button {
+    height: 59px;
+    transition: none;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 55px;
+    color: #a4b9d5;
+    border-top-left-radius: 4px !important;
+    border-top-right-radius: 4px !important;
+  }
+  .croppie-not-ready {
+    pointer-events: none;
+  }
+  .genre-checkboxes {
+    background-color: white;
+    max-height: 300px;
+    overflow-y: scroll;
+    border-radius: 4px;
+  }
+  .hover-effect-for-upload {
+    transition: all 0.333s ease-in-out;
+    cursor: pointer;
+    position: relative;
+  }
+  .hover-effect-for-upload:hover button {
+    background-color: darken(color($colors, primary), 8%);
+  }
+  .hover-effect-for-upload:active button {
+    background-color: darken(color($colors, primary), 14%);
+  }
+  .upload-disclaimer {
+    text-align: center;
+    font-style: italic;
+  }
+  .upload-progress-bar,
+  .file-input {
+    opacity: 0;
+    position: absolute;
+    pointer-events: all;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    z-index: 999;
+    cursor: pointer;
+    transition: all 0.333s ease-in-out;
+  }
+  .upload-progress-bar {
+    background-color: rgba(0, 0, 0, 0.59);
+    opacity: 1;
+    pointer-events: none;
+  }
+}

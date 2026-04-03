@@ -1,0 +1,238 @@
+song-meta {
+  .text-selectable {
+    user-select: text;
+  }
+  .unsure {
+    font-style: italic;
+    font-weight: bold;
+  }
+  .break-all {
+    word-break: break-all;
+  }
+  .vendor-links button {
+    width: 100%;
+  }
+  .copy-wrap {
+    white-space: nowrap;
+    font-weight: bold;
+  }
+  .checkbox-icon {
+    height: 14px;
+    width: 14px;
+  }
+  ion-label {
+    font-size: 14px;
+  }
+  .genres-list {
+    overflow-y: scroll;
+    max-height: 300px;
+    border-radius: 4px;
+  }
+  .editor-active {
+    background-color: #E3F2FD;
+  }
+  .hide-for-user-upload {
+    display: none;
+  }
+  color: color($colors, secondary);
+  .ion-md-heart {
+    color: #f44336;
+  }
+  .ion-md-play {
+    color: color($colors, primary);
+  }
+  .is-chart {
+    max-width: 1100px !important;
+  }
+  #email-login-container {
+    transition: all 0.333s ease-in-out;
+  }
+  #email-login-body {
+    overflow-x: hidden;
+  }
+  .embed-code {
+    margin-bottom: 24px;
+  }
+  .hide-chart {
+    display: none;
+  }
+  .hide-when-not-saving {
+    display: none;
+  }
+  a {
+    word-break: break-all;
+    text-decoration: none;
+    font-weight: 700;
+    color: color($colors, primary);
+    transition: all 0.333s ease-in-out;
+  }
+  a:hover {
+    opacity: 0.8;
+  }
+  a:active {
+    opacity: 0.69;
+  }
+  ion-input input {
+    text-align: left;
+  }
+  #canvas {
+    max-width: 100%;
+    min-height: 370px !important;
+    margin-bottom: 35px;
+  }
+  .embed-iframe {
+    width: 100%;
+    min-height: 569px;
+  }
+  .embed-code .text-input-md {
+    overflow-wrap: break-word;
+    word-break: break-all;
+    font-family: "Lucida Console", Monaco, monospace;
+    user-select: all;
+  }
+  .song-meta {
+    .icon-md {
+      margin-right: 8px;
+    }
+    .icon-md.ion-md-alert {
+      margin-right: 0;
+    }
+    ion-col:first-child {
+      max-width: 140px;
+      font-weight: bold;
+    }
+    ion-row {
+      border-bottom: 1px solid #dadada;
+    }
+    ion-col>ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+  }
+  .metric-help .button-inner {
+    font-weight: bold;
+  }
+  .metric-help {
+    margin-top: 0;
+  }
+  .croppie-container {
+    height: auto;
+  }
+  .font-bold,
+  .font-bold .button-inner {
+    font-weight: bold;
+  }
+  .croppie-not-ready {
+    pointer-events: none;
+  }
+  .hover-effect-for-upload, .hover-effect-for-upload-hue {
+    transition: all 0.333s ease-in-out;
+    cursor: pointer;
+    position: relative;
+    margin-top: 0;
+  }
+  .hover-effect-for-upload:hover button {
+    background-color: darken(color($colors, secondary), 8%);
+  }
+  .hover-effect-for-upload:active button {
+    background-color: darken(color($colors, secondary), 14%);
+  }
+  .upload-progress-bar,
+  .file-input {
+    opacity: 0;
+    position: absolute;
+    pointer-events: all;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    z-index: 999;
+    cursor: pointer;
+    transition: all 0.333s ease-in-out;
+  }
+  .upload-progress-bar {
+    background-color: rgba(0, 0, 0, 0.59);
+    opacity: 1;
+    pointer-events: none;
+  }
+  .form-padding-fix ion-item:nth-last-child(2) {
+    padding-bottom: 11px;
+  }
+
+  @media (max-width: 600px) {
+    .embed-iframe {
+      min-height: 550px;
+    }
+  }
+  @media (max-width: 580px) {
+    .embed-iframe {
+      min-height: 520px;
+    }
+  }
+  @media (max-width: 560px) {
+    .embed-iframe {
+      min-height: 490px;
+    }
+  }
+  @media (max-width: 540px) {
+    .embed-iframe {
+      min-height: 469px;
+    }
+  }
+  @media (max-width: 520px) {
+    .embed-iframe {
+      min-height: 560px;
+    }
+  }
+  @media (max-width: 500px) {
+    .embed-iframe {
+      min-height: 540px;
+    }
+  }
+  @media (max-width: 480px) {
+    .embed-iframe {
+      min-height: 520px;
+    }
+  }
+  @media (max-width: 460px) {
+    .embed-iframe {
+      min-height: 500px;
+    }
+  }
+  @media (max-width: 440px) {
+    .embed-iframe {
+      min-height: 480px;
+    }
+  }
+  @media (max-width: 420px) {
+    .embed-iframe {
+      min-height: 460px;
+    }
+  }
+  @media (max-width: 400px) {
+    .embed-iframe {
+      min-height: 440px
+    }
+  }
+  @media (max-width: 380px) {
+    .embed-iframe {
+      min-height: 420px;
+    }
+  }
+  @media (max-width: 360px) {
+    .embed-iframe {
+      min-height: 400px;
+    }
+  }
+  @media (max-width: 340px) {
+    .embed-iframe {
+      min-height: 380px;
+    }
+  }
+  @media (max-width: 320px) {
+    .embed-iframe {
+      min-height: 360px;
+    }
+  }
+}

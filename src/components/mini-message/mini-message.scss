@@ -1,0 +1,72 @@
+mini-message {
+  #mini-message-container {
+    width: 100%;
+    min-height: 80px;
+    position: relative;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
+    margin-bottom: 14px;
+    border-radius: 2px;
+    background-color: rgba(235, 235, 235, 1);
+  }
+  #mini-message-thumbnail {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    text-align: center;
+    ion-icon {
+      color: white;
+      font-size: 5.9rem;
+      line-height: 80px;
+    }
+  }
+  #mini-message-body {
+    position: relative;
+    width: 100%;
+    padding-left: 80px;
+    top: 0;
+    left: 0;
+    h6 {
+      padding-top: 5px;
+      text-align: left;
+      margin-left: 8px;
+      margin-bottom: 0;
+      font-size: 1.4rem;
+      color: #203045;
+      font-weight: 700;
+    }
+    p {
+      margin-bottom: 0;
+      padding-bottom: 5px;
+      margin-top: 4px;
+      margin-left: 8px;
+      font-size: 1.28rem;
+      margin-right: 8px;
+      color: #203045;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.1;
+    }
+  }
+  #mini-message-close {
+    width: 21px;
+    height: 21px;
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    text-align: center;
+    ion-icon {
+      color: black;
+      transition: all 0.333s ease-in-out;
+      cursor: pointer;
+      font-size: 2.18rem;
+    }
+    ion-icon:hover {
+      opacity: 0.69;
+    }
+    ion-icon:active {
+      opacity: 0.44;
+    }
+  }
+}

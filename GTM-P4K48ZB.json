@@ -1,0 +1,50 @@
+{
+    "exportFormatVersion": 2,
+    "exportTime": "2018-10-11 23:42:13",
+    "containerVersion": {
+        "path": "accounts/1976045043/containers/7825662/versions/0",
+        "accountId": "1976045043",
+        "containerId": "7825662",
+        "containerVersionId": "0",
+        "container": {
+            "path": "accounts/1976045043/containers/7825662",
+            "accountId": "1976045043",
+            "containerId": "7825662",
+            "name": "Android",
+            "publicId": "GTM-P4K48ZB",
+            "usageContext": [
+                "ANDROID_SDK_5"
+            ],
+            "fingerprint": "1509772580056",
+            "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/1976045043/containers/7825662/workspaces?apiLink=container"
+        },
+        "builtInVariable": [
+            {
+                "accountId": "1976045043",
+                "containerId": "7825662",
+                "type": "EVENT_NAME",
+                "name": "Event Name"
+            },
+            {
+                "accountId": "1976045043",
+                "containerId": "7825662",
+                "type": "APP_ID",
+                "name": "App ID"
+            },
+            {
+                "accountId": "1976045043",
+                "containerId": "7825662",
+                "type": "APP_NAME",
+                "name": "App Name"
+            },
+            {
+                "accountId": "1976045043",
+                "containerId": "7825662",
+                "type": "APP_VERSION_CODE",
+                "name": "App Version Code"
+            }
+        ],
+        "fingerprint": "0",
+        "tagManagerUrl": "https://tagmanager.google.com/#/versions/accounts/1976045043/containers/7825662/versions/0?apiLink=version"
+    }
+}

@@ -1,0 +1,42 @@
+<div class="table-cell animated fadeIn">
+  <div class="end-list-text" *ngIf="tracksProdFourteen">
+    Infinite scrolling is disabled when sorting is active on History pages.
+    <a class="underline-hover" appDebounceClick (debounceClick)="reloadHistoryPage()">Reload the page to enable.</a>
+  </div>
+  <div class="end-list-text" *ngIf="!tracksProdFourteen">
+    Those are all the tracks in this play history. Help us spread the word about this app. Share share?
+  </div>
+  <div class="social-buttons">
+    <button class="btn-facebook" appDebounceClick (debounceClick)="share.shareFacebook(window.location.href)" ion-button>
+      <ion-icon name="logo-facebook"></ion-icon>
+    </button>
+    <button class="btn-twitter" appDebounceClick (debounceClick)="share.shareTwitter(window.location.href)" ion-button>
+      <ion-icon name="logo-twitter"></ion-icon>
+    </button>
+    <button class="btn-reddit" appDebounceClick (debounceClick)="share.shareReddit(window.location.href)" ion-button>
+      <ion-icon name="logo-reddit"></ion-icon>
+    </button>
+    <button class="btn-googleplus" appDebounceClick (debounceClick)="share.shareGooglePlus(window.location.href)" ion-button>
+      <ion-icon name="logo-googleplus"></ion-icon>
+    </button>
+    <button class="btn-pinterest" appDebounceClick (debounceClick)="share.sharePinterest(window.location.href)" ion-button>
+      <ion-icon name="logo-pinterest"></ion-icon>
+    </button>
+    <button class="btn-tumblr" appDebounceClick (debounceClick)="share.shareTumblr(window.location.href)" ion-button>
+      <ion-icon name="logo-tumblr"></ion-icon>
+    </button>
+  </div>
+  <div class="side-menu-legal">
+    <small>
+      <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/privacy-policy" (debounceClick)="changePage('privacy-policy')">Privacy Policy</a> |
+      <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service" (debounceClick)="changePage('terms-of-service')">Terms of Service</a> |
+      <a class="underline-hover" appDebounceClick [stopPropagation]="true" [preventDefault]="true" href="https://musicblobs.com/copyright" (debounceClick)="changePage('copyright')">Copyright Policy</a>
+    </small>
+  </div>
+  <div class="side-menu-copy">
+    <small>
+      &copy;
+      <a class="underline-hover" href="https://megabyte.space" appDebounceClick (debounceClick)="changePage('home')">Megabyte LLC</a> 2017 - {{ year }}
+    </small>
+  </div>
+</div>

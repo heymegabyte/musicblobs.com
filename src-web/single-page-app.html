@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# music: http://ogp.me/ns/music#">
+  <script>
+    var getJSON = function (url, callback) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', url, true);
+        xhr.responseType = 'json';
+        xhr.onload = function () {
+          var status = xhr.status;
+          if (status == 200) {
+            callback(null, xhr.response);
+          } else {
+            callback(status);
+          }
+        };
+        xhr.send();
+    };
+
+      getJSON('/manifest.json',
+        function (err, data) {
+          if (err != null) {
+            console.error('Error retrieving manifest.json', err);
+          } else {
+            var buildTime = data.build_time;
+            var localTime = localStorage.getItem('buildTime');
+            if(localTime === null) {
+              if(buildTime) {
+                localStorage.setItem('buildTime', buildTime);
+              }
+            } else if (localTime !== buildTime) {
+              if(buildTime) {
+                localStorage.setItem('buildTime', buildTime);
+              }
+              navigator.serviceWorker.getRegistrations().then(function (registrations) {
+                var registrationCount = 0;
+                var hasAlerted = false;
+                for (var i = 0; i < registrations.length; i++) {
+                  registrations[i].unregister().then(function (boolean) {
+                    if (!boolean) {
+                      if (!hasAlerted) {
+                        hasAlerted = true;
+                        alert('There may be an issue. If the page does not load, please clear your cache.');
+                      }
+                    }
+                    registrationCount++;
+                    if (registrationCount === registrations.length) {
+                      window.location.reload(true);
+                    }
+                  }).catch(function (error) {
+                    if (!hasAlerted) {
+                      hasAlerted = true;
+                      alert('There may be an issue. If the page does not load, please clear your cache.');
+                    }
+                    registrationCount++;
+                    if (registrationCount === registrations.length) {
+                      window.location.reload(true);
+                    }
+                  });
+                }
+              });
+            }
+          }
+        });
+  </script>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://musicblobs.com https://*.musicblobs.com googleads.g.doubleclick.net; script-src 'self' 'unsafe-inline' 'unsafe-eval' console.re https://*.googleapis.com https://cdnjs.cloudflare.com https://*.google.com https://*.algolianet.com http://localhost:* https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src 'self' data: https://*.googleusercontent.com https://platform-lookaside.fbsbx.com https://graph.facebook.com http://www.googletagmanager.com https://musicblobs.com blob: https://*.cloudfront.net https://*.googleapis.com https://*.musicblobs.com https://stats.g.doubleclick.net https://www.google.com https://www.google-analytics.com https://pagead2.googlesyndication.com; font-src 'self' https://fonts.googleapis.com; connect-src * 'self' console.re https://*.algolia.net https://*.google.com https://stats.g.doubleclick.net https://www.gstatic.com https://www.google-analytics.com https://fcm.googleapis.com https://firebasestorage.googleapis.com data: https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://api.ionicjs.com ws://localhost:* https://ipinfo.io https://musicblobs.com https://*.musicblobs.com; media-src 'self' https://*.musicblobs.com; object-src 'self' ; frame-src 'self' https://music-blobs.firebaseapp.com https://www.google.com https://embed.musicblobs.com; frame-ancestors 'self' ;">
+  <meta http-equiv="X-UA-Compatible" content="chrome=1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="x-rim-auto-match" content="none">
+  <title>Find the Best New Music | Music Blobs</title>
+  <meta name="description" content="Want to find the best new music before it's on the radio? Music Blobs is a new music finding service that's currently in beta but open to the public. Listen to the next Cardi B single before the rest of your friends!">
+  <meta name="keywords" content="free music popular tracks visualizer playlists audio new webapp download android ios app beta alt-rock alternative hypem soundcloud classical country dance edm house disco drums bass dubstep electronic folk hiphop rap house indie jazz metal piano pop rnb reggae reggaeton rock techno trance">
+  <meta name="MobileOptimized" content="400">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="author" content="Brian Louis Zalewski">
+  <meta name="copyright" content="Megabyte LLC">
+  <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-title" content="Music Blobs">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="application-name" content="Music Blobs">
+  <meta name="msapplication-TileColor" content="#203045">
+  <meta name="msapplication-starturl" content="https://musicblobs.com/home">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="msapplication-tooltip" content="Find cool new music with Music Blobs.">
+  <meta name="msapplication-task" content="name=Browse through the latest music on Music Blobs;action-uri=https://musicblobs.com/home;icon-uri=https://musicblobs.com/assets/icon/ms-task-music.ico">
+  <meta name="msapplication-task" content="name=Search for music on Music Blobs;action-uri=https://musicblobs.com/search/query;icon-uri=https://musicblobs.com/assets/icon/ms-task-search.ico">
+  <meta name="msapplication-task" content="name=Music Blobs on Facebook;action-uri=https://www.facebook.com/MusicBlobs;icon-uri=https://musicblobs.com/assets/icon/ms-task-facebook.ico">
+  <meta name="msapplication-task" content="name=Music Blobs on Twitter;action-uri=https://twitter.com/musicblobs;icon-uri=https://musicblobs.com/assets/icon/ms-task-twitter.ico">
+  <meta name="msapplication-task" content="name=Music Blobs on Google+;action-uri=https://plus.google.com/b/118190131893857623283/118190131893857623283;icon-uri=https://musicblobs.com/assets/icon/ms-task-google.ico">
+  <meta name="theme-color" content="#203045">
+  <meta name="geography" content="USA">
+  <meta name="contact" content="help@musicblobs.com">
+  <meta name="robots" content="index, follow">
+  <meta name="p:domain_verify" content="be4f59ae580a384bcea2fef0fed23122">
+  <meta name="twitter:site" content="@MusicBlobs">
+  <meta name="twitter:creator" content="@MusicBlobs">
+  <meta name="twitter:description" content="Want to find the best new music before it's on the radio? Music Blobs is a new music finding service that's currently in beta but open to the public. Listen to the next Cardi B single before the rest of your friends!">
+  <meta name="twitter:title" content="Find the Best New Music | Music Blobs">
+  <meta name="twitter:url" content="https://musicblobs.com/home">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://musicblobs.com/assets/images/default-twitter.jpg">
+  <meta name="twitter:image:alt" content="Find the best music with Music Blobs">
+  <meta name="twitter:card" content="app">
+  <meta name="twitter:app:country" content="US">
+  <meta name="twitter:app:name:googleplay" content="Music Blobs">
+  <meta name="twitter:app:id:googleplay" content="com.musicblobs.android">
+  <meta name="twitter:app:url:googleplay" content="blobs://app/home">
+  <meta itemprop="name" content="Find the Best New Music | Music Blobs">
+  <meta itemprop="description" content="Want to find the best new music before it's on the radio? Music Blobs is a new music finding service that's currently in beta but open to the public. Listen to the next Cardi B single before the rest of your friends!">
+  <meta itemprop="image" content="https://musicblobs.com/assets/images/default-schema.jpg">
+  <meta property="og:title" content="Find the Best New Music | Music Blobs">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://musicblobs.com/home">
+  <meta property="og:site_name" content="Music Blobs">
+  <meta property="og:description" content="Want to find the best new music before it's on the radio? Music Blobs is a new music finding service that's currently in beta but open to the public. Listen to the next Cardi B single before the rest of your friends!">
+  <meta property="og:image" content="https://musicblobs.com/assets/images/default-opengraph.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Find the best music with Music Blobs">
+  <meta property="fb:app_id" content="194330494376456">
+  <meta property="al:android:app_name" content="Music Blobs">
+  <meta property="al:android:package" content="com.musicblobs.android">
+  <meta property="al:android:url" content="blobs://app/home">
+  <meta property="al:web:url" content="https://musicblobs.com/home">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icon/favicon-16x16.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="mask-icon" href="/assets/icon/safari-pinned-tab.svg" color="#62d6b8">
+  <link rel="preload" href="/assets/fonts/montserrat-v10-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/montserrat-v10-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="dns-prefetch" href="//www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://firestore.googleapis.com">
+  <link rel="dns-prefetch" href="https://www.googleapis.com">
+  <link rel="dns-prefetch" href="https://thumb-webp.musicblobs.com">
+  <link rel="dns-prefetch" href="https://mobile-thumb-webp.musicblobs.com">
+  <link rel="publisher" href="https://plus.google.com/118190131893857623283">
+  <link rel="author" href="https://plus.google.com/u/1/+BrianZalewskiWins">
+  <link rel="alternate" hreflang="en" href="https://musicblobs.com/home" title="English">
+  <link rel="alternate" type="application/rss+xml" href="https://musicblobs.com/rss.xml">
+  <link rel="alternate" href="android-app://com.musicblobs.android/app/home" id="alternative-android">
+  <link rel="shortlink" href="https://bit.ly/2JVDHuh">
+  <link rel="canonical" href="https://musicblobs.com/home">
+  <link rel="copyright" href="/copyright" title="Copyright Information | Music Blobs">
+  <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="Music Blobs">
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "publisher": "Music Blobs",
+      "url": "http://www.musicblobs.com/home",
+      "potentialAction": [{
+        "@type": "SearchAction",
+        "target": "https://musicblobs.com/search/{search_query}",
+        "query-input": "required name=search_query"
+      }]
+    }
+
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebApplication",
+      "browserRequirements": ["HTML5", "CSS3", "JavaScript", "Modern Browser"],
+      "applicationCategory": "Music",
+      "applicationSubCategory": ["Music Visualizer", "SoundCloud Scanner", "HypeM Scanner"],
+      "applicationSuite": "Megabyte Space Apps",
+      "featureList": [
+        "SoundCloud Trending Music Algoirthm",
+        "HypeM Trending Music Algoirthm",
+        "Music Sorted by Genre",
+        "Similar Music Recommendations",
+        "Amazing Audio Visualizers",
+        "Intuitive and Simple Interface",
+        "Social Media Integration",
+        "Advanced Sorting Capabilities",
+        "Powerful Instant Search Feature",
+        "Ability to Save Songs (for logged-in users)",
+        "User Play History (for logged-in users)",
+        "Web and Push Notifications",
+        "E-mail Summaries",
+        "OpenSearch with suggestion support",
+        "Touch Screen Support",
+        "Keyboard Support",
+        "Android App",
+        "iPhone App",
+        "Chrome Extension",
+        "Firefox Plugin",
+        "Google Assistant Integration",
+        "Chromecast Capable",
+        "RSS"
+      ],
+      "fileSize": "5MB",
+      "memoryRequirements": "200MB",
+      "permissions": ["Notifications (optional)", "WiFi, 4G, or direct connection (recommended)",
+        "E-mail address (for logged-in users)"
+      ],
+      "softwareVersion": "0.69",
+      "screenshot": [{
+        "@context": "http://schema.org",
+        "@type": "ImageObject",
+        "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-visualizer.png",
+        "name": "Audio Visualizer",
+        "uploadDate": "2018-07-11",
+        "caption": "A visualizer and Tinder-like swiping feature for the top-ranking music that our algorithm picks up.",
+        "height": 875,
+        "width": 1640,
+        "encodingFormat": "image/png",
+        "productionCompany": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "representativeOfPage": true,
+        "thumbnail": {
+          "@type": "ImageObject",
+          "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-visualizer-thumbnail.png",
+          "name": "Audio Visualizer Thumbnail",
+          "uploadDate": "2018-07-11",
+          "caption": "A visualizer and Tinder-like swiping feature for the top-ranking music that our algorithm picks up.",
+          "height": 175,
+          "width": 328,
+          "encodingFormat": "image/png",
+          "productionCompany": {
+            "@type": "Organization",
+            "name": "Music Blobs",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+            }
+          },
+          "representativeOfPage": true
+        }
+      }, {
+        "@context": "http://schema.org",
+        "@type": "ImageObject",
+        "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-home.png",
+        "name": "Home Page",
+        "uploadDate": "2018-07-11",
+        "caption": "Browse through music of every genre on the home page or check out the latest fresh tracks our algorithm picks up.",
+        "height": 875,
+        "width": 1640,
+        "encodingFormat": "image/png",
+        "productionCompany": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "representativeOfPage": true,
+        "thumbnail": {
+          "@type": "ImageObject",
+          "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-home-thumbnail.png",
+          "name": "Home Page Thumbnail",
+          "uploadDate": "2018-07-11",
+          "caption": "Browse through music of every genre on the home page or check out the latest fresh tracks our algorithm picks up.",
+          "height": 175,
+          "width": 328,
+          "encodingFormat": "image/png",
+          "productionCompany": {
+            "@type": "Organization",
+            "name": "Music Blobs",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+            }
+          },
+          "representativeOfPage": true
+        }
+      }, {
+        "@context": "http://schema.org",
+        "@type": "ImageObject",
+        "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-favorites.png",
+        "name": "Favorites",
+        "uploadDate": "2018-07-11",
+        "caption": "Log in to access advanced features like the ability to save your favorite music.",
+        "height": 875,
+        "width": 1640,
+        "encodingFormat": "image/png",
+        "productionCompany": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "representativeOfPage": true,
+        "thumbnail": {
+          "@type": "ImageObject",
+          "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-favorites-thumbnail.png",
+          "name": "Favorites Thumbnail",
+          "uploadDate": "2018-07-11",
+          "caption": "Log in to access advanced features like the ability to save your favorite music.",
+          "height": 175,
+          "width": 328,
+          "encodingFormat": "image/png",
+          "productionCompany": {
+            "@type": "Organization",
+            "name": "Music Blobs",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+            }
+          },
+          "representativeOfPage": true
+        }
+      }, {
+        "@context": "http://schema.org",
+        "@type": "ImageObject",
+        "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-search.png",
+        "name": "Instant Search",
+        "uploadDate": "2018-07-11",
+        "caption": "Use our instant search feature to find music you are looking for.",
+        "height": 875,
+        "width": 1640,
+        "encodingFormat": "image/png",
+        "productionCompany": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "representativeOfPage": true,
+        "thumbnail": {
+          "@type": "ImageObject",
+          "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-search-thumbnail.png",
+          "name": "Instant Search Thumbnail",
+          "uploadDate": "2018-07-11",
+          "caption": "Use our instant search feature to find music you are looking for.",
+          "height": 175,
+          "width": 328,
+          "encodingFormat": "image/png",
+          "productionCompany": {
+            "@type": "Organization",
+            "name": "Music Blobs",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+            }
+          },
+          "representativeOfPage": true
+        }
+      }, {
+        "@context": "http://schema.org",
+        "@type": "ImageObject",
+        "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-music-list.png",
+        "name": "Browse by Genre",
+        "uploadDate": "2018-07-11",
+        "caption": "Browse through our large catalog of chart-topping music organized by genre.",
+        "height": 875,
+        "width": 1640,
+        "encodingFormat": "image/png",
+        "productionCompany": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "representativeOfPage": true,
+        "thumbnail": {
+          "@type": "ImageObject",
+          "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-music-list-thumbnail.png",
+          "name": "Browse by Genre Thumbnail",
+          "uploadDate": "2018-07-11",
+          "caption": "Browse through our large catalog of chart-topping music organized by genre.",
+          "height": 175,
+          "width": 328,
+          "encodingFormat": "image/png",
+          "productionCompany": {
+            "@type": "Organization",
+            "name": "Music Blobs",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+            }
+          },
+          "representativeOfPage": true
+        }
+      }, {
+        "@context": "http://schema.org",
+        "@type": "ImageObject",
+        "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-history.png",
+        "name": "Play History",
+        "uploadDate": "2018-07-11",
+        "caption": "Sign in and view your play history.",
+        "height": 875,
+        "width": 1640,
+        "encodingFormat": "image/png",
+        "productionCompany": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "representativeOfPage": true,
+        "thumbnail": {
+          "@type": "ImageObject",
+          "contentUrl": "https://musicblobs.com/assets/images/web-app-screenshot-history-thumbnail.png",
+          "name": "Play History Thumbnail",
+          "uploadDate": "2018-07-11",
+          "caption": "Sign in and view your play history.",
+          "height": 175,
+          "width": 328,
+          "encodingFormat": "image/png",
+          "productionCompany": {
+            "@type": "Organization",
+            "name": "Music Blobs",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+            }
+          },
+          "representativeOfPage": true
+        }
+      }],
+      "releaseNotes": "Fully functioning beta-preview with more features to come. Find fresh music filtered by our algorithm and generated by large communities and big name music apps like SoundCloud and HypeM.",
+      "storageRequirements": "10MB",
+      "thumbnailUrl": "https://www.musicblobs.com/assets/icon/apple-touch-icon.png",
+      "interactivityType": "mixed",
+      "copyrightYear": 2018,
+      "copyrightHolder": "Megabyte LLC",
+      "creator": "Brian Zalewski",
+      "contentRating": "MPAA PG-13",
+      "accessibilityControl": ["fullMouseControl", "fullTouchControl"],
+      "accessibilityHazard": ["sound"],
+      "accessMode": ["auditory", "musicOnVisual", "textual", "visual"],
+      "accessModeSufficient": ["auditory", "textual", "visual"],
+      "accessibilitySummary": "Currently we do not support screen readers or languages other than English - these features are on the road map so check back frequently. This is a music app so turn off the volume if you just want to visually navigate through the app."
+    }
+
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "Organization",
+      "name": "Music Blobs",
+      "legalName": "Megabyte LLC",
+      "email": "help@musicblobs.com",
+      "url": "https://www.musicblobs.com/home",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+      },
+      "founder": "Brian Zalewski",
+      "foundingDate": "2017-10-29",
+      "numberOfEmployees": "1",
+      "seeks": "Dope New Music",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Morristown",
+        "postalCode": "07960",
+        "streetAddress": "63 James Street"
+      },
+      "alternateName": [
+        "MusicBlobs",
+        "musicblobs",
+        "music blobs"
+      ],
+      "brand": [
+        "Music Blobs Popular Music",
+        "Music Blobs All Music",
+        "Music Blobs Alternative Rock",
+        "Music Blobs Ambient",
+        "Music Blobs Classical",
+        "Music Blobs Country",
+        "Music Blobs Dance & EDM",
+        "Music Blobs Dancehall",
+        "Music Blobs Deep House",
+        "Music Blobs Disco",
+        "Music Blobs Drum & Bass",
+        "Music Blobs Dubstep",
+        "Music Blobs Electronic",
+        "Music Blobs Folk & Singer-Songwriter",
+        "Music Blobs Hip-Hop & Rap",
+        "Music Blobs House",
+        "Music Blobs Indie",
+        "Music Blobs Jazz & Blues",
+        "Music Blobs Latin",
+        "Music Blobs Metal",
+        "Music Blobs Piano",
+        "Music Blobs Pop",
+        "Music Blobs R&B & Soul",
+        "Music Blobs Reggae",
+        "Music Blobs Reggaeton",
+        "Music Blobs Rock",
+        "Music Blobs Soundtrack",
+        "Music Blobs Techno",
+        "Music Blobs Trance",
+        "Music Blobs Trap",
+        "Music Blobs Triphop",
+        "Music Blobs World",
+        "Music Blobs Tees"
+      ],
+      "award": "Best New Music Sites of 2018",
+      "sameAs": [
+        "https://www.facebook.com/MusicBlobs",
+        "https://plus.google.com/118190131893857623283",
+        "https://twitter.com/MusicBlobs",
+        "https://www.pinterest.com/musicblobs/",
+        "https://www.instagram.com/MusicBlobs/",
+        "https://musicblobs.tumblr.com/"
+      ],
+      "contactPoint": [{
+          "@type": "ContactPoint",
+          "email": "help@musicblobs.com",
+          "url": "https://musicblobs.com/home",
+          "contactType": "Customer Service",
+          "availableLanguage": ["English"]
+        },
+        {
+          "@type": "ContactPoint",
+          "email": "help@musicblobs.com",
+          "url": "https://musicblobs.com/copyright",
+          "contactType": "Copyright Inquiries",
+          "availableLanguage": ["English"]
+        }
+      ]
+    }
+
+  </script>
+  <script type="application/ld+json">
+    [{
+        "@context": "http://schema.org",
+        "@type": "Article",
+        "url": "https://musicblobs.com/privacy-policy",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "datePublished": "2018-03-25",
+        "dateModified": "2018-03-25",
+        "headline": "Privacy Policy",
+        "image": {
+          "@list": [{
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/images/default-opengraph.jpg"
+          }]
+        },
+        "author": "Brian Zalewski",
+        "mainEntityOfPage": "https://musicblobs.com/privacy-policy"
+      },
+      {
+        "@context": "http://schema.org",
+        "@type": "Article",
+        "url": "https://musicblobs.com/terms-of-service",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "datePublished": "2018-03-25",
+        "dateModified": "2018-03-25",
+        "headline": "Terms of Service",
+        "image": {
+          "@list": [{
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/images/default-opengraph.jpg"
+          }]
+        },
+        "author": "Brian Zalewski",
+        "mainEntityOfPage": "https://musicblobs.com/terms-of-service"
+      },
+      {
+        "@context": "http://schema.org",
+        "@type": "Article",
+        "url": "https://musicblobs.com/copyright",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Music Blobs",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/icon/apple-touch-icon.png"
+          }
+        },
+        "datePublished": "2018-06-27",
+        "dateModified": "2018-06-27",
+        "headline": "Copyright Policy & DMCA Agent Contact Information",
+        "image": {
+          "@list": [{
+            "@type": "ImageObject",
+            "url": "https://musicblobs.com/assets/images/default-opengraph.jpg"
+          }]
+        },
+        "author": "Brian Zalewski",
+        "mainEntityOfPage": "https://musicblobs.com/copyright"
+      }
+    ]
+
+  </script>
+  <!-- BrowserOnly -->
+  <script>
+    ! function (n) {
+      "use strict";
+      var t, r = n.URLSearchParams ? n.URLSearchParams : null,
+        e = r && "a=1" === new r({
+          a: 1
+        }).toString(),
+        o = r && "+" === new r("s=%2B").get("s"),
+        i = "__URLSearchParams__",
+        a = !r || ((t = new r).append("s", " &"), "s=+%26" === t.toString()),
+        s = h.prototype,
+        f = !(!n.Symbol || !n.Symbol.iterator);
+      if (!(r && e && o && a)) {
+        s.append = function (n, t) {
+          S(this[i], n, t)
+        }, s.delete = function (n) {
+          delete this[i][n]
+        }, s.get = function (n) {
+          var t = this[i];
+          return n in t ? t[n][0] : null
+        }, s.getAll = function (n) {
+          var t = this[i];
+          return n in t ? t[n].slice(0) : []
+        }, s.has = function (n) {
+          return n in this[i]
+        }, s.set = function (n, t) {
+          this[i][n] = ["" + t]
+        }, s.toString = function () {
+          var n, t, r, e, o = this[i],
+            a = [];
+          for (t in o)
+            for (r = l(t), n = 0, e = o[t]; n < e.length; n++) a.push(r + "=" + l(e[n]));
+          return a.join("&")
+        };
+        var u = !!o && r && !e && n.Proxy;
+        n.URLSearchParams = u ? new Proxy(r, {
+          construct: function (n, t) {
+            return new n(new h(t[0]).toString())
+          }
+        }) : h;
+        var c = n.URLSearchParams.prototype;
+        c.polyfill = !0, c.forEach = c.forEach || function (n, t) {
+          var r = g(this.toString());
+          Object.getOwnPropertyNames(r).forEach(function (e) {
+            r[e].forEach(function (r) {
+              n.call(t, r, e, this)
+            }, this)
+          }, this)
+        }, c.sort = c.sort || function () {
+          var n, t, r, e = g(this.toString()),
+            o = [];
+          for (n in e) o.push(n);
+          for (o.sort(), t = 0; t < o.length; t++) this.delete(o[t]);
+          for (t = 0; t < o.length; t++) {
+            var i = o[t],
+              a = e[i];
+            for (r = 0; r < a.length; r++) this.append(i, a[r])
+          }
+        }, c.keys = c.keys || function () {
+          var n = [];
+          return this.forEach(function (t, r) {
+            n.push(r)
+          }), v(n)
+        }, c.values = c.values || function () {
+          var n = [];
+          return this.forEach(function (t) {
+            n.push(t)
+          }), v(n)
+        }, c.entries = c.entries || function () {
+          var n = [];
+          return this.forEach(function (t, r) {
+            n.push([r, t])
+          }), v(n)
+        }, f && (c[n.Symbol.iterator] = c[n.Symbol.iterator] || c.entries)
+      }
+
+      function h(n) {
+        ((n = n || "") instanceof URLSearchParams || n instanceof h) && (n = n.toString()), this[i] = g(n)
+      }
+
+      function l(n) {
+        var t = {
+          "!": "%21",
+          "'": "%27",
+          "(": "%28",
+          ")": "%29",
+          "~": "%7E",
+          "%20": "+",
+          "%00": "\0"
+        };
+        return encodeURIComponent(n).replace(/[!'\(\)~]|%20|%00/g, function (n) {
+          return t[n]
+        })
+      }
+
+      function p(n) {
+        return decodeURIComponent(n.replace(/\+/g, " "))
+      }
+
+      function v(t) {
+        var r = {
+          next: function () {
+            var n = t.shift();
+            return {
+              done: void 0 === n,
+              value: n
+            }
+          }
+        };
+        return f && (r[n.Symbol.iterator] = function () {
+          return r
+        }), r
+      }
+
+      function g(n) {
+        var t = {};
+        if ("object" == typeof n)
+          for (var r in n) n.hasOwnProperty(r) && S(t, r, n[r]);
+        else {
+          0 === n.indexOf("?") && (n = n.slice(1));
+          for (var e = n.split("&"), o = 0; o < e.length; o++) {
+            var i = e[o],
+              a = i.indexOf("="); - 1 < a ? S(t, p(i.slice(0, a)), p(i.slice(a + 1))) : i && S(t, p(i), "")
+          }
+        }
+        return t
+      }
+
+      function S(n, t, r) {
+        var e = "string" == typeof r ? r : null !== r && void 0 !== r && "function" == typeof r.toString ? r.toString() :
+          JSON.stringify(r);
+        t in n ? n[t].push(e) : n[t] = [e]
+      }
+    }("undefined" != typeof global ? global : "undefined" != typeof window ? window : this);
+    var urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('oobCode')) {
+      window.firebaseCustomAuth = {};
+      window.firebaseCustomAuth.mode = urlParams.get('mode');
+      window.firebaseCustomAuth.oobCode = urlParams.get('oobCode');
+      window.firebaseCustomAuth.apiKey = urlParams.get('apiKey');
+      window.firebaseCustomAuth.continueUrl = urlParams.get('continueUrl');
+    }
+
+  </script>
+  <!-- Google Tag Manager -->
+  <script>
+    if (!window.cordova) {
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-MWQFGGB');
+    } else {
+      document.write("<style>#web-splash { display:none !important; }</style>");
+    }
+
+  </script>
+  <!-- End Google Tag Manager -->
+  <!-- BrowserOnly -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then((registration) => {
+            window.swRegistration = registration;
+          })
+          .catch(err => console.error('Service worker registration error: ', err))
+      });
+    }
+
+  </script>
+  <script>
+    ! function (e) {
+      function t(n) {
+        if (o[n]) return o[n].exports;
+        var r = o[n] = {
+          i: n,
+          l: !1,
+          exports: {}
+        };
+        return e[n].call(r.exports, r, r.exports, t), r.l = !0, r.exports
+      }
+      var o = {};
+      t.m = e, t.c = o, t.d = function (e, o, n) {
+        t.o(e, o) || Object.defineProperty(e, o, {
+          configurable: !1,
+          enumerable: !0,
+          get: n
+        })
+      }, t.n = function (e) {
+        var o = e && e.__esModule ? function () {
+          return e.default
+        } : function () {
+          return e
+        };
+        return t.d(o, "a", o), o
+      }, t.o = function (e, t) {
+        return Object.prototype.hasOwnProperty.call(e, t)
+      }, t.p = "", t(t.s = 0)
+    }([function (e, t, o) {
+      "use strict";
+      var n = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (e) {
+          return typeof e
+        } : function (e) {
+          return e && "function" == typeof Symbol && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" :
+            typeof e
+        },
+        r = o(1),
+        u = {
+          passive: !0,
+          capture: !1
+        },
+        i = ["touchmove", "touchstart"],
+        s = function (e, t) {
+          return void 0 !== e ? e : -1 !== i.indexOf(t) && u.passive
+        },
+        c = function (e) {
+          var t = Object.getOwnPropertyDescriptor(e, "passive");
+          return t && !0 !== t.writable && void 0 === t.set ? Object.assign({}, e) : e
+        };
+      if ((0, r.eventListenerOptionsSupported)()) {
+        var p = EventTarget.prototype.addEventListener;
+        ! function (e) {
+          EventTarget.prototype.addEventListener = function (t, o, r) {
+            var i = "object" === (void 0 === r ? "undefined" : n(r)) && null !== r,
+              p = i ? r.capture : r;
+            r = i ? c(r) : {}, r.passive = s(r.passive, t), r.capture = void 0 === p ? u.capture : p, e.call(this,
+              t, o, r)
+          }, EventTarget.prototype.addEventListener._original = e
+        }(p)
+      }
+    }, function (e, t, o) {
+      "use strict";
+      Object.defineProperty(t, "__esModule", {
+        value: !0
+      });
+      t.eventListenerOptionsSupported = function () {
+        var e = !1;
+        try {
+          var t = Object.defineProperty({}, "passive", {
+            get: function () {
+              e = !0
+            }
+          });
+          window.addEventListener("test", null, t), window.removeEventListener("test", null, t)
+        } catch (e) {}
+        return e
+      }
+    }]);
+
+  </script>
+  <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+  <script>
+    if (!window.cordova) {
+      (adsbygoogle = window.adsbygoogle || []).push({
+        google_ad_client: "ca-pub-6886870905509621",
+        enable_page_level_ads: true
+      });
+    }
+
+  </script>
+  <style>
+    #web-splash {
+      height: 100%;
+      width: 100%;
+      z-index: 999999;
+      position: fixed;
+      transform: translateZ(0);
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      will-change: opacity;
+      pointer-events: none;
+    }
+
+    .ion-page .scroll-content,
+    #web-splash {
+      background: linear-gradient(to top right, rgba(42, 58, 79, 1) 0%, rgba(12, 28, 49, 1) 100%);
+    }
+
+    page-home.ion-page .scroll-content::after,
+    #web-splash::after {
+      content: "";
+      opacity: 0.067;
+      background-image: url(data:image/png;base64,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);
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      position: absolute;
+      z-index: -1;
+    }
+
+    #web-splash-table {
+      display: table;
+      width: 100%;
+      height: 100%;
+    }
+
+    #web-splash-table-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    #massive-blackhole,
+    #downloader {
+      display: none !important;
+    }
+
+    .loading-image-size {
+      width: 500px;
+      height: 120px;
+      margin: 0 auto;
+      margin-bottom: 140px;
+    }
+
+    #splash-hash-logo {
+      display: inline-block;
+      height: 120px;
+      width: 120px;
+      position: relative;
+      bottom: -30px;
+    }
+
+    #splash-text-logo {
+      display: inline-block;
+      height: 120px;
+      width: 360px;
+      position: relative;
+      bottom: -30px;
+    }
+
+    #web-splash-loading-icon {
+      height: 180px;
+      width: 180px;
+      position: relative;
+      top: -29px;
+      margin: 0 auto;
+      animation: fade-in-spinner 2s;
+      animation-delay: 5s;
+    }
+
+    #web-splash-loading-icon>svg {
+      left: 0;
+      top: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transform: translateZ(0);
+      fill: white;
+      will-change: opacity;
+      animation: spinner-dots 1s linear infinite;
+    }
+
+    #web-splash-loading-icon>svg:first-child {
+      left: -18px;
+    }
+
+    #web-splash-loading-icon>svg:last-child {
+      left: 18px;
+    }
+
+    #google-cast {
+      visibility: hidden;
+    }
+
+    @media (max-width: 1000px) {
+      .loading-image-size {
+        width: 415px;
+        height: 100px;
+      }
+
+      #splash-hash-logo {
+        height: 100px;
+        width: 100px;
+      }
+
+      #splash-text-logo {
+        height: 100px;
+        width: 300px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .loading-image-size {
+        width: 370px;
+        height: 80px;
+      }
+
+      #splash-hash-logo {
+        height: 80px;
+        width: 80px;
+      }
+
+      #splash-text-logo {
+        height: 80px;
+        width: 240px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .loading-image-size {
+        width: 290px;
+        height: 69px;
+      }
+
+      #splash-hash-logo {
+        height: 69px;
+        width: 69px;
+      }
+
+      #splash-text-logo {
+        height: 69px;
+        width: 217px;
+      }
+    }
+
+    @keyframes fade-in-spinner {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes spinner-dots {
+      0% {
+        opacity: .9;
+        -webkit-transform: scale(1, 1);
+        transform: scale(1, 1);
+      }
+
+      50% {
+        opacity: .3;
+        -webkit-transform: scale(0.4, 0.4);
+        transform: scale(0.4, 0.4);
+      }
+
+      100% {
+        opacity: .9;
+        -webkit-transform: scale(1, 1);
+        transform: scale(1, 1);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <button id="google-cast" is="google-cast-button"></button>
+  <div id="web-splash">
+    <div id="web-splash-table">
+      <div id="web-splash-table-cell">
+        <div class="loading-image-size">
+          <div id="splash-hash-logo">
+            <svg viewBox="0 0 1024 1024" width="100%" height="100%" mlns="http://www.w3.org/2000/svg" version="1.1"
+              preserveAspectRatio="xMidYMid meet">
+              <path d="M 356.42 122.53 C 357.58 133.43 356.41 144.22 350.84 153.83 C 346.31 162.14 339.05 168.99 337.42 178.35 C 335.07 190.79 340.48 203.45 351.13 210.27 C 351.14 220.32 355.94 230.03 364.26 235.76 C 373.46 242.20 385.86 243.00 395.83 237.84 C 401.04 235.24 405.14 231.15 408.28 226.29 C 429.15 195.50 450.10 164.77 471.00 134.00 C 473.02 131.00 474.95 128.08 477.34 125.35 C 483.31 118.51 491.28 113.51 500.01 111.01 C 516.36 106.19 534.54 110.62 546.76 122.51 C 546.74 127.06 547.14 131.35 546.65 135.91 C 545.81 142.92 543.53 149.73 539.69 155.68 C 536.93 160.00 534.11 163.89 532.88 168.99 C 529.54 181.61 534.72 195.88 546.13 202.55 C 546.17 208.69 547.75 214.73 551.14 219.88 C 556.28 227.98 565.42 233.23 574.99 233.68 C 581.79 234.05 588.61 232.07 594.22 228.24 C 597.18 226.33 598.97 222.84 600.97 219.98 C 620.12 191.80 639.29 163.63 658.44 135.45 C 660.87 131.89 663.18 128.22 666.04 125.01 C 672.07 118.19 680.10 113.22 688.87 110.78 C 705.16 106.13 723.14 110.58 735.29 122.40 C 735.22 127.81 735.60 133.60 734.69 138.90 C 733.52 145.46 730.89 151.65 727.19 157.17 C 573.01 383.99 418.76 610.76 264.58 837.58 C 260.93 843.01 257.62 848.28 252.54 852.55 C 238.85 864.64 218.29 867.86 201.60 860.40 C 196.82 858.40 192.97 855.01 188.26 852.83 C 186.34 843.24 187.27 833.14 191.19 824.16 C 193.24 819.34 196.16 815.34 199.08 811.04 C 309.99 647.96 420.86 484.84 531.78 321.76 C 532.34 320.88 532.80 319.97 533.16 319.03 C 537.19 306.05 531.60 291.51 520.07 284.40 C 520.67 271.01 511.82 258.78 499.08 254.86 C 488.43 251.35 476.14 254.34 468.15 262.15 C 464.32 265.93 461.46 270.99 458.39 275.40 C 378.24 393.26 298.11 511.13 217.98 628.99 C 213.89 635.03 210.30 640.89 204.70 645.72 C 190.92 657.81 170.36 660.88 153.65 653.36 C 148.71 651.21 144.74 648.03 140.37 644.97 C 138.14 632.75 140.65 619.93 147.63 609.62 C 209.80 518.13 272.02 426.67 334.20 335.19 C 336.85 331.23 338.66 326.76 339.27 322.02 C 340.97 310.01 335.03 297.67 324.54 291.57 C 325.87 286.37 324.05 281.82 321.81 277.21 C 318.29 270.23 311.93 265.02 304.59 262.47 C 294.15 258.95 282.03 261.43 273.90 268.88 C 269.78 272.67 266.79 278.00 263.58 282.57 C 240.92 315.91 218.24 349.23 195.59 382.58 C 191.25 388.83 187.40 395.62 181.63 400.65 C 171.55 409.61 157.75 414.09 144.33 412.59 C 133.92 411.50 124.58 406.84 116.72 400.07 C 115.08 390.65 116.15 380.84 120.08 372.10 C 122.21 367.30 125.15 363.35 128.07 359.04 C 178.52 284.83 228.97 210.63 279.42 136.43 C 282.09 132.55 284.70 128.35 287.87 124.89 C 293.82 118.36 301.63 113.59 310.13 111.20 C 326.34 106.51 344.23 110.87 356.42 122.53 Z"
+                fill="#62d6b8" />
+              <path d="M 356.42 122.53 C 369.79 135.17 374.65 155.28 368.62 172.66 C 365.80 181.26 360.40 187.21 355.73 194.70 C 352.77 199.40 351.40 204.76 351.13 210.27 C 340.48 203.45 335.07 190.79 337.42 178.35 C 339.05 168.99 346.31 162.14 350.84 153.83 C 356.41 144.22 357.58 133.43 356.42 122.53 Z"
+                fill="#59c1a9" />
+              <path d="M 546.76 122.51 C 559.59 134.80 564.47 154.08 559.17 171.02 C 557.53 176.64 554.60 181.55 551.31 186.33 C 548.04 191.17 546.46 196.76 546.13 202.55 C 534.72 195.88 529.54 181.61 532.88 168.99 C 534.11 163.89 536.93 160.00 539.69 155.68 C 543.53 149.73 545.81 142.92 546.65 135.91 C 547.14 131.35 546.74 127.06 546.76 122.51 Z"
+                fill="#59c1a9" />
+              <path d="M 735.29 122.40 C 747.85 134.45 752.83 153.25 747.95 169.96 C 746.17 176.57 742.68 182.22 738.75 187.74 C 584.27 414.94 429.79 642.14 275.31 869.34 C 270.26 876.96 263.15 883.06 254.78 886.75 C 239.84 893.45 221.81 892.01 208.28 882.75 C 197.99 875.86 190.76 864.94 188.26 852.83 C 192.97 855.01 196.82 858.40 201.60 860.40 C 218.29 867.86 238.85 864.64 252.54 852.55 C 257.62 848.28 260.93 843.01 264.58 837.58 C 418.76 610.76 573.01 383.99 727.19 157.17 C 730.89 151.65 733.52 145.46 734.69 138.90 C 735.60 133.60 735.22 127.81 735.29 122.40 Z"
+                fill="#59c1a9" />
+              <path d="M 864.48 211.49 C 863.75 217.48 864.43 223.22 863.15 229.01 C 861.65 236.34 858.65 243.26 854.40 249.42 C 834.46 278.80 814.43 308.13 794.52 337.54 C 787.37 347.98 783.15 360.32 782.79 373.00 C 782.15 387.84 786.44 402.84 794.88 415.07 C 796.19 416.94 797.76 418.53 799.28 420.21 C 803.59 435.73 813.04 449.53 826.33 458.70 C 836.21 465.41 845.27 473.05 852.72 482.44 C 853.23 488.39 854.80 494.00 854.83 500.00 C 855.04 513.99 850.98 528.28 844.71 540.72 C 840.83 548.62 836.10 555.85 831.08 563.06 C 763.23 662.87 695.35 762.67 627.50 862.48 C 623.55 868.52 619.11 874.03 613.02 878.03 C 599.56 887.44 581.46 889.01 566.44 882.52 C 561.77 880.54 557.90 877.30 553.35 874.89 C 551.13 861.90 554.08 848.27 561.22 837.22 C 563.29 834.02 565.26 830.89 566.35 827.20 C 570.63 813.81 564.71 798.61 552.51 791.66 C 552.83 790.14 553.37 788.53 553.14 786.99 C 551.79 777.31 545.46 768.61 536.68 764.32 C 528.98 760.48 520.14 760.00 512.08 763.06 C 505.57 765.35 500.42 769.92 496.62 775.59 C 482.24 796.87 467.70 818.06 453.33 839.35 C 449.42 845.15 445.53 850.64 439.77 854.77 C 424.23 866.64 401.41 867.83 385.06 856.91 C 383.05 855.71 381.04 853.75 378.64 853.71 C 375.78 839.83 379.41 825.00 387.40 813.41 C 520.43 617.77 653.45 422.12 786.47 226.48 C 788.78 223.13 790.97 219.67 793.45 216.46 C 799.43 208.76 807.84 203.08 817.16 200.26 C 833.67 195.17 852.04 199.50 864.48 211.49 Z"
+                fill="#62d6b8" />
+              <path d="M 864.48 211.49 C 874.04 220.31 878.88 233.08 878.56 246.00 C 878.34 256.65 874.83 267.05 868.80 275.81 C 848.96 304.97 829.13 334.15 809.29 363.32 C 797.68 379.81 794.22 400.73 799.28 420.21 C 797.76 418.53 796.19 416.94 794.88 415.07 C 786.44 402.84 782.15 387.84 782.79 373.00 C 783.15 360.32 787.37 347.98 794.52 337.54 C 814.43 308.13 834.46 278.80 854.40 249.42 C 858.65 243.26 861.65 236.34 863.15 229.01 C 864.43 223.22 863.75 217.48 864.48 211.49 Z"
+                fill="#59c1a9" />
+              <path d="M 499.08 254.86 C 511.82 258.78 520.67 271.01 520.07 284.40 C 509.86 278.30 496.94 278.41 487.00 285.00 C 481.70 288.32 478.58 293.12 475.21 298.21 C 392.65 419.65 310.07 541.08 227.51 662.52 C 221.29 671.90 211.84 678.89 201.02 682.01 C 186.87 686.21 171.06 683.58 159.16 674.81 C 149.35 667.71 142.60 656.87 140.37 644.97 C 144.74 648.03 148.71 651.21 153.65 653.36 C 170.36 660.88 190.92 657.81 204.70 645.72 C 210.30 640.89 213.89 635.03 217.98 628.99 C 298.11 511.13 378.24 393.26 458.39 275.40 C 461.46 270.99 464.32 265.93 468.15 262.15 C 476.14 254.34 488.43 251.35 499.08 254.86 Z"
+                fill="#59c1a9" />
+              <path d="M 304.59 262.47 C 311.93 265.02 318.29 270.23 321.81 277.21 C 324.05 281.82 325.87 286.37 324.54 291.57 C 315.25 286.20 303.59 285.96 294.17 291.16 C 289.24 293.78 285.40 297.75 282.40 302.42 C 256.26 340.94 230.05 379.42 203.89 417.93 C 200.69 422.65 196.78 426.84 192.15 430.18 C 179.64 439.32 162.81 441.84 148.17 436.77 C 131.93 431.30 119.66 416.94 116.72 400.07 C 124.58 406.84 133.92 411.50 144.33 412.59 C 157.75 414.09 171.55 409.61 181.63 400.65 C 187.40 395.62 191.25 388.83 195.59 382.58 C 218.24 349.23 240.92 315.91 263.58 282.57 C 266.79 278.00 269.78 272.67 273.90 268.88 C 282.03 261.43 294.15 258.95 304.59 262.47 Z"
+                fill="#59c1a9" />
+              <path d="M 741.06 478.95 C 747.01 484.55 751.54 493.43 750.42 501.75 C 743.92 498.00 736.37 496.48 728.96 497.86 C 720.79 499.34 713.54 504.06 708.92 510.95 C 670.06 568.09 631.21 625.24 592.35 682.38 C 589.98 685.92 587.17 689.57 585.46 693.47 C 583.80 697.22 583.07 701.21 582.82 705.29 C 574.59 699.90 569.07 690.91 568.68 681.00 C 568.24 673.88 570.28 667.18 574.32 661.35 C 613.96 602.99 653.67 544.68 693.30 486.32 C 696.50 481.48 700.33 477.23 705.56 474.55 C 716.88 468.38 731.64 470.07 741.06 478.95 Z"
+                fill="#59c1a9" />
+              <path d="M 852.72 482.44 C 863.10 495.37 869.39 511.30 869.19 528.00 C 869.11 548.36 860.36 567.52 849.11 584.08 C 779.65 686.28 710.15 788.45 640.69 890.65 C 637.52 895.43 633.77 899.75 629.18 903.20 C 616.64 912.84 599.42 915.63 584.46 910.52 C 568.65 905.15 556.08 891.56 553.35 874.89 C 557.90 877.30 561.77 880.54 566.44 882.52 C 581.46 889.01 599.56 887.44 613.02 878.03 C 619.11 874.03 623.55 868.52 627.50 862.48 C 695.35 762.67 763.23 662.87 831.08 563.06 C 836.10 555.85 840.83 548.62 844.71 540.72 C 850.98 528.28 855.04 513.99 854.83 500.00 C 854.80 494.00 853.23 488.39 852.72 482.44 Z"
+                fill="#59c1a9" />
+              <path d="M 750.42 501.75 C 760.37 507.82 766.13 519.39 764.90 531.01 C 764.35 537.35 761.56 542.83 757.88 547.91 C 718.18 606.21 678.54 664.59 638.86 722.91 C 635.85 727.30 631.86 730.74 627.08 733.09 C 617.03 738.07 604.60 737.08 595.52 730.47 C 587.46 724.68 582.87 715.17 582.82 705.29 C 583.07 701.21 583.80 697.22 585.46 693.47 C 587.17 689.57 589.98 685.92 592.35 682.38 C 631.21 625.24 670.06 568.09 708.92 510.95 C 713.54 504.06 720.79 499.34 728.96 497.86 C 736.37 496.48 743.92 498.00 750.42 501.75 Z"
+                fill="#203045" />
+              <path d="M 894.68 726.31 C 894.53 729.85 894.68 733.38 894.59 736.91 C 894.19 745.39 891.37 753.61 886.65 760.63 C 871.72 782.69 856.66 804.66 841.76 826.74 C 838.21 832.12 833.88 836.89 828.55 840.56 C 814.91 850.27 796.27 851.88 781.07 844.94 C 776.31 842.83 772.70 839.78 768.25 837.00 C 766.53 827.67 767.44 817.93 771.21 809.19 C 773.02 804.86 775.59 801.10 778.24 797.25 C 792.70 776.03 807.11 754.77 821.57 733.55 C 827.62 724.67 836.69 718.04 846.97 714.91 C 863.60 709.70 882.24 714.11 894.68 726.31 Z"
+                fill="#62d6b8" />
+              <path d="M 894.68 726.31 C 898.98 730.55 902.48 735.57 904.92 741.10 C 911.51 755.85 910.14 773.63 901.05 787.03 C 885.68 809.67 870.28 832.31 854.89 854.93 C 849.12 863.37 840.69 869.78 831.01 873.08 C 816.44 878.17 799.75 875.85 787.24 866.76 C 777.37 859.73 770.54 848.90 768.25 837.00 C 772.70 839.78 776.31 842.83 781.07 844.94 C 796.27 851.88 814.91 850.27 828.55 840.56 C 833.88 836.89 838.21 832.12 841.76 826.74 C 856.66 804.66 871.72 782.69 886.65 760.63 C 891.37 753.61 894.19 745.39 894.59 736.91 C 894.68 733.38 894.53 729.85 894.68 726.31 Z"
+                fill="#59c1a9" />
+              <path d="M 536.68 764.32 C 545.46 768.61 551.79 777.31 553.14 786.99 C 553.37 788.53 552.83 790.14 552.51 791.66 C 545.53 787.75 537.36 786.55 529.57 788.53 C 522.39 790.35 516.01 794.71 511.82 800.84 C 496.15 823.84 480.52 846.89 464.86 869.89 C 461.77 874.40 458.02 878.41 453.60 881.64 C 441.54 890.59 425.37 893.35 411.01 888.97 C 394.93 884.11 381.49 870.53 378.64 853.71 C 381.04 853.75 383.05 855.71 385.06 856.91 C 401.41 867.83 424.23 866.64 439.77 854.77 C 445.53 850.64 449.42 845.15 453.33 839.35 C 467.70 818.06 482.24 796.87 496.62 775.59 C 500.42 769.92 505.57 765.35 512.08 763.06 C 520.14 760.00 528.98 760.48 536.68 764.32 Z"
+                fill="#59c1a9" />
+            </svg>
+          </div>
+          <div id="splash-text-logo">
+            <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 16000 4560"
+              preserveAspectRatio="xMidYMid meet">
+              <g id="layer101" fill="#ffffff" stroke="none">
+                <path d="M13435 4553 c-46 -12 -108 -61 -137 -108 -55 -89 -50 -178 24 -437 65 -230 362 -265 469 -56 36 70 35 136 -1 283 -17 72 -39 149 -47 172 -17 46 -71 106 -118 131 -30 15 -153 26 -190 15z" />
+                <path d="M1612 4337 c-52 -16 -128 -90 -149 -145 -32 -82 -23 -146 70 -517 47 -187 147 -590 223 -895 75 -305 176 -712 224 -905 96 -384 95 -380 38 -442 -64 -67 -183 -60 -236 14 -21 30 -31 64 -91 313 -22 91 -58 239 -80 330 -22 91 -49 206 -61 255 -20 83 -39 163 -150 620 -61 251 -106 439 -140 580 -85 359 -96 385 -179 437 -116 73 -271 43 -349 -66 -37 -51 -57 -131 -48 -190 6 -40 14 -71 95 -406 22 -91 53 -221 70 -290 16 -69 50 -208 75 -310 173 -709 186 -765 186 -786 0 -10 -9 -37 -21 -60 -15 -33 -32 -49 -72 -68 -28 -14 -58 -26 -67 -26 -31 0 -116 50 -133 79 -9 16 -35 98 -56 182 -22 85 -61 235 -86 334 -25 99 -68 266 -95 372 -70 273 -88 333 -103 357 -24 36 -78 84 -116 103 -49 23 -163 23 -212 -1 -44 -21 -105 -79 -127 -121 -22 -43 -27 -158 -9 -230 22 -87 324 -1284 401 -1587 36 -142 72 -270 80 -285 19 -36 72 -86 116 -109 49 -26 171 -26 220 0 121 63 166 172 137 325 -20 105 -3 160 63 202 63 40 143 29 196 -27 28 -29 37 -55 79 -226 131 -542 127 -529 182 -579 53 -50 102 -69 178 -69 87 0 136 21 191 82 57 62 68 101 61 217 -6 84 -4 100 14 138 27 56 75 85 139 85 53 -1 95 -20 121 -55 9 -12 37 -107 62 -212 26 -104 59 -244 75 -310 36 -148 50 -181 93 -224 95 -95 264 -100 361 -9 15 13 38 47 53 75 38 77 34 132 -30 388 -30 121 -79 324 -110 450 -71 291 -179 730 -255 1040 -32 132 -84 344 -115 470 -31 127 -88 358 -126 515 -39 157 -97 395 -130 530 -122 496 -128 519 -154 559 -26 39 -73 75 -128 99 -33 14 -129 14 -175 -1z" />
+                <path d="M15170 4331 c-107 -33 -170 -114 -177 -231 -4 -51 3 -94 31 -205 20 -77 36 -143 36 -147 0 -5 -22 -8 -48 -8 -103 0 -249 -56 -351 -134 -65 -50 -147 -152 -187 -233 -66 -132 -84 -338 -43 -476 36 -123 123 -187 252 -187 87 0 159 41 207 117 36 57 45 118 29 214 -11 71 -11 79 8 115 55 108 216 111 272 6 17 -31 89 -324 84 -338 -5 -15 -55 -35 -180 -74 -105 -33 -221 -96 -281 -153 -55 -52 -119 -165 -142 -250 -18 -66 -21 -98 -17 -200 7 -221 33 -359 89 -476 55 -115 166 -228 285 -288 206 -105 449 -97 651 22 147 86 270 262 302 433 22 123 8 297 -32 377 -92 183 -343 192 -446 16 -22 -38 -27 -57 -26 -116 0 -38 4 -98 9 -132 7 -54 5 -66 -14 -97 -59 -94 -174 -109 -247 -30 -27 28 -37 54 -64 166 -34 140 -38 191 -18 215 17 21 77 49 119 57 102 18 254 95 335 169 119 109 164 222 164 412 -1 147 -7 179 -170 815 -16 63 -32 124 -35 135 -2 11 -23 97 -45 190 -42 174 -57 210 -107 257 -60 57 -165 82 -243 59z" />
+                <path d="M5080 4200 c-40 -13 -67 -32 -100 -68 -81 -87 -87 -153 -35 -356 19 -75 35 -141 35 -146 0 -6 -14 -10 -31 -10 -123 0 -306 -80 -408 -179 -140 -135 -198 -262 -208 -456 -8 -160 16 -254 86 -328 82 -89 227 -99 332 -22 80 58 118 177 89 280 -25 90 20 172 105 194 88 22 171 -28 194 -116 5 -21 23 -93 40 -161 17 -68 29 -127 26 -133 -11 -17 -64 -39 -152 -65 -142 -41 -227 -88 -308 -168 -148 -148 -191 -324 -149 -606 29 -201 36 -225 76 -310 55 -115 178 -240 288 -293 146 -70 279 -90 425 -63 273 51 477 258 530 539 19 100 19 131 -1 239 -29 160 -106 244 -234 255 -77 7 -139 -10 -190 -54 -81 -69 -96 -135 -75 -323 6 -62 5 -67 -24 -107 -60 -83 -182 -84 -244 -2 -27 37 -87 258 -87 321 0 59 21 73 178 121 232 70 377 198 434 381 28 88 30 261 5 376 -44 200 -277 1112 -292 1144 -24 51 -84 99 -148 119 -67 21 -89 21 -157 -3z" />
+                <path d="M8461 4094 c-102 -45 -146 -118 -146 -239 1 -69 20 -158 137 -625 75 -300 207 -828 293 -1175 85 -346 169 -682 185 -745 16 -63 32 -124 35 -135 154 -636 240 -963 260 -995 61 -97 199 -137 305 -89 88 40 130 104 137 209 4 56 -5 105 -68 355 -40 160 -72 313 -73 340 0 70 19 131 63 194 47 69 110 113 203 141 243 74 351 215 335 440 -4 63 -117 549 -197 850 -11 41 -65 260 -120 485 -139 568 -159 643 -176 676 -73 141 -272 172 -384 60 -61 -61 -75 -111 -67 -234 6 -83 5 -96 -16 -131 -53 -92 -187 -101 -247 -16 -12 17 -45 127 -79 262 -32 129 -66 248 -74 264 -52 100 -202 153 -306 108z m809 -1089 c63 -33 70 -51 208 -612 73 -292 132 -551 132 -575 0 -60 -36 -111 -94 -133 -66 -25 -150 4 -180 63 -8 15 -42 140 -76 277 -33 138 -95 385 -135 550 -64 258 -73 305 -65 335 27 91 128 137 210 95z" />
+                <path d="M3510 3811 c-95 -29 -167 -109 -184 -203 -7 -37 -8 -38 -51 -38 -146 0 -329 -85 -438 -204 -114 -125 -167 -254 -183 -443 -6 -77 -3 -89 160 -748 91 -369 172 -693 181 -720 21 -72 65 -127 127 -158 170 -86 368 34 368 224 0 24 -31 170 -69 324 -39 154 -113 454 -165 666 -53 212 -96 399 -96 415 0 47 33 96 80 121 71 38 141 25 191 -34 25 -30 45 -106 372 -1428 41 -165 81 -316 90 -337 22 -53 87 -113 142 -132 60 -20 110 -20 166 -1 90 32 147 98 169 195 12 54 10 62 -104 525 -65 259 -164 661 -222 895 -233 943 -231 937 -258 977 -15 22 -39 49 -54 60 -59 44 -158 63 -222 44z" />
+                <path d="M13637 3693 c-70 -24 -132 -88 -152 -156 l-16 -55 -82 -12 c-80 -11 -175 -37 -215 -59 -18 -10 -21 -7 -27 22 -32 145 -178 228 -329 186 -48 -13 -123 -82 -147 -134 -34 -75 -26 -145 55 -472 41 -164 152 -608 246 -988 93 -379 179 -724 190 -765 11 -41 54 -214 96 -385 48 -199 84 -325 100 -352 84 -145 292 -164 403 -38 92 105 90 116 -85 809 -13 54 -23 100 -22 101 2 1 46 10 98 19 222 40 407 182 495 381 36 80 65 205 65 276 0 46 -27 171 -101 469 -55 223 -132 533 -170 690 -84 340 -85 341 -127 391 -65 76 -179 105 -275 72z m-92 -751 c31 -22 44 -40 58 -82 29 -89 197 -784 197 -814 0 -38 -36 -99 -68 -118 -69 -41 -150 -30 -200 26 -25 28 -41 82 -130 442 -56 226 -102 421 -102 433 0 23 25 77 44 97 51 50 140 58 201 16z" />
+                <path d="M7340 3662 c-263 -74 -433 -258 -489 -530 -27 -129 -20 -169 125 -756 75 -303 147 -580 162 -615 96 -237 320 -394 583 -408 267 -15 520 138 629 381 48 106 64 192 57 314 -10 183 -51 281 -141 337 -44 27 -58 30 -130 30 -63 0 -90 -5 -121 -22 -110 -58 -156 -177 -121 -312 22 -84 20 -107 -9 -156 -43 -75 -138 -99 -210 -55 -20 12 -43 32 -51 45 -8 12 -39 123 -70 246 -30 123 -91 370 -135 548 -80 324 -81 324 -65 366 9 23 27 51 39 62 24 22 78 43 110 43 33 0 104 -39 122 -67 9 -14 34 -94 55 -177 47 -184 50 -194 91 -240 51 -59 101 -80 189 -80 114 0 184 45 231 149 28 62 23 134 -22 316 -54 219 -102 312 -212 416 -71 68 -133 106 -232 144 -70 28 -94 32 -200 35 -94 3 -134 0 -185 -14z" />
+                <path d="M6100 3541 c-51 -17 -89 -42 -123 -81 -70 -82 -73 -170 -13 -400 20 -74 38 -144 41 -155 2 -11 67 -274 144 -585 77 -311 167 -673 199 -806 33 -133 67 -254 75 -270 20 -37 72 -87 117 -110 53 -27 163 -25 220 5 49 25 91 69 117 121 37 73 27 136 -104 660 -67 267 -176 705 -243 974 -66 268 -127 501 -135 516 -25 47 -66 90 -108 112 -45 22 -145 33 -187 19z" />
+                <path d="M10287 3486 c-93 -46 -136 -109 -144 -211 -5 -53 12 -127 132 -610 75 -302 212 -858 306 -1235 93 -377 174 -703 180 -725 38 -138 121 -204 254 -205 62 0 78 4 125 33 40 23 64 47 87 87 53 88 50 117 -71 605 -58 231 -147 593 -200 805 -274 1109 -329 1326 -341 1349 -58 111 -215 162 -328 107z" />
+                <path d="M11675 3413 c-114 -15 -241 -76 -337 -163 -125 -113 -196 -255 -219 -437 l-13 -102 93 -378 c141 -569 145 -584 206 -677 123 -192 333 -306 559 -306 178 0 331 65 461 195 92 91 151 195 180 313 21 85 16 280 -8 352 -8 25 -25 88 -37 140 -68 297 -163 671 -180 707 -11 23 -51 78 -89 122 -162 183 -379 266 -616 234z m184 -520 c13 -11 33 -30 43 -44 10 -13 53 -166 98 -349 45 -179 90 -363 102 -410 26 -106 20 -151 -26 -195 -60 -56 -116 -63 -194 -23 -44 22 -63 78 -143 400 -43 178 -88 358 -99 401 -24 93 -25 119 -5 157 16 32 68 75 100 83 35 10 97 -1 124 -20z" />
+                <path d="M6817 729 c-125 -29 -199 -119 -200 -244 -1 -63 39 -240 75 -333 63 -162 283 -206 407 -82 45 45 81 124 81 177 0 25 -66 298 -82 337 -28 70 -101 126 -186 145 -29 6 -54 11 -55 10 -1 -1 -19 -5 -40 -10z" />
+              </g>
+            </svg>
+          </div>
+          <div id="web-splash-loading-icon">
+            <svg class="web-splash-loading-svg" viewBox="0 0 64 64" style="animation-delay: -220ms; animation-duration: 750ms;">
+              <circle transform="translate(32,32)" r="6"></circle>
+            </svg>
+            <svg class="web-splash-loading-svg" viewBox="0 0 64 64" style="left: 0px; animation-delay: -110ms; animation-duration: 750ms;">
+              <circle transform="translate(32,32)" r="6"></circle>
+            </svg>
+            <svg class="web-splash-loading-svg" viewBox="0 0 64 64" style="animation-delay: 0ms; animation-duration: 750ms;">
+              <circle transform="translate(32,32)" r="6"></circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Ionic's root component and where the app will load -->
+  <ion-app itemscope itemtype="http://schema.org/WebPage"></ion-app>
+
+  <link href="/build/main.css" rel="stylesheet">
+  <script src="/assets/js/dependencies-refresh.min.js"></script>
+  <!-- The polyfills js is generated during the build process -->
+  <script src="/build/polyfills.js"></script>
+
+  <!-- The vendor js is generated during the build process
+       It contains all of the dependencies in node_modules -->
+  <script src="/build/vendor.js"></script>
+
+  <!-- The main bundle js is generated during the build process -->
+  <script src="/build/main.js"></script>
+</body>
+
+</html>

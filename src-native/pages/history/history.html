@@ -1,0 +1,73 @@
+<ion-content [class.player-open]="audioPlayer.playerOpen">
+  <div ion-fixed class="bottom-level full-table animated fadeIn" *ngIf="waitingOnHistory && !userHasNoTracks && tracksProd.length === 0" [style.padding-right]="scrollbarWidth + 'px'">
+    <div class="middle full-width animated loader" [class.fadeOut]="tracksProd.length !== 0" text-center>
+      <ion-spinner class="eighty" name="dots"></ion-spinner>
+      <h6 class="waiting-text" [class.show-load-step]="loadStep === 0">&nbsp;</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 1">Hold on... This is taking awhile.</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 2">Calling in the calvary</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep === 3">Sometimes it takes awhile...</h6>
+      <h6 class="waiting-text animated fadeIn" [class.show-load-step]="loadStep > 3">Slow internet connection? Try reloading the app.</h6>
+    </div>
+  </div>
+  <div ion-fixed class="bottom-level full-table animated" *ngIf="(!waitingOnHistory || userHasNoTracks) && tracksProd.length === 0" [style.padding-right]="scrollbarWidth + 'px'">
+    <div class="middle full-width animated" [class.fadeOut]="tracksProd.length !== 0" text-center>
+      <ion-icon class="history-icon" name="filing"></ion-icon>
+      <h6 *ngIf="!isOtherUser && !signedIn">After you sign in, finish playing some tracks and they will show up here. You are not currently signed in. Would you
+        like to
+        <a class="underline-hover" appDebounceClick (debounceClick)="openLogin()">sign in</a>?</h6>
+      <h6 *ngIf="!isOtherUser && signedIn">Finish playing some tracks and they will show up here.</h6>
+      <h6 *ngIf="isOtherUser && !signedIn">This user has not finished playing any tracks yet. You are not currently signed in. Would you like to
+        <a class="underline-hover" appDebounceClick (debounceClick)="openLogin()">sign in</a>?</h6>
+      <h6 *ngIf="isOtherUser && signedIn">This user has not finished playing any tracks yet.
+        <a class="underline-hover" appDebounceClick (debounceClick)="navigateToUserHistory()">Click here to navigate to your own history page</a>.</h6>
+    </div>
+  </div>
+  <page-title [title]="getHistoryTitle()" [ionIcon]="ionIcon" [playlistUID]="playlistUID" [unregisteredUser]="unregisteredUsername" [needsToRegister]="needsToRegisterUsername"></page-title>
+  <ion-segment id="inner-segment" [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
+    <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'latest'" (debounceClick)="lastSeg = 'latest';" value="latest" tappable ripple-effect>
+      <button class="border-right" ion-item>
+        Latest
+      </button>
+    </ion-segment-button>
+    <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'popular'" (debounceClick)="lastSeg = 'popular';" value="popular" tappable ripple-effect>
+      <button class="border-right" ion-item>Popular</button>
+    </ion-segment-button>
+    <ion-segment-button value="sort" appDebounceClick (debounceClick)="lastSeg = 'sort'; openSortBy()" tappable ripple-effect>
+      <button ion-item class="hide-mobile-segment">Sort{{ getSortBy() }}
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+      <button ion-item class="mobile-only-segment">Sort
+        <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
+      </button>
+    </ion-segment-button>
+  </ion-segment>
+  <div class="white-panel" itemprop="mainContentOfPage" (window:resize)="onResize()">
+    <div #virtualCanvas class="top-level virt-scroll" (window:resize)="windowResize()">
+      <ion-list class="song-ion-list">
+        <ion-item-sliding #slidingItem *ngFor="let track of tracksProd | sortMusic: [tempSort || actionSheet.sortBy, date] | shuffle: [shuffle, pageInitTime]; let i = index;">
+          <ion-item class="song-ion-item">
+            <song (swipeLeft)="emulateSwipeLeft(slidingItem)" (swipeRight)="emulateSwipeRight(slidingItem)" class="full-width" #song [trackInfo]="track" [songIndex]="i" appDebounceClick [stopPropagation]="true" (debounceClick)="playTrack(track, i)"
+              tappable></song>
+          </ion-item>
+          <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options" side="right">
+            <button class="swipe-favorite btn-swipe animated fadeIn" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
+              <ion-icon name="heart"></ion-icon>{{ song.isFavorite ? 'Remove' : 'Favorite' }}</button>
+            <button class="swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
+              <ion-icon name="share"></ion-icon>Share</button>
+          </ion-item-options>
+          <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="left">
+            <button class="swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
+              <ion-icon name="list"></ion-icon>Meta</button>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-list>
+    </div>
+  </div>
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)" *ngIf="tracksProd.length !== 0">
+    <music-list-footer *ngIf="endOfList" class="animated fadeIn bottom-widget"></music-list-footer>
+    <history-filter-footer *ngIf="actionSheet.sortBy !== 'history-override' && !endOfList" class="animated fadeIn bottom-widget"
+      [tracksProdFourteen]="tracksProd.length > 6"></history-filter-footer>
+    <ion-infinite-scroll-content loadingSpinner="dots" *ngIf="!endOfList && actionSheet.sortBy === 'history-override'" loadingText="Grabbing more music...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

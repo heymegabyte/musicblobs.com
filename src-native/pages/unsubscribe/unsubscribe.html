@@ -1,0 +1,18 @@
+<ion-content padding [class.player-open]="audioPlayer.playerOpen">
+  <ion-grid class="legal-container" itemprop="mainContentOfPage">
+    <ion-row>
+      <ion-col>
+        <h1 ion-text text-center>Successfully Unsubscribed</h1>
+        <p>You have been successfully unsubscribed from our e-mail mailing list. We are sorry to see you go. You will
+          be missing out on the latest, most popular tracks that we find. If you would like to re-subscribe, you can do
+          so in the "General" section of the <a class="underline-hover" appDebounceClick [stopPropagation]="true"
+            [preventDefault]="true" href="https://musicblobs.com/settings" (debounceClick)="changePage('settings')">Settings
+            page</a>.</p>
+        <p>If you would like to manage your preferences for what types of e-mail and push notifications you receive,
+          you can do so in the "Customize" section of the <a class="underline-hover" appDebounceClick [stopPropagation]="true"
+            [preventDefault]="true" href="https://musicblobs.com/settings" (debounceClick)="changePage('settings')">Settings
+            page</a>.</p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

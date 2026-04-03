@@ -1,0 +1,321 @@
+$width: 360px;
+$padding: 24px;
+$innerWidth: 312px;
+$width-500: 320px;
+$padding-500: 20px;
+$innerWidth-500: 280px;
+$width-400: 300px;
+$padding-400: 16px;
+$innerWidth-400: 268px;
+.visualizer, #particles-js {
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+}
+.visualizer {
+  opacity: 0.95;
+}
+page-visualizer {
+  swiper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+  swiper {
+    opacity: 1;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.333s ease-in-out;
+  }
+  swiper>.swiper.s-wrapper {
+    position: absolute;
+    margin: 0 !important;
+    height: calc(100% - 45px);
+    transform: translate3d(0,0,0);
+  }
+  .swiper-slide {
+    overflow: hidden !important;
+  }
+  .translucent {
+    opacity: 0.54;
+  }
+  .notrack {
+    color: rgba(0, 0, 0, 0.11) !important;
+    cursor: not-allowed !important;
+  }
+  .pointer-all {
+    pointer-events: all;
+  }
+  #waveform {
+    will-change: opacity;
+    position: absolute;
+    pointer-events: none;
+    bottom: 10vh;
+    left: 0;
+    width: 100%;
+    height: 50vh;
+    opacity: 0;
+    svg {
+      rect {
+        fill: rgba(255, 255, 255, 1);
+        transform: translateY(-50%) !important;
+      }
+    }
+  }
+  .animated.fadeOut {
+    opacity: 1;
+  }
+  .meta {
+    height: 132px;
+    display: table;
+  }
+  .back-button {
+    color: white !important;
+    transition: all 0.333s ease-in-out;
+    z-index: 9;
+    ion-icon {
+      transition: all 0.333s ease-in-out;
+    }
+  }
+  .back-button:hover {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+  .back-button:active {
+    color: rgba(255, 255, 255, 0.4) !important;
+  }
+  ion-content.content {
+    background-color: rgba(32, 48, 69, 0.69);
+  }
+  #particles-js {
+    height: 100%;
+    width: 100%;
+    pointer-events: all;
+    opacity: 0;
+  }
+  .scroll-content {
+    overflow-y: hidden;
+    padding: 0;
+  }
+  .music-card {
+    border-radius: 3px;
+    box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.14);
+    width: $width;
+    height: 569px;
+    padding: $padding;
+    margin: 0 auto;
+    transition: all 0.05s linear;
+    background-color: rgba(255, 255, 255, 0.444);
+    h4,
+    h6 {
+      width: $innerWidth;
+      font-weight: 700;
+      margin: 0;
+      text-align: center;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+    h4 {
+      font-weight: 400;
+      font-size: 2.4rem;
+      margin-top: 0;
+    }
+    h6 {
+      font-size: 2rem;
+      margin-bottom: 0;
+    }
+    img {
+      width: $innerWidth;
+      height: $innerWidth;
+    }
+    .music-art {
+      position: relative;
+      width: $innerWidth;
+      height: $innerWidth;
+    }
+    .media-controls {
+      width: $innerWidth;
+      position: relative;
+      margin-top: 3px;
+      display: inline-block;
+      text-align: center;
+      ion-icon {
+        font-size: 6.7rem;
+        margin-left: 2rem;
+        margin-right: 2rem;
+        color: rgba(0, 0, 0, 0.667);
+        transition: all 0.333s ease-in-out;
+        cursor: pointer;
+      }
+      ion-icon:hover {
+        color: rgba(0, 0, 0, 0.5);
+      }
+      ion-icon:active {
+        color: rgba(0, 0, 0, 0.4);
+      }
+    }
+    .audio-loading {
+      opacity: 0;
+    }
+    .audio-loading.loading {
+      opacity: 0.67;
+    }
+    .audio-loading,
+    .image-overlay {
+      position: absolute;
+      height: $innerWidth;
+      width: $innerWidth;
+      z-index: 9;
+      background-color: black;
+      display: table;
+      transition: all 1s ease-in-out;
+      .middle {
+        text-align: center;
+      }
+      ion-spinner {
+        width: 90px;
+        height: 90px;
+      }
+      .spinner-md-crescent circle {
+        stroke: white;
+      }
+    }
+    .image-overlay {
+      background-color: rgba(0, 0, 0, 0.67);
+      padding: 50px;
+      transition: all 0.333s ease-in-out;
+      opacity: 0;
+      overflow: hidden;
+      .option {
+        width: 50%;
+        float: left;
+        pointer-events: none;
+        display: inline-block;
+        height: 100%;
+        display: table;
+        .middle {
+          display: none;
+        }
+        .icon {
+          transition: all 0.333s ease-in-out;
+        }
+        .ion-md-share-alt:hover {
+          color: color($colors, primary);
+        }
+        .ion-md-share-alt:active {
+          color: darken(color($colors, primary), 20%);
+        }
+        .ion-md-heart:hover {
+          color: #f44336;
+        }
+        .ion-md-heart:active {
+          color: #b71c1c;
+        }
+        .ion-md-heart.over {
+          color: white;
+        }
+        .ion-md-heart.favorite {
+          color: #f44336;
+        }
+        .ion-md-heart.favorite:active {
+          color: #b71c1c;
+        }
+      }
+      .icon {
+        color: white;
+        font-size: 6.7rem;
+        cursor: pointer;
+        pointer-events: all;
+      }
+    }
+    .image-overlay:hover {
+      opacity: 1;
+      .middle {
+        display: table-cell;
+      }
+    }
+  }
+  @media (max-width: 500px) {
+    .music-card {
+      max-width: $width-500;
+      padding: $padding-500;
+      height: 514px;
+      h4,
+      h6 {
+        width: $innerWidth-500;
+      }
+      h4 {
+        font-size: 2rem;
+      }
+      h6 {
+        font-size: 1.67rem;
+      }
+      img {
+        width: $innerWidth-500;
+        height: $innerWidth-500;
+      }
+      .music-art,
+      .image-overlay {
+        width: $innerWidth-500;
+        height: $innerWidth-500;
+      }
+      .media-controls {
+        width: $innerWidth-500;
+        ion-icon {
+          font-size: 5rem;
+        }
+      }
+      .audio-loading {
+        height: $innerWidth-500;
+        width: $innerWidth-500;
+        ion-spinner {
+          width: 75px;
+          height: 75px;
+        }
+      }
+    }
+  }
+  @media (max-width: 400px) {
+    .music-card {
+      max-width: $width-400;
+      padding: $padding-400;
+      height: 480px;
+      h4,
+      h6 {
+        width: $innerWidth-400;
+      }
+      h4 {
+        font-size: 1.67rem;
+      }
+      h6 {
+        font-size: 1.4rem;
+      }
+      img {
+        width: $innerWidth-400;
+        height: $innerWidth-400;
+      }
+      .music-art,
+      .image-overlay {
+        width: $innerWidth-400;
+        height: $innerWidth-400;
+      }
+      .media-controls {
+        width: $innerWidth-400;
+        ion-icon {
+          font-size: 4rem;
+        }
+      }
+      .audio-loading {
+        height: $innerWidth-400;
+        width: $innerWidth-400;
+        ion-spinner {
+          width: 69px;
+          height: 69px;
+        }
+      }
+    }
+  }
+}

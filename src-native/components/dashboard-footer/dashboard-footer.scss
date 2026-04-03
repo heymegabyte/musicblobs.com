@@ -1,0 +1,57 @@
+dashboard-footer {
+  display: block;
+  color: white;
+  display: table;
+  width: 100%;
+  border-top: 4px solid color($colors, primary);
+  .table-cell {
+    display: table-cell;
+    vertical-align: middle;
+  }
+  .end-list-text {
+    text-align: center;
+    padding: 24px;
+    font-weight: 700;
+    padding-bottom: 4px;
+    a {
+      font-weight: 700;
+    }
+  }
+  a {
+    cursor: pointer;
+  }
+  .ion-md-heart {
+    font-size: 1.4rem !important;
+    color: color($colors, danger);
+  }
+  small {
+    font-weight: 700;
+    color: white;
+  }
+  small a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .icon {
+    font-weight: 700;
+    font-size: 1.9rem;
+  }
+  .side-menu-legal {
+    margin-bottom: 0;
+  }
+  button {
+    width: 4.3rem !important;
+  }
+  .social-buttons {
+    text-align: center;
+  }
+  @media (max-width: 400px) {
+    .end-list-text {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    button {
+      width: 3.5rem !important;
+    }
+  }
+}

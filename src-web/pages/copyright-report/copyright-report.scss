@@ -1,0 +1,89 @@
+page-copyright-report {
+  .scroll-content {
+    background-color: white !important;
+    background-image: none !important;
+  }
+
+  #home-icon {
+    font-size: 2.4rem;
+    color: gray;
+    top: 6px;
+
+    .icon {
+      bottom: -1px;
+      position: relative;
+    }
+  }
+
+  .heavy-font .button-inner {
+    font-weight: 700;
+  }
+
+  .toolbar-content #page-title {
+    left: 74px;
+  }
+
+  .form-error-message {
+    min-height: 0;
+    .item-inner {
+      border-bottom: 0 !important;
+    }
+    .label-md {
+      margin: 0;
+      white-space: normal;
+    }
+    small {
+      margin-top: 5px;
+      line-height: 1.24;
+      display: block;
+      font-weight: normal;
+    }
+  }
+
+  h1,
+  small {
+    font-weight: 700;
+  }
+
+  h1 {
+    padding-top: 1.4rem;
+    margin-bottom: 3rem;
+  }
+
+  h3 {
+    font-weight: 700;
+    font-size: 18px;
+    margin-top: 2.1rem;
+  }
+
+  .underline {
+    height: 3px;
+    width: 67px;
+    background-color: color($colors, primary);
+    margin-bottom: 2.1rem;
+  }
+
+  .contact-info {
+    padding-left: 14px;
+
+    .contact-detail {
+      margin-bottom: 2px;
+
+      .contact-icon {
+        width: 24px;
+        text-align: center;
+        display: inline-block;
+        float: left;
+      }
+
+      .contact-text {
+        display: inline-block;
+      }
+    }
+  }
+
+  a {
+    cursor: pointer;
+    text-decoration: none;
+  }
+}

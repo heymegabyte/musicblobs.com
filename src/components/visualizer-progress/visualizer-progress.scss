@@ -1,0 +1,331 @@
+$player-height: 45px;
+$player-height-500: 40px;
+$player-height-400: 35px;
+$hover-thumbnail-size: 300px;
+visualizer-progress {
+  .audio-bar {
+    transform: translateY(45px);
+    transition: all 0.333s ease-in-out;
+  }
+  .score,
+  .playlist-meta {
+    display: table;
+    position: absolute;
+    z-index: 1;
+    height: $player-height;
+    right: 0;
+    pointer-events: none;
+    .metric {
+      margin-right: 24px;
+      font-size: 12px;
+      display: inline-block;
+      text-shadow: 1px 1px rgba(0, 0, 0, 0.14);
+      color: white;
+      span {
+        font-weight: 700;
+      }
+    }
+    .ion-md-trending-up {
+      color: white;
+    }
+    .ion-md-play {
+      color: color($colors, primary);
+    }
+    .ion-md-heart {
+      transition: all 0.333s ease-in-out;
+      color: color($colors, danger);
+    }
+    .ion-md-heart.not-favorite {
+      color: white;
+    }
+  }
+  .playlist-meta {
+    left: 14px;
+    right: unset;
+    font-size: 12px;
+    color: white;
+    text-shadow: 1px 1px rgba(0, 0, 0, 0.14);
+  }
+  .audio-bar {
+    height: $player-height;
+    background-color: rgba(32, 48, 69, 0.8);
+    z-index: 11;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    margin-bottom: -$player-height;
+    transition: all 0.333s ease-in-out;
+    position: absolute;
+  }
+  .audio-bar.show {
+    margin-bottom: 0;
+  }
+  .audio-bar-image {
+    transition: all 0.333s ease-in-out;
+    z-index: 99;
+    position: absolute;
+    display: table;
+    height: 100%;
+    width: 100%;
+    max-width: $player-height;
+  }
+  .audio-bar-image img {
+    transition: all 0.333s ease-in-out;
+    max-height: $player-height;
+  }
+  .audio-bar-image:hover {
+    margin-top: -200px;
+    opacity: 0.95;
+    max-width: $hover-thumbnail-size;
+  }
+  .audio-bar-image:hover img {
+    max-height: $hover-thumbnail-size;
+  }
+  .audio-bar-image .audio-loading {
+    transition: all 0.333s ease-in-out;
+    max-width: $hover-thumbnail-size;
+  }
+  .audio-progress-toggle {
+    width: 100%;
+    padding-left: 0;
+    top: 0;
+    height: $player-height;
+    display: table;
+    position: absolute;
+  }
+  .audio-bar-meta {
+    position: absolute;
+    display: block;
+    left: $player-height;
+    top: 0;
+    margin-left: 24px;
+    margin-top: 26px;
+    width: calc(100% - 195px);
+    h4,
+    h6 {
+      color: white;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      display: block;
+    }
+    h4.no-artist {
+      margin-top: 11px;
+    }
+    h6 {
+      margin-top: 5px;
+    }
+  }
+  .audio-bar-controls {
+    height: $player-height;
+    position: absolute;
+    display: table;
+    right: 0;
+    top: 0;
+    ion-icon {
+      font-size: 4rem;
+      color: white;
+      margin-right: 3rem;
+      cursor: pointer;
+      transition: all 0.333s ease-in-out;
+    }
+    ion-icon:before {
+      transition: all 0.333s ease-in-out;
+    }
+    ion-icon:hover:before {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    ion-icon:active:before {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+  .time-container {
+    width: 100%;
+    display: table;
+    position: absolute;
+    height: $player-height;
+  }
+  .time {
+    text-align: center;
+    display: table-cell;
+    vertical-align: middle;
+    font-weight: 700;
+    color: white;
+    z-index: 99999;
+  }
+  .audio-bar-progress {
+    left: 0;
+    height: $player-height;
+    position: absolute;
+    top: 0;
+    background-color: rgba(32, 48, 69, 1);
+    transition: all 240ms linear; // Fix for iOS/Chrome inspect shaky text
+    transform: translateZ(0);
+  }
+  .audio-bar-progress.disable-transition {
+    transition: none !important;
+  }
+  .audio-loading {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    max-width: $player-height;
+    z-index: 9;
+    background-color: color($colors, secondary);
+    display: table;
+    transition: all 1s ease-in-out;
+    .middle {
+      text-align: center;
+    }
+    ion-spinner {
+      width: 50px;
+      height: 50px;
+    }
+    .spinner-md-crescent circle {
+      stroke: white;
+    }
+  }
+  @media (max-width: 824px) {
+    .playlist-meta {
+      display: none;
+    }
+  }
+  @media (max-width: 580px) {
+    .score {
+      .metric {
+        display: none;
+      }
+      .metric.mobile-show {
+        display: block;
+      }
+    }
+  }
+  @media (max-width: 500px) {
+    .ion-md-play {
+      color: color($colors, secondary);
+    }
+    .time-container {
+      height: $player-height-500;
+    }
+    .audio-bar {
+      height: $player-height-500;
+      margin-bottom: -$player-height-500;
+    }
+    .audio-bar-image img {
+      max-height: $player-height-500;
+    }
+    .audio-bar-image {
+      max-width: $player-height-500;
+    }
+    .audio-bar-image img {
+      max-height: $player-height-500;
+    }
+    .score {
+      height: $player-height-500;
+    }
+    .audio-bar-image:hover {
+      margin-top: -215px;
+    }
+    .audio-progress-toggle {
+      padding-left: 0;
+      height: $player-height-500;
+    }
+    .audio-bar-meta {
+      left: $player-height-500;
+      margin-left: 14px;
+      margin-top: 25px;
+      width: calc(100% - 160px);
+      h4 {
+        font-size: 1.4rem;
+      }
+      h4.no-artist {
+        margin-top: 9px;
+      }
+      h6 {
+        font-size: 1.1rem;
+      }
+    }
+    .audio-bar-controls {
+      height: $player-height-500;
+      ion-icon {
+        font-size: 3.5rem;
+        margin-right: 2rem;
+      }
+    }
+    .audio-bar-progress {
+      left: 0;
+      height: $player-height-500;
+    }
+    .audio-loading {
+      ion-spinner {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  }
+  @media (max-width: 400px) {
+    .time-container {
+      height: $player-height-400;
+    }
+    .audio-bar {
+      height: $player-height-400;
+      margin-bottom: -$player-height-400;
+    }
+    .score {
+      height: $player-height-400;
+    }
+    .audio-bar-image img {
+      max-height: $player-height-400;
+    }
+    .audio-bar-image {
+      max-width: $player-height-400;
+    }
+    .audio-bar-image img {
+      max-height: $player-height-400;
+    }
+    .audio-bar-image:hover {
+      margin-top: -230px;
+    }
+    .audio-progress-toggle {
+      padding-left: 0;
+      height: $player-height-400;
+    }
+    .audio-bar-meta {
+      left: 0;
+      margin-left: 8px;
+      margin-top: 19px;
+      width: calc(100% - 130px);
+      h4 {
+        font-size: 1.2rem;
+      }
+      h6 {
+        font-size: 1rem;
+      }
+    }
+    .audio-bar-controls {
+      height: $player-height-400;
+      ion-icon {
+        font-size: 3rem;
+        margin-right: 2rem;
+      }
+    }
+    .audio-bar-progress {
+      left: 0;
+      height: $player-height-400;
+    }
+    .audio-loading {
+      ion-spinner {
+        width: 35px;
+        height: 35px;
+      }
+    }
+  }
+}
+
+visualizer-progress.show {
+  .audio-bar {
+    transform: translateY(0px);
+  }
+}

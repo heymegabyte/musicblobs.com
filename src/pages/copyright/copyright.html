@@ -1,0 +1,163 @@
+<ion-content padding [class.player-open]="audioPlayer.playerOpen">
+  <ion-grid class="legal-container">
+    <ion-row>
+      <ion-col>
+        <h1 ion-text text-center>Copyright Policy</h1>
+        <p>This document is an addendum to our Terms of Service. The
+          <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+            (debounceClick)="changePage('terms-of-service')">Terms of Service</a> must be read first.</p>
+        <p>Music Blobs is primarily a tool for users to find music that is rapidly increasing in popularity. It is also
+          a tool
+          for artists who are looking to promote their music. Music Blobs is a <strong>non-commercial</strong> entity
+          protected by the Online Copyright Infringement Liability Limitation Act (OCILLA).
+        </p>
+        <h3 ion-text>Important Notice</h3>
+        <div class="underline"></div>
+        <p>Please be aware that any person who knowingly materially misrepresents (1) that a material or
+            activity is
+            infringing or (2) that material or activity was removed or disabled by mistake or misidentification
+            shall be
+            liable for any damages, including costs and attorney's fees, incurred by the alleged infringer, by any
+            copyright owner or copyright owner's authorized licensee, or by a service provider, who is injured by such
+            misrepresentation, as the result of the service provider relying upon such misrepresentation in removing or
+            disabling access to the material or activity claimed to be infringing, or in replacing the removed material
+            or ceasing to disable access to it.</p>
+        <h3 ion-text>Copyright Infringement Policy and Procedure</h3>
+        <div class="underline"></div>
+        <p>We are a user-assisted music search engine that primarily hosts transformative remixes. We intend to only
+          host audio that is unlicensed or audio that is licensed using a license that permits free distribution.
+          However, our automated system sometimes makes mistakes. Given that we are a user-assisted search engine with
+          a music catalog that is generated using automated systems, we can not be held liable for any infringements of
+          copyright that our
+          editors fail to find provided our DMCA Designated Agent responds to take-down requests promptly.</p>
+        <p>If you are aware of any copyright infringements, please report them if you own the copyright or are
+          authorized to represent the owner of the copyright. You can
+          contact
+          our DMCA Designated Agent using the contact information at the bottom of this page. You can also request an
+          expedited copyright infringement review using the "Report Copyright Infringement" button below.</p>
+        <p><i>Do not report copyright infringement unless you have a genuine claim</i>. If you make groundless or
+          malicious
+          reports without doing due diligence then you may be liable for damages (including legal fees) incurred by
+          Music Blobs or any other copyright owner with conflicting copyright interests.</p>
+        <p><i>Do not report copyright infringement for transformative remixes</i> unless you own the copyright of the
+          remix or
+          represent the owner of the remix. Transformative remixes are considered fair use. This means that the creator
+          of the remix is permitted to use the copyrighted material without having to first acquire permission from the
+          original songs copyright holder.</p>
+        <p>In some cases, transformative remixes are considered transformative if they parodize the original piece.
+          This may be the case when an artist remixes a popular Hip-Hop song into an Electronic Hip-Hop song. In this
+          case, the parodized remix is no longer semantically equivalent to the original piece. Thus, it is considered
+          transformative and is fair use for non-commercial distribution.</p>
+        <div text-center>
+          <button id="dmca-contact-btn" ion-button class="heavy-font" appDebounceClick [stopPropagation]="true"
+            (debounceClick)="contactAgent()">
+            Report Copyright Infringement
+          </button>
+        </div>
+        <h3 ion-text>How we Fight Copyright Infringement</h3>
+        <div class="underline"></div>
+        <p>We take several procautions to prevent material with a copyright from being added to our catalog.</p>
+        <ol>
+          <li>All of our audio and album art content is monitored by our editors and many of our users. The editors
+            will flag
+            content that clearly violates copyright for removal. Users frequently notify the editors of copyright
+            infringements
+            as well.</li>
+          <li>All of our audio and album art content is widely available on the internet and retrievable from sources
+            without
+            copyright information. If a song appears to be publicly licensed, our music search engine will begin
+            monitoring the popularity of the song.</li>
+          <li>Audio is only cached by our CDN if it is uploaded by one of our users or ispublicly available and listed
+            on any of SoundCloud's Top 50
+            charts or
+            the Popular section of The Hype Machine for a period no less than 28 hours. Generally, it will take much
+            longer
+            than 28 hours. This figure of 28 hours does not include the time it takes the song to reach the the "Top
+            Music" page. This gives the artist and their representation plenty of time to remove songs that are
+            infringing on copyright.</li>
+          <li>Audio is only retrieved from sources that publicly distribute the audio.</li>
+          <li>Audio is only retrieved from sources that primarily distribute content that is licensed for public
+            distribution.</li>
+        </ol>
+        <p>If you decide to request any content to be removed because of a copyright infringement then please be
+          mindful of
+          the fact that making false copyright claims is an offense that can have serious consequences. You may be held
+          accountable for any damages incurred by Music Blobs (including legal fees).</p>
+        <h3 ion-text>Assets Claimed by Music Blobs</h3>
+        <div class="underline"></div>
+        <p>We reserve the copyright to all of the Music Blobs applications, application assets (including imagery
+          designed for
+          the applications), application-specific code, and social page content. For details, please see
+          our
+          <a class="underline-hover" appDebounceClick [preventDefault]="true" [stopPropagation]="true" href="https://musicblobs.com/terms-of-service"
+            (debounceClick)="changePage('terms-of-service')">Terms of Service</a>.</p>
+        <h3 ion-text>DMCA Designated Agent Contact Information</h3>
+        <div class="underline"></div>
+        <p>If you notice any content that is in violation of a copyright, contact our DMCA Designated Agent with the
+          mailing address at the bottom of the page if
+          you are the copyright owner or represent the copyright owner.</p>
+        <p>To put our DMCA desginated agent on notice, please include the following:</p>
+        <ol>
+          <li>A physical or electronic signature of the person authorized to act on behalf of the owner of the
+            exclusive right that is allegedly infringed</li>
+          <li>Identification of the copyrighted work claimed to have been infringed, or, if multiple copyrighted works
+            at a single online site are covered by a single notification, a representative list of such works at that
+            site</li>
+          <li>Identification of the material that is claimed to be infringing or to be the subject of infringing
+            activity and that is to be removed or access to which is to be disabled, and information reasonably
+            sufficient to permit the us (Music Blobs) to locate the material</li>
+          <li>Information reasonably sufficient to permit the us (Music Blobs) to contact the complaining party, such
+            as an address, telephone number, and, if available, an electronic mail address at which the complaining
+            party may be contacted</li>
+          <li>A statement that the complaining party has a good faith belief that use of the material in the manner
+            complained of is not authorized by the copyright owner, its agent, or the law</li>
+          <li>A statement that the information in the notification is accurate, and under penalty of perjury, that the
+            complaining party is authorized to act on behalf of the owner of an exclusive right that is allegedly
+            infringed</li>
+        </ol>
+        <div class="contact-info">
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <ion-icon name="link"></ion-icon>
+            </div>
+            <div class="contact-text">
+              <a class="underline-hover" appDebounceClick (debounceClick)="changePage('home')">https://musicblobs.com</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail">
+              <div class="contact-icon">
+                <ion-icon name="link"></ion-icon>
+              </div>
+              <div class="contact-text">
+                <a class="underline-hover" appDebounceClick (debounceClick)="openDMCALink()">DMCA Agent listing on
+                  Copyright.gov</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <ion-icon name="mail"></ion-icon>
+            </div>
+            <div class="contact-text">
+              <a class="underline-hover" href="mailto:help@musicblobs.com">help@musicblobs.com</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <ion-icon name="navigate"></ion-icon>
+            </div>
+            <div class="contact-text">Music Blobs DMCA Designated Agent
+              <br />63 James Street,
+              <br />Morristown, New Jersey 07960
+              <br />United States of America
+              </div>
+          </div>
+        </div>
+        <div text-center>
+          <small>Last Edited on October 3rd, 2018</small>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

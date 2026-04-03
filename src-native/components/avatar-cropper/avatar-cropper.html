@@ -1,0 +1,33 @@
+<div id="email-login-background" class="croppie animated custom-modal" [class.fadeIn]="fadeIn" [class.fadeOut]="!fadeIn">
+  <div id="email-login-container-cell">
+    <div id="email-login-container" class="animated" [class.bounceIn]="fadeIn" [class.bounceOut]="!fadeIn">
+      <div id="email-login-x">
+        <ion-icon name="close-circle" appDebounceClick [preventDefault]="true" [stopPropagation]="true" (debounceClick)="closeModal()"
+          tappable></ion-icon>
+      </div>
+      <div id="email-login-header">
+        <ion-segment [(ngModel)]="avatarSection" color="primary">
+          <ion-segment-button value="cropper" ripple-effect style="cursor: initial;">
+            Crop Avatar
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+      <div id="email-login-body">
+        <div class="animated fadeIn">
+          <h4>Crop Your Avatar</h4>
+          <p>Crop your avatar and it will show up on your different pages. The theme color of your pages will
+            automatically
+            be generated based on the primary color of your avatar image.</p>
+          <div id="croppie"></div>
+          <p>Local file to upload: <strong>{{ localFileName }}</strong></p>
+          <button class="heavy-font btn-dark-secondary" ion-button block color="secondary" *ngIf="uploadButtonReady"
+            appDebounceClick (debounceClick)="uploadAvatar()" [disabled]="isUploading" icon-start>
+            <div class="upload-progress-bar" [style.max-width]="uploadProgress + '%'"></div>
+            <ion-icon name="cloud-upload"></ion-icon>{{ isUploading ? uploadMessage : 'Upload Custom Avatar' }}
+            <ion-spinner name="crescent" *ngIf="isUploading" class="mini-load-spinner animated fadeIn"></ion-spinner>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

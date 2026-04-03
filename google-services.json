@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "103214312989",
+    "firebase_url": "https://music-blobs.firebaseio.com",
+    "project_id": "music-blobs",
+    "storage_bucket": "music-blobs.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:103214312989:android:c57746bf5a07fcfe",
+        "android_client_info": {
+          "package_name": "com.musicblobs.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "103214312989-s9b7ect8dkeuuoedqs8m8t505t3tuvsf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.musicblobs.android",
+            "certificate_hash": "775d44c34358e23a171c745dd752f8e06db073d0"
+          }
+        },
+        {
+          "client_id": "103214312989-p757li7v21buc5ffoe2ggijujtlg0ujj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdHvZynLa1_mJQ94e7IeenAAw-ijPQj-M"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "103214312989-p757li7v21buc5ffoe2ggijujtlg0ujj.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "103214312989-t9jsepce2ecnm7kbtcf8bimo9gddjsl2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.musicblobs.musicblobsapp"
+              }
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
