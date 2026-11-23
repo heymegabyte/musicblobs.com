@@ -27,6 +27,7 @@
   --tt-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --tt-font-display: "Mona Sans Variable", "Geist Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
+/* Canonical MusicBlobs semantic aliases over theme.tools tokens. */
 :root {
   --musicblobs-primary: var(--primary, #62d6b8);
   --musicblobs-surface: var(--card, #203045);

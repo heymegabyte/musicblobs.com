@@ -1,15 +1,18 @@
-import { writeFile } from 'node:fs/promises';
-import { DEFAULT_THEME_CSS } from '@theme-tools/themes/css';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const banner = '/* Generated from @theme-tools/themes. Do not edit directly. */\n';
-const adapters = `
-:root {
-  --musicblobs-primary: var(--primary, #62d6b8);
-  --musicblobs-surface: var(--card, #203045);
-  --musicblobs-text: var(--foreground, #ffffff);
-}
-`;
-const css = `${banner}${DEFAULT_THEME_CSS.trim()}${adapters}`;
+const canonicalCss = await readFile(
+  new URL('../node_modules/@theme-tools/themes/dist/tokens.css', import.meta.url),
+  'utf8',
+);
+const adapters = await readFile(
+  new URL(
+    '../node_modules/@theme-tools/themes/src/product-adapters/musicblobs.css',
+    import.meta.url,
+  ),
+  'utf8',
+);
+const css = `${banner}${canonicalCss.trim()}\n${adapters.trim()}\n`;
 
 await Promise.all([
   writeFile(new URL('../src/theme/theme-tools.scss', import.meta.url), css),
