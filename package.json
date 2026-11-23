@@ -7,7 +7,9 @@
   "private": true,
   "scripts": {
     "clean": "ionic-app-scripts clean",
+    "prebuild": "npm run sync:theme-tools",
     "build": "ionic-app-scripts build",
+    "sync:theme-tools": "node scripts/sync-theme-tools.mjs",
     "lint": "ionic-app-scripts lint",
     "ionic:build": "ionic-app-scripts build",
     "ionic:serve": "ionic-app-scripts serve",
@@ -49,6 +51,8 @@
     "@ionic-native/twitter-connect": "^4.14.0",
     "@ionic/pro": "2.0.3",
     "@ionic/storage": "2.2.0",
+    "@theme-tools/shared-utils": "file:vendor/theme-tools/theme-tools-shared-utils-1.0.2.tgz",
+    "@theme-tools/themes": "file:vendor/theme-tools/theme-tools-themes-1.0.1.tgz",
     "chart.js": "^2.7.2",
     "cordova": "^9.0.0",
     "cordova-android": "7.1.1",
