@@ -12,14 +12,14 @@
             <p>Browse through our user-powered, popular, free music playlists. Only songs that stay on other sites Top
               50 and
               Popular charts are shown. Sign up and submit a song or swipe left for more details.</p>
-            <button ion-button *ngIf="showBrowseChannelsButton()" appDebounceClick (debounceClick)="showChannelsFromIntro = true" class="btn-blue-hue zoom-on-mobile" primary
+            <button ion-button *ngIf="showBrowseChannelsButton()" appDebounceClick (debounceClick)="showChannelsFromIntro = true" class="tt-btn btn-blue-hue zoom-on-mobile" primary
               menuToggle icon-start>
               <ion-icon name="list"></ion-icon>Browse Our Channels
             </button>
-            <button ion-button icon-start class="btn-blue-hue zoom-on-mobile" tappable appDebounceClick (debounceClick)="uploadSong()">
+            <button ion-button icon-start class="tt-btn btn-blue-hue zoom-on-mobile" tappable appDebounceClick (debounceClick)="uploadSong()">
               <ion-icon name="cloud-upload"></ion-icon>Upload a Song
             </button>
-            <button ion-button *ngIf="!showBrowseChannelsButton()" appDebounceClick (debounceClick)="openSubmitLink()" class="btn-blue-hue zoom-on-mobile" icon-start>
+            <button ion-button *ngIf="!showBrowseChannelsButton()" appDebounceClick (debounceClick)="openSubmitLink()" class="tt-btn btn-blue-hue zoom-on-mobile" icon-start>
               <ion-icon name="add-circle"></ion-icon>Submit Link
             </button>
           </div>
@@ -33,7 +33,7 @@
               to the feedback of many people (including several professionals in the field). We're always looking for
               new
               feedback to improve the app - so far every request has been implemented.</p>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="submitFeedback()" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="submitFeedback()" icon-start>
               <ion-icon name="chatboxes"></ion-icon>Submit Feedback
             </button>
           </div>
@@ -49,7 +49,7 @@
               <span class="hidden-on-mobile"> You can also swipe left to share or "Favorite" a song. Like these
                 features? Share our app with your friends.</span>
             </p>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openShare()" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openShare()" icon-start>
               <ion-icon name="share-alt"></ion-icon>Share our App
             </button>
           </div>
@@ -64,7 +64,7 @@
               a song and then opening the visualizer by clicking the More button at the top right of the screen. Take
               it
               for a quick spin using the button below.</p>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openSampleVisualizer()" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openSampleVisualizer()" icon-start>
               <ion-icon name="eye"></ion-icon>{{ tempTitle || !audioPlayer.playerOpen ? 'Visualize Cardi B' : 'Visualize Current Song' }}
             </button>
           </div>
@@ -78,10 +78,10 @@
               a better
               experience if you use our apps that are optimized to run on your mobile devices. Kudos in advance for
               good reviews!</p>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openPlayStore()" *ngIf="!isIOS" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openPlayStore()" *ngIf="!isIOS" icon-start>
               <ion-icon name="logo-android"></ion-icon>Music Blobs on Google Play
             </button>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openiTunes()" *ngIf="!isAndroid" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openiTunes()" *ngIf="!isAndroid" icon-start>
               <ion-icon name="logo-apple"></ion-icon>Music Blobs on iTunes
             </button>
           </div>
@@ -90,7 +90,7 @@
             <p>Thanks for installing our mobile app. By using an app, your experience will be better. If you like our
               app, please leave us a review in the <span *ngIf="isAndroid">Google Play Store</span><span *ngIf="isIOS">iTunes
                 store</span></p>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="leaveReview()" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="leaveReview()" icon-start>
               <ion-icon name="star"></ion-icon>Leave Review
             </button>
           </div>
@@ -105,7 +105,7 @@
               to create the perfect playlist. View your play history. Customize your account in the settings section.
               All
               of these features were made to help you enjoy your music! Let's start the party!</p>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openLogin()" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openLogin()" icon-start>
               <ion-icon name="log-in"></ion-icon>Sign Up for FREE
             </button>
           </div>
@@ -114,7 +114,7 @@
             <p>Now that you have an account, you can access
               advanced features such as saving your Favorites and Play History. Connect to other sites for advanced
               features such as syncing your favorites to your Spotify and LastFM account.</p>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openSettings()" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick (debounceClick)="openSettings()" icon-start>
               <ion-icon name="settings"></ion-icon>Manage Settings
             </button>
           </div>
@@ -129,7 +129,7 @@
               through Music Blobs right from your address bar. Type in "musicblobs.com", press Tab and you can search
               through
               the site right from your address bar!</p>
-            <button class="btn-blue-hue zoom-on-mobile" ion-button appDebounceClick [throttleTime]="100" [preventDefault]="true" [stopPropagation]="true" [preventDefault]="true" [stopPropagation]="true" (debounceClick)="openSearch()" icon-start>
+            <button class="tt-btn btn-blue-hue zoom-on-mobile" ion-button appDebounceClick [throttleTime]="100" [preventDefault]="true" [stopPropagation]="true" [preventDefault]="true" [stopPropagation]="true" (debounceClick)="openSearch()" icon-start>
               <ion-icon name="search"></ion-icon>Try the Search Feature
             </button>
           </div>
@@ -140,18 +140,18 @@
   </div>
   <ion-segment id="inner-segment" [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
     <ion-segment-button value="latest" appDebounceClick [disableHaptic]="lastSeg === 'latest'" (debounceClick)="lastSeg = 'latest';" tappable ripple-effect>
-      <button class="border-right" ion-item>
+      <button class="tt-btn border-right" ion-item>
         Latest
       </button>
     </ion-segment-button>
     <ion-segment-button value="popular" appDebounceClick [disableHaptic]="lastSeg === 'popular'" (debounceClick)="lastSeg = 'popular';" tappable ripple-effect>
-      <button class="border-right" ion-item>Popular</button>
+      <button class="tt-btn border-right" ion-item>Popular</button>
     </ion-segment-button>
     <ion-segment-button value="sort" appDebounceClick (debounceClick)="lastSeg = 'sort'; openSortBy()" tappable ripple-effect>
-      <button ion-item class="hide-mobile-segment">Sort{{ getSortBy() }}
+      <button ion-item class="tt-btn hide-mobile-segment">Sort{{ getSortBy() }}
         <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
       </button>
-      <button ion-item class="mobile-only-segment">Sort
+      <button ion-item class="tt-btn mobile-only-segment">Sort
         <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
       </button>
     </ion-segment-button>
@@ -177,15 +177,15 @@
               (swipeLeft)="emulateSwipeLeft(slidingItem)" (swipeRight)="emulateSwipeRight(slidingItem)"></song>
           </ion-item>
           <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="right">
-            <button class="swipe-favorite btn-swipe" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
+            <button class="tt-btn swipe-favorite btn-swipe" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
               <ion-icon name="heart"></ion-icon>{{ song.isFavorite ? 'Remove' : 'Favorite' }}
             </button>
-            <button class="swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
+            <button class="tt-btn swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
               <ion-icon name="share"></ion-icon>Share
             </button>
           </ion-item-options>
           <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="left">
-            <button class="swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
+            <button class="tt-btn swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
               <ion-icon name="list"></ion-icon>Meta
             </button>
           </ion-item-options>

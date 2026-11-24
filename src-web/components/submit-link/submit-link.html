@@ -28,7 +28,7 @@
           <ion-list>
             <ion-item>
               <ion-label color="primary" stacked>Track URL</ion-label>
-              <ion-input formControlName="link" type="url" placeholder="SoundCloud, HypeM, or MP3 URL" (ionChange)="updateEntry('link')"
+              <ion-input class="tt-input" formControlName="link" type="url" placeholder="SoundCloud, HypeM, or MP3 URL" (ionChange)="updateEntry('link')"
                 (ionBlur)="onBlur('link')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -55,7 +55,7 @@
           <ion-list>
             <ion-item>
               <ion-label color="primary" stacked>Title</ion-label>
-              <ion-input formControlName="title" type="text" placeholder="Title of the track" (ionChange)="updateEntryMeta('title')"
+              <ion-input class="tt-input" formControlName="title" type="text" placeholder="Title of the track" (ionChange)="updateEntryMeta('title')"
                 (ionBlur)="onBlurMeta('title')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -63,7 +63,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>Artist</ion-label>
-              <ion-input formControlName="artist" type="text" placeholder="Artist name" (ionChange)="updateEntryMeta('artist')"
+              <ion-input class="tt-input" formControlName="artist" type="text" placeholder="Artist name" (ionChange)="updateEntryMeta('artist')"
                 (ionBlur)="onBlurMeta('artist')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -225,9 +225,9 @@
           </p>
           <div class="hover-effect-for-upload" [class.croppie-not-ready]="!croppieReady" appDebounceClick
             (debounceClick)="return;">
-            <input *ngIf="isMobile" type="file" (change)="artUpload($event)" class="file-input">
-            <input *ngIf="!isMobile" type="file" (change)="artUpload($event)" class="file-input" accept=".jpg,.jpeg,.png">
-            <button class="heavy-font btn-regular" ion-button block color="secondary" [disabled]="!croppieReady"
+            <input *ngIf="isMobile" type="file" (change)="artUpload($event)" class="tt-input file-input">
+            <input *ngIf="!isMobile" type="file" (change)="artUpload($event)" class="tt-input file-input" accept=".jpg,.jpeg,.png">
+            <button class="tt-btn heavy-font btn-regular" ion-button block color="secondary" [disabled]="!croppieReady"
               icon-start>
               <ion-icon name="image"></ion-icon>{{ localAlbumArtName ? 'Select Different Album Art' : 'Select Album
               Art' }}
@@ -236,7 +236,7 @@
         </div>
         <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
           [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
-        <button class="heavy-font btn-dark-secondary" ion-button block color="secondary" appDebounceClick
+        <button class="tt-btn heavy-font btn-dark-secondary" ion-button block color="secondary" appDebounceClick
           (debounceClick)="submitLink()" [disabled]="(!isMP3 && !linkForm.valid) || (isMP3 && (!linkForm.valid || !metaForm.valid || !validImageSize || !croppieDone || !validImageType) || isUploading)"
           icon-start>
           <div class="upload-progress-bar" *ngIf="uploadStatus === 'Uploading Album Art'" [style.max-width]="uploadProgress + '%'"></div>

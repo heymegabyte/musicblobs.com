@@ -33,11 +33,11 @@
               <ion-list>
                 <ion-item>
                   <ion-label color="primary" stacked>Track Embed Code</ion-label>
-                  <ion-textarea rows="6" select-all [(ngModel)]="embedCode"></ion-textarea>
+                  <ion-textarea class="tt-input" rows="6" select-all [(ngModel)]="embedCode"></ion-textarea>
                 </ion-item>
               </ion-list>
               <button ngxClipboard [cbContent]="embedCode" (cbOnSuccess)="alertCopySuccess()" ion-button icon-start
-                block class="font-bold btn-regular">
+                block class="tt-btn font-bold btn-regular">
                 <ion-icon name="copy"></ion-icon>Copy to Clipboard
               </button>
             </div>
@@ -94,7 +94,7 @@
             </ion-row>
             <ion-row *ngIf="!showMetricInfo">
               <ion-col text-center style="max-width: initial;padding-top:0;">
-                <button ion-button small appDebounceClick (debounceClick)="showMetricInfo = true;" class="btn-regular metric-help" style="margin-bottom:1.4rem;">What do these
+                <button ion-button small appDebounceClick (debounceClick)="showMetricInfo = true;" class="tt-btn btn-regular metric-help" style="margin-bottom:1.4rem;">What do these
                   numbers mean?</button>
               </ion-col>
             </ion-row>
@@ -124,7 +124,7 @@
                   <ion-list>
                     <ion-item>
                       <ion-label color="primary" stacked>Title</ion-label>
-                      <ion-input #titleInput formControlName="title" type="text" placeholder="Title" (ionChange)="updateEntry('title')"
+                      <ion-input class="tt-input" #titleInput formControlName="title" type="text" placeholder="Title" (ionChange)="updateEntry('title')"
                         (ionBlur)="onBlur('title')"></ion-input>
                     </ion-item>
                     <ion-item *ngIf="formErrors.title !== ''" class="form-error-message">
@@ -132,7 +132,7 @@
                     </ion-item>
                     <ion-item>
                       <ion-label color="primary" stacked>Artist</ion-label>
-                      <ion-input formControlName="artist" type="text" placeholder="Artist" (ionChange)="updateEntry('artist')"
+                      <ion-input class="tt-input" formControlName="artist" type="text" placeholder="Artist" (ionChange)="updateEntry('artist')"
                         (ionBlur)="onBlur('artist')"></ion-input>
                     </ion-item>
                     <ion-item *ngIf="formErrors.artist !== ''" class="form-error-message">
@@ -330,9 +330,9 @@
                 </p>
                 <div class="hover-effect-for-upload" [class.croppie-not-ready]="!croppieReady" *ngIf="editorActive"
                   appDebounceClick (debounceClick)="return;">
-                  <input *ngIf="isMobile" type="file" (change)="artUpload($event)" class="file-input">
-                  <input *ngIf="!isMobile" type="file" (change)="artUpload($event)" class="file-input" accept=".jpg,.jpeg,.png">
-                  <button class="heavy-font btn-dark-secondary" ion-button block [disabled]="!croppieReady" icon-start>
+                  <input *ngIf="isMobile" type="file" (change)="artUpload($event)" class="tt-input file-input">
+                  <input *ngIf="!isMobile" type="file" (change)="artUpload($event)" class="tt-input file-input" accept=".jpg,.jpeg,.png">
+                  <button class="tt-btn heavy-font btn-dark-secondary" ion-button block [disabled]="!croppieReady" icon-start>
                     <ion-icon name="image"></ion-icon>Select New Album Art Image
                   </button>
                 </div>
@@ -365,28 +365,28 @@
               <ion-col class="unsure">*Vendors</ion-col>
               <ion-col class="vendor-links">
                 <a *ngIf="soundCloudIsSoundCloud()" href="{{ track.soundcloud }}" onclick="event.preventDefault();"><button
-                    class="big-login btn-soundcloud heavy-font full-width-mobile" appDebounceClick (debounceClick)="openVendor(track, true)"
+                    class="tt-btn big-login btn-soundcloud heavy-font full-width-mobile" appDebounceClick (debounceClick)="openVendor(track, true)"
                     ion-button icon-start>
                     <ion-icon name="musical-notes"></ion-icon>SoundCloud
                   </button></a>
                 <a *ngIf="track.youtube" href="{{ 'https://www.youtube.com/watch?v=' + track.youtube }}" onclick="event.preventDefault();"><button
-                    class="big-login btn-youtube heavy-font full-width-mobile" appDebounceClick (debounceClick)="openVendor('https://www.youtube.com/watch?v=' + track.youtube)"
+                    class="tt-btn big-login btn-youtube heavy-font full-width-mobile" appDebounceClick (debounceClick)="openVendor('https://www.youtube.com/watch?v=' + track.youtube)"
                     ion-button icon-start>
                     <ion-icon name="logo-youtube"></ion-icon>YouTube
                   </button></a>
                 <a *ngIf="track.spotify" href="{{ 'https://open.spotify.com/track/' + track.spotify }}" onclick="event.preventDefault();"><button
-                    class="big-login btn-spotify heavy-font full-width-mobile" appDebounceClick (debounceClick)="openVendor('https://open.spotify.com/track/' + track.spotify)"
+                    class="tt-btn big-login btn-spotify heavy-font full-width-mobile" appDebounceClick (debounceClick)="openVendor('https://open.spotify.com/track/' + track.spotify)"
                     ion-button icon-start>
                     <ion-icon name="musical-notes"></ion-icon>Spotify
                   </button></a>
                 <a *ngIf="track.itunes && track.itunesAlbum" href="{{ 'https://itunes.apple.com/us/album/' + track.itunesAlbum + '?i=' + track.itunes }}"
-                  onclick="event.preventDefault();"><button class="big-login btn-itunes heavy-font full-width-mobile"
+                  onclick="event.preventDefault();"><button class="tt-btn big-login btn-itunes heavy-font full-width-mobile"
                     appDebounceClick (debounceClick)="openVendor('https://itunes.apple.com/us/album/' + track.itunesAlbum + '?i=' + track.itunes)"
                     ion-button icon-start>
                     <ion-icon name="musical-notes"></ion-icon>Apple Music
                   </button></a>
                 <a *ngIf="track.deezer" href="{{ 'https://www.deezer.com/en/track/' + track.deezer }}" onclick="event.preventDefault();"><button
-                    class="big-login btn-deezer heavy-font full-width-mobile" appDebounceClick (debounceClick)="openVendor('https://www.deezer.com/en/track/' + track.deezer)"
+                    class="tt-btn big-login btn-deezer heavy-font full-width-mobile" appDebounceClick (debounceClick)="openVendor('https://www.deezer.com/en/track/' + track.deezer)"
                     ion-button icon-start>
                     <ion-icon name="podium"></ion-icon>Deezer
                   </button></a>
@@ -467,17 +467,17 @@
             </p>
             <div class="hover-effect-for-upload-hue" *ngIf="hasDeletePermission && editorActive" appDebounceClick
               (debounceClick)="return;">
-              <input *ngIf="isMobile" type="file" (change)="srcUpload($event)" class="file-input">
-              <input *ngIf="!isMobile" type="file" (change)="srcUpload($event)" class="file-input" accept=".mp3">
-              <button class="heavy-font btn-blue-hue" ion-button block icon-start>
+              <input *ngIf="isMobile" type="file" (change)="srcUpload($event)" class="tt-input file-input">
+              <input *ngIf="!isMobile" type="file" (change)="srcUpload($event)" class="tt-input file-input" accept=".mp3">
+              <button class="tt-btn heavy-font btn-blue-hue" ion-button block icon-start>
                 <ion-icon name="musical-notes"></ion-icon>Select New MP3 Source
               </button>
             </div>
-            <button ion-button block class="heavy-font btn-dark-secondary" icon-start appDebounceClick (debounceClick)="hideFromCatalog()"
+            <button ion-button block class="tt-btn heavy-font btn-dark-secondary" icon-start appDebounceClick (debounceClick)="hideFromCatalog()"
               *ngIf="(hasEditPermission || hasDeletePermission) && !editorActive">
               <ion-icon name="eye-off"></ion-icon>{{ hidden ? 'Unhide from Catalog' : 'Hide from Catalog' }}
             </button>
-            <button ion-button block class="heavy-font btn-regular" color="secondary" icon-start appDebounceClick
+            <button ion-button block class="tt-btn heavy-font btn-regular" color="secondary" icon-start appDebounceClick
               (debounceClick)="toggleEditMode()" *ngIf="hasEditPermission || hasDeletePermission" [disabled]="savingEdits || (track.title === uploadForm.value.title && track.artist === uploadForm.value.artist && !preferenceHasChanged && !replacingSrc && !replacingAlbumArt && editorActive)">
               <div class="upload-progress-bar" *ngIf="editorButtonStatus === 'Uploading Album Art'" [style.max-width]="uploadProgress + '%'"></div>
               <div class="upload-progress-bar" *ngIf="editorButtonStatus === 'Uploading MP3'" [style.max-width]="uploadProgress + '%'"></div>
@@ -485,11 +485,11 @@
               editorButtonStatus : 'Edit Track' }}
               <ion-spinner name="crescent" *ngIf="savingEdits" class="mini-load-spinner animated fadeIn"></ion-spinner>
             </button>
-            <button ion-button block class="heavy-font btn-dark-secondary" icon-start appDebounceClick (debounceClick)="$event.preventDefault(); cancelEdit()"
+            <button ion-button block class="tt-btn heavy-font btn-dark-secondary" icon-start appDebounceClick (debounceClick)="$event.preventDefault(); cancelEdit()"
               *ngIf="editorActive">
               <ion-icon name="close"></ion-icon>Cancel Edit
             </button>
-            <button ion-button block class="heavy-font" color="danger" icon-start appDebounceClick (debounceClick)="deleteTrack()"
+            <button ion-button block class="tt-btn heavy-font" color="danger" icon-start appDebounceClick (debounceClick)="deleteTrack()"
               *ngIf="hasDeletePermission && !editorActive">
               <ion-icon name="trash"></ion-icon>Delete Track
             </button>

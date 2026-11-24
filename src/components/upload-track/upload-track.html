@@ -30,7 +30,7 @@
             <ion-list>
               <ion-item>
                 <ion-label color="primary" stacked>Title</ion-label>
-                <ion-input #titleInput formControlName="title" type="text" placeholder="Title" (ionChange)="updateEntry('title')"
+                <ion-input class="tt-input" #titleInput formControlName="title" type="text" placeholder="Title" (ionChange)="updateEntry('title')"
                   (ionBlur)="onBlur('title')"></ion-input>
               </ion-item>
               <ion-item *ngIf="formErrors.title !== ''" class="form-error-message">
@@ -38,7 +38,7 @@
               </ion-item>
               <ion-item>
                 <ion-label color="primary" stacked>Artist</ion-label>
-                <ion-input formControlName="artist" type="text" placeholder="Artist" (ionChange)="updateEntry('artist')"
+                <ion-input class="tt-input" formControlName="artist" type="text" placeholder="Artist" (ionChange)="updateEntry('artist')"
                   (ionBlur)="onBlur('artist')"></ion-input>
               </ion-item>
               <ion-item *ngIf="formErrors.artist !== ''" class="form-error-message">
@@ -202,9 +202,9 @@
           </p>
           <div class="hover-effect-for-upload" [class.croppie-not-ready]="!croppieReady" appDebounceClick
             (debounceClick)="return;">
-            <input *ngIf="isMobile" type="file" (change)="artUpload($event)" class="file-input">
-            <input *ngIf="!isMobile" type="file" (change)="artUpload($event)" class="file-input" accept=".jpg,.jpeg,.png">
-            <button class="heavy-font btn-regular" ion-button block color="secondary" [disabled]="!croppieReady"
+            <input *ngIf="isMobile" type="file" (change)="artUpload($event)" class="tt-input file-input">
+            <input *ngIf="!isMobile" type="file" (change)="artUpload($event)" class="tt-input file-input" accept=".jpg,.jpeg,.png">
+            <button class="tt-btn heavy-font btn-regular" ion-button block color="secondary" [disabled]="!croppieReady"
               icon-start>
               <ion-icon name="image"></ion-icon>{{ localAlbumArtName ? 'Select Different Album Art' : 'Select Album
               Art' }}
@@ -218,9 +218,9 @@
             <strong>{{ localSrcName }}</strong>
           </p>
           <div class="hover-effect-for-upload" appDebounceClick (debounceClick)="return;">
-            <input *ngIf="isMobile" type="file" (change)="srcUpload($event)" class="file-input">
-            <input *ngIf="!isMobile" type="file" (change)="srcUpload($event)" class="file-input" accept=".mp3">
-            <button class="heavy-font btn-regular" ion-button block color="secondary" icon-start>
+            <input *ngIf="isMobile" type="file" (change)="srcUpload($event)" class="tt-input file-input">
+            <input *ngIf="!isMobile" type="file" (change)="srcUpload($event)" class="tt-input file-input" accept=".mp3">
+            <button class="tt-btn heavy-font btn-regular" ion-button block color="secondary" icon-start>
               <ion-icon name="musical-notes"></ion-icon>{{ localSrcName ? 'Select Different MP3' : 'Select Track MP3'
               }}
             </button>
@@ -234,7 +234,7 @@
               (debounceClick)="changePage('copyright')">Copyright Policy</a>.</p>
           <mini-message *ngFor="let message of uploadMiniMessages; let i = index;" [text]="message.text" [title]="message.title"
             [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeUploadMiniMessage($event, i)"></mini-message>
-          <button class="heavy-font btn-dark-secondary" ion-button block color="secondary" appDebounceClick
+          <button class="tt-btn heavy-font btn-dark-secondary" ion-button block color="secondary" appDebounceClick
             (debounceClick)="uploadTrack()" [disabled]="!validImageSize || !croppieDone || !validImageType || !uploadForm.valid || !validSrcSize || !validSrcType || isUploading"
             icon-start>
             <div class="upload-progress-bar" *ngIf="uploadStatus === 'Uploading Album Art'" [style.max-width]="uploadProgress + '%'"></div>

@@ -12,7 +12,7 @@
     </div>
   </div>
   <div id="mobile-app-banner-get">
-    <button ion-button appDebounceClick (debounceClick)="closeAppBanner(); openAppLink()" tappable>View</button>
+    <button class="tt-btn" ion-button appDebounceClick (debounceClick)="closeAppBanner(); openAppLink()" tappable>View</button>
   </div>
 </div>
 <ion-split-pane [class.swoop-in]="showBanner && !swoopOut" [class.player-open]="audioPlayer.playerOpen" [when]="splitPane()"
@@ -30,32 +30,32 @@
     <ion-content>
       <ion-list class="no-margin-bottom max-button-height">
         <a class="href-injector" href="{{ getPageLink('dashboard') }}" onclick="event.preventDefault();">
-          <button menuClose ion-item class="has-icon" appDebounceClick [preventDefault]="true" (debounceClick)="openPage('dashboard');"
+          <button menuClose ion-item class="tt-btn has-icon" appDebounceClick [preventDefault]="true" (debounceClick)="openPage('dashboard');"
             tappable [class.current-page]="currentSlug === 'dashboard'">
             <side-menu-entry [channelInfo]="'dashboard'"></side-menu-entry>
           </button>
         </a>
         <a class="href-injector" href="{{ getPageLink('favorites') }}" onclick="event.preventDefault();">
-          <button menuClose ion-item class="even has-icon" appDebounceClick [preventDefault]="true" (debounceClick)="openPage('favorites');"
+          <button menuClose ion-item class="tt-btn even has-icon" appDebounceClick [preventDefault]="true" (debounceClick)="openPage('favorites');"
             tappable [class.current-page]="currentSlug === 'favorites'">
             <side-menu-entry [channelInfo]="'favorites'"></side-menu-entry>
           </button>
         </a>
         <a class="href-injector" href="{{ getPageLink('history') }}" onclick="event.preventDefault();">
-          <button menuClose class="has-icon" ion-item appDebounceClick [preventDefault]="true" (debounceClick)="openPage('history');"
+          <button menuClose class="tt-btn has-icon" ion-item appDebounceClick [preventDefault]="true" (debounceClick)="openPage('history');"
             tappable [class.current-page]="currentSlug === 'history'">
             <side-menu-entry [channelInfo]="'history'"></side-menu-entry>
           </button>
         </a>
         <a class="href-injector" href="{{ getPageLink('user-uploads') }}" onclick="event.preventDefault();">
-          <button menuClose class="has-icon" ion-item appDebounceClick [preventDefault]="true" (debounceClick)="openPage('user-uploads');"
+          <button menuClose class="tt-btn has-icon" ion-item appDebounceClick [preventDefault]="true" (debounceClick)="openPage('user-uploads');"
             tappable [class.current-page]="currentSlug === 'user-uploads'">
             <side-menu-entry [channelInfo]="'user-uploads'"></side-menu-entry>
           </button>
         </a>
         <a class="href-injector" *ngFor="let channel of channels; let i = index;" href="{{ getChannelLink(channel) }}"
           onclick="event.preventDefault();">
-          <button menuClose ion-item [class.even]="i % 2 === 0" appDebounceClick [preventDefault]="true"
+          <button class="tt-btn" menuClose ion-item [class.even]="i % 2 === 0" appDebounceClick [preventDefault]="true"
             (debounceClick)="openPage(channel);" [class.current-page]="currentSlug === 'uploads' && channel.slug === 'uploads'"
             [class.has-icon]="channel.slug === 'uploads'" tappable [class.current-page]="channel.slug === currentSlug">
             <side-menu-entry [channelInfo]="channel"></side-menu-entry>
@@ -65,7 +65,7 @@
       <div class="side-menu-footer" itemscope itemtype="http://schema.org/WPFooter">
         <div class="side-menu-cta">If you enjoy our site, please share it.</div>
         <div class="side-menu-btn-container">
-          <button class="side-menu-share-btn" appDebounceClick (debounceClick)="actionSheet.openShareMenu('page')"
+          <button class="tt-btn side-menu-share-btn" appDebounceClick (debounceClick)="actionSheet.openShareMenu('page')"
             ion-button>Share
             <ion-icon name="heart"></ion-icon>
           </button>
@@ -98,7 +98,7 @@
   </ion-menu>
   <ion-header [class.header-out]="makeFull" itemscope itemtype="http://schema.org/WPHeader">
     <ion-navbar>
-      <button ion-button menuToggle appDebounceClick (debounceClick)="menuClicked = true">
+      <button class="tt-btn" ion-button menuToggle appDebounceClick (debounceClick)="menuClicked = true">
         <ion-icon class="list-icon" name="list"></ion-icon>
         <span id="menu-id">Menu</span>
       </button>
@@ -108,19 +108,19 @@
     <ion-segment id="header-segment" [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
       <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'latest'" (debounceClick)="lastSeg = 'latest'"
         value="latest" tappable>
-        <button class="border-right" ion-item>
+        <button class="tt-btn border-right" ion-item>
           Latest
         </button>
       </ion-segment-button>
       <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'popular'" (debounceClick)="lastSeg = 'popular'"
         value="popular" tappable>
-        <button class="border-right" ion-item>Popular</button>
+        <button class="tt-btn border-right" ion-item>Popular</button>
       </ion-segment-button>
       <ion-segment-button appDebounceClick (debounceClick)="lastSeg === 'sort'" value="sort" tappable ripple-effect>
-        <button ion-item class="hide-mobile-segment">Sort{{ sortByText }}
+        <button ion-item class="tt-btn hide-mobile-segment">Sort{{ sortByText }}
           <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
         </button>
-        <button ion-item class="mobile-only-segment">Sort
+        <button ion-item class="tt-btn mobile-only-segment">Sort
           <ion-icon class="sort-by-icon hide-mobile-segment" *ngIf="sortByIcon !== ''" name="{{ sortByIcon }}"></ion-icon>
         </button>
       </ion-segment-button>
@@ -132,58 +132,58 @@
   </ion-nav>
   <ion-fab class="animated fadeIn" appDebounceClick (debounceClick)="fabOpen = !fabOpen" bottom right [class.show]="(audioPlayer.isSongPlaying() || audioPlayer.playerOpen)"
     #fab>
-    <button ion-fab>
+    <button class="tt-btn" ion-fab>
       <ion-icon name="settings"></ion-icon>
     </button>
     <ion-fab-list side="top">
-      <button ion-fab class="facebook-share white-icon" appDebounceClick [stopPropagation]="true" (debounceClick)="share('facebook')"
+      <button ion-fab class="tt-btn facebook-share white-icon" appDebounceClick [stopPropagation]="true" (debounceClick)="share('facebook')"
         tappable>
         <ion-icon name="logo-facebook"></ion-icon>
       </button>
-      <button ion-fab class="twitter-share white-icon" appDebounceClick [stopPropagation]="true" (debounceClick)="share('twitter')"
+      <button ion-fab class="tt-btn twitter-share white-icon" appDebounceClick [stopPropagation]="true" (debounceClick)="share('twitter')"
         tappable>
         <ion-icon name="logo-twitter"></ion-icon>
       </button>
-      <button ion-fab class="google-plus-share white-icon" appDebounceClick [stopPropagation]="true" (debounceClick)="share('googleplus')"
+      <button ion-fab class="tt-btn google-plus-share white-icon" appDebounceClick [stopPropagation]="true" (debounceClick)="share('googleplus')"
         tappable>
         <ion-icon name="logo-googleplus"></ion-icon>
       </button>
     </ion-fab-list>
     <ion-fab-list side="left">
-      <button *ngIf="!isIOS && !isAndroid" ion-fab appDebounceClick [stopPropagation]="true" (debounceClick)="handleVolume(muted ? 'play' : 'mute')"
+      <button class="tt-btn" *ngIf="!isIOS && !isAndroid" ion-fab appDebounceClick [stopPropagation]="true" (debounceClick)="handleVolume(muted ? 'play' : 'mute')"
         tappable>
         <ion-icon name="{{ muted ? 'play' : 'volume-off' }}"></ion-icon>
       </button>
-      <!--<button *ngIf="!isIOS && !isAndroid" ion-fab appDebounceClick (debounceClick)="handleVolume('up')" tappable>
+      <!--<button class="tt-btn" *ngIf="!isIOS && !isAndroid" ion-fab appDebounceClick (debounceClick)="handleVolume('up')" tappable>
         <ion-icon name="volume-up"></ion-icon>
       </button>
-      <button *ngIf="!isIOS && !isAndroid" ion-fab appDebounceClick (debounceClick)="handleVolume('down')" tappable>
+      <button class="tt-btn" *ngIf="!isIOS && !isAndroid" ion-fab appDebounceClick (debounceClick)="handleVolume('down')" tappable>
         <ion-icon name="volume-down"></ion-icon>
       </button>-->
-      <button ion-fab appDebounceClick [stopPropagation]="true" (debounceClick)="shufflePlaylist()" tappable>
+      <button class="tt-btn" ion-fab appDebounceClick [stopPropagation]="true" (debounceClick)="shufflePlaylist()" tappable>
         <ion-icon name="shuffle"></ion-icon>
       </button>
-      <button ion-fab appDebounceClick [stopPropagation]="true" (debounceClick)="openTrackMeta()" tappable>
+      <button class="tt-btn" ion-fab appDebounceClick [stopPropagation]="true" (debounceClick)="openTrackMeta()" tappable>
         <ion-icon name="list"></ion-icon>
       </button>
-      <button class="original-link" [class.is-soundcloud]="audioPlayer.trackData.soundcloud" ion-fab *ngIf="audioPlayer.trackData.soundcloud"
+      <button class="tt-btn original-link" [class.is-soundcloud]="audioPlayer.trackData.soundcloud" ion-fab *ngIf="audioPlayer.trackData.soundcloud"
         appDebounceClick [stopPropagation]="true" (debounceClick)="openLink(false)" tappable>
         <ion-icon name="link"></ion-icon>
       </button>
-      <button class="youtube-fab-link" ion-fab *ngIf="audioPlayer.trackData.youtube" appDebounceClick [stopPropagation]="true"
+      <button class="tt-btn youtube-fab-link" ion-fab *ngIf="audioPlayer.trackData.youtube" appDebounceClick [stopPropagation]="true"
         (debounceClick)="openLink('https://www.youtube.com/watch?v=' + audioPlayer.trackData.youtube, false)" tappable>
         <ion-icon name="logo-youtube"></ion-icon>
       </button>
-      <button class="spotify-fab-link" ion-fab *ngIf="audioPlayer.trackData.spotify" appDebounceClick [stopPropagation]="true"
+      <button class="tt-btn spotify-fab-link" ion-fab *ngIf="audioPlayer.trackData.spotify" appDebounceClick [stopPropagation]="true"
         (debounceClick)="openLink('https://open.spotify.com/track/' + audioPlayer.trackData.spotify, false)" tappable>
         <ion-icon name="link"></ion-icon>
       </button>
-      <button class="itunes-fab-link" ion-fab *ngIf="audioPlayer.trackData.itunes && audioPlayer.trackData.itunesAlbum"
+      <button class="tt-btn itunes-fab-link" ion-fab *ngIf="audioPlayer.trackData.itunes && audioPlayer.trackData.itunesAlbum"
         appDebounceClick [stopPropagation]="true" (debounceClick)="openLink('https://itunes.apple.com/us/album/' + audioPlayer.trackData.itunesAlbum + '?i=' + audioPlayer.trackData.itunes, false)"
         tappable>
         <ion-icon name="link"></ion-icon>
       </button>
-      <button class="deezer-fab-link" ion-fab *ngIf="audioPlayer.trackData.deezer" appDebounceClick [stopPropagation]="true"
+      <button class="tt-btn deezer-fab-link" ion-fab *ngIf="audioPlayer.trackData.deezer" appDebounceClick [stopPropagation]="true"
         (debounceClick)="openLink('https://www.deezer.com/en/track/' + audioPlayer.trackData.deezer, false)" tappable>
         <ion-icon name="podium"></ion-icon>
       </button>

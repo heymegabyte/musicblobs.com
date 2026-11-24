@@ -1,8 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const banner = '/* Generated from @theme-tools/themes. Do not edit directly. */\n';
+const banner = '/* Generated from @theme-tools/ui. Do not edit directly. */\n';
 const canonicalCss = await readFile(
-  new URL('../node_modules/@theme-tools/themes/dist/tokens.css', import.meta.url),
+  new URL('../node_modules/@theme-tools/ui/dist/styles.css', import.meta.url),
   'utf8',
 );
 const adapters = await readFile(

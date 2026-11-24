@@ -37,7 +37,7 @@
           <ion-list>
             <ion-item>
               <ion-label color="primary" stacked>Track Visualizer URL(s)</ion-label>
-              <ion-textarea rows="5" formControlName="urls" (ionChange)="updateEntry('urls')" (ionBlur)="onBlur('urls')"
+              <ion-textarea class="tt-input" rows="5" formControlName="urls" (ionChange)="updateEntry('urls')" (ionBlur)="onBlur('urls')"
                 placeholder="Example:&#10;https://musicblobs.com/visualizer/track-1&#10;https://musicblobs.com/visualizer/track-2"></ion-textarea>
             </ion-item>
             <ion-item class="form-error-message">
@@ -45,7 +45,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>Details of the Infringement</ion-label>
-              <ion-textarea rows="5" formControlName="details" (ionChange)="updateEntry('details')" (ionBlur)="onBlur('details')"
+              <ion-textarea class="tt-input" rows="5" formControlName="details" (ionChange)="updateEntry('details')" (ionBlur)="onBlur('details')"
                 placeholder="In as much detail as possible, identify the copyright(s) that you believe are being infringed upon."></ion-textarea>
             </ion-item>
             <ion-item class="form-error-message">
@@ -53,7 +53,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>First Name</ion-label>
-              <ion-input formControlName="first" type="text" placeholder="First Name" (ionChange)="updateEntry('first')"
+              <ion-input class="tt-input" formControlName="first" type="text" placeholder="First Name" (ionChange)="updateEntry('first')"
                 (ionBlur)="onBlur('first')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -61,7 +61,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>Last Name</ion-label>
-              <ion-input formControlName="last" type="text" placeholder="Last Name" (ionChange)="updateEntry('last')"
+              <ion-input class="tt-input" formControlName="last" type="text" placeholder="Last Name" (ionChange)="updateEntry('last')"
                 (ionBlur)="onBlur('last')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -69,7 +69,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>Copyright Holder</ion-label>
-              <ion-input formControlName="holder" type="text" placeholder="Name of Copyright Holder that you Represent"
+              <ion-input class="tt-input" formControlName="holder" type="text" placeholder="Name of Copyright Holder that you Represent"
                 (ionChange)="updateEntry('holder')" (ionBlur)="onBlur('holder')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -77,7 +77,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>Street Address</ion-label>
-              <ion-input formControlName="address" type="text" placeholder="Street Address (e.g. 1414 Haggarty Road, Office 7B)"
+              <ion-input class="tt-input" formControlName="address" type="text" placeholder="Street Address (e.g. 1414 Haggarty Road, Office 7B)"
                 (ionChange)="updateEntry('address')" (ionBlur)="onBlur('address')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -85,7 +85,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>City</ion-label>
-              <ion-input formControlName="city" type="text" placeholder="City" (ionChange)="updateEntry('city')"
+              <ion-input class="tt-input" formControlName="city" type="text" placeholder="City" (ionChange)="updateEntry('city')"
                 (ionBlur)="onBlur('city')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -93,7 +93,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>Postal Code</ion-label>
-              <ion-input formControlName="zip" type="text" placeholder="Postal Code" (ionChange)="updateEntry('zip')"
+              <ion-input class="tt-input" formControlName="zip" type="text" placeholder="Postal Code" (ionChange)="updateEntry('zip')"
                 (ionBlur)="onBlur('zip')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -101,7 +101,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>Country</ion-label>
-              <ion-input formControlName="country" type="text" placeholder="Country" (ionChange)="updateEntry('country')"
+              <ion-input class="tt-input" formControlName="country" type="text" placeholder="Country" (ionChange)="updateEntry('country')"
                 (ionBlur)="onBlur('country')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -109,7 +109,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>E-mail Address</ion-label>
-              <ion-input formControlName="email" type="email" placeholder="E-mail Address" (ionChange)="updateEntry('email')"
+              <ion-input class="tt-input" formControlName="email" type="email" placeholder="E-mail Address" (ionChange)="updateEntry('email')"
                 (ionBlur)="onBlur('email')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -117,7 +117,7 @@
             </ion-item>
             <ion-item>
               <ion-label color="primary" stacked>Phone Number</ion-label>
-              <ion-input formControlName="phone" type="tel" placeholder="Phone Number with Country Code" (ionChange)="updateEntry('phone')"
+              <ion-input class="tt-input" formControlName="phone" type="tel" placeholder="Phone Number with Country Code" (ionChange)="updateEntry('phone')"
                 (ionBlur)="onBlur('phone')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -166,7 +166,7 @@
             <p>Sign below with your full name. This signature will act as your legally binding digital signature.</p>
             <ion-item>
               <ion-label color="primary" stacked>Full Name</ion-label>
-              <ion-input formControlName="fullname" type="text" placeholder="Full Name" (ionChange)="updateEntry('fullname')"
+              <ion-input class="tt-input" formControlName="fullname" type="text" placeholder="Full Name" (ionChange)="updateEntry('fullname')"
                 (ionBlur)="onBlur('fullname')"></ion-input>
             </ion-item>
             <ion-item class="form-error-message">
@@ -176,7 +176,7 @@
               [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
             <ion-row>
               <ion-col>
-                <button style="margin-top:2.4rem;" type="submit" ion-button block class="heavy-font" appDebounceClick
+                <button style="margin-top:2.4rem;" type="submit" ion-button block class="tt-btn heavy-font" appDebounceClick
                   [stopPropagation]="true" [disabled]="!copyrightReportForm.valid || wasSubmitted" (debounceClick)="submitContactForm()" icon-start>
                   <ion-icon name="alert"></ion-icon>
                   Submit Infringement Complaint

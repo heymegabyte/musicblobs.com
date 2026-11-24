@@ -31,13 +31,13 @@
             tappable></song>
         </ion-item>
         <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="right">
-          <button class="swipe-favorite btn-swipe" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
+          <button class="tt-btn swipe-favorite btn-swipe" [class.swipe-is-favorite]="song.isFavorite" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.toggleFavorite()">
             <ion-icon name="heart"></ion-icon>{{ song.isFavorite ? 'Remove' : 'Favorite' }}</button>
-          <button class="swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
+          <button class="tt-btn swipe-share btn-swipe" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="song.showShareMenu()">
             <ion-icon name="share"></ion-icon>Share</button>
         </ion-item-options>
         <ion-item-options appDebounceClick (debounceClick)="slidingItem._setOpenAmount(0)" class="song-ion-item-options animated fadeIn" side="left">
-          <button class="swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
+          <button class="tt-btn swipe-misc btn-swipe" ion-button appDebounceClick [disableHaptic]="true" (debounceClick)="song.openMeta()">
             <ion-icon name="list"></ion-icon>Meta</button>
         </ion-item-options>
       </ion-item-sliding>

@@ -22,7 +22,7 @@
             <ion-list>
               <ion-item>
                 <ion-label color="primary" stacked>E-mail Address</ion-label>
-                <ion-input #emailInput formControlName="email" type="email" autocomplete="true" placeholder="E-mail Address"
+                <ion-input class="tt-input" #emailInput formControlName="email" type="email" autocomplete="true" placeholder="E-mail Address"
                   (ionChange)="updateEntry('email')" (ionBlur)="onBlur('email')"></ion-input>
               </ion-item>
               <ion-item *ngIf="formErrors.email !== ''" class="form-error-message">
@@ -33,7 +33,7 @@
               </ion-item>
               <ion-item>
                 <ion-label color="primary" stacked>Password</ion-label>
-                <ion-input #passwordInput formControlName="password" type="password" placeholder="Password" (ionChange)="updateEntry('password')"
+                <ion-input class="tt-input" #passwordInput formControlName="password" type="password" placeholder="Password" (ionChange)="updateEntry('password')"
                   (ionBlur)="onBlur('password')"></ion-input>
               </ion-item>
               <ion-item class="form-error-message">
@@ -65,7 +65,7 @@
             <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
               [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
             <ng-container *ngIf="!passwordResetEmailSent">
-              <button ion-button block class="heavy-font" appDebounceClick [stopPropagation]="true" (debounceClick)="loginWithEmail()"
+              <button ion-button block class="tt-btn heavy-font" appDebounceClick [stopPropagation]="true" (debounceClick)="loginWithEmail()"
                 [disabled]="!loginForm.valid">Link E-mail to Account</button>
             </ng-container>
           </form>

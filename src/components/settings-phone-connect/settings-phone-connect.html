@@ -22,7 +22,7 @@
             <ion-list>
               <ion-item>
                 <ion-label color="primary" stacked>Mobile Phone Number</ion-label>
-                <ion-input #phoneInput formControlName="phone" type="tel" autocomplete="true" placeholder="Mobile Phone Number"
+                <ion-input class="tt-input" #phoneInput formControlName="phone" type="tel" autocomplete="true" placeholder="Mobile Phone Number"
                   (ionChange)="updateEntry('phone')" (ionBlur)="onBlur('phone')"></ion-input>
               </ion-item>
               <ion-item *ngIf="formErrors.phone !== ''" class="form-error-message">
@@ -45,7 +45,7 @@
             </p>
             <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
               [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
-            <button ion-button block class="heavy-font" appDebounceClick [stopPropagation]="true" (debounceClick)="signInWithPhone()"
+            <button ion-button block class="tt-btn heavy-font" appDebounceClick [stopPropagation]="true" (debounceClick)="signInWithPhone()"
               [disabled]="!loginForm.valid">Send Verification Code</button>
           </form>
         </div>
@@ -58,7 +58,7 @@
             <ion-list>
               <ion-item>
                 <ion-label color="primary" stacked>Access Code</ion-label>
-                <ion-input #phoneCodeInput formControlName="phonecode" type="number" autocomplete="true" placeholder="Access Code"
+                <ion-input class="tt-input" #phoneCodeInput formControlName="phonecode" type="number" autocomplete="true" placeholder="Access Code"
                   (ionChange)="updateEntry('phonecode', false)" (ionBlur)="onBlur('phonecode', false)"></ion-input>
               </ion-item>
               <ion-item class="form-error-message">
@@ -85,9 +85,9 @@
             error.
           </p>
           <button *ngIf="!confirmationResultError" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="validateAccessToken()"
-            block class="heavy-font full-width-mobile" [disabled]="!phoneNumberForm.valid">Validate Access Code</button>
+            block class="tt-btn heavy-font full-width-mobile" [disabled]="!phoneNumberForm.valid">Validate Access Code</button>
           <button *ngIf="confirmationResultError" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="resendToken()"
-            block class="heavy-font full-width-mobile" [disabled]="!phoneNumberForm.valid">Resend Token</button>
+            block class="tt-btn heavy-font full-width-mobile" [disabled]="!phoneNumberForm.valid">Resend Token</button>
         </div>
       </div>
       <div id="recaptcha-widget"></div>

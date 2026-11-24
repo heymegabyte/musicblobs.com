@@ -13,17 +13,17 @@
       <ion-segment [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
         <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'general'" (debounceClick)="lastSeg = 'general';"
           value="general" tappable ripple-effect>
-          <button class="border-right" ion-item>
+          <button class="tt-btn border-right" ion-item>
             General
           </button>
         </ion-segment-button>
         <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'customize'" (debounceClick)="lastSeg = 'customize';"
           value="customize" tappable ripple-effect>
-          <button class="border-right" ion-item>Customize</button>
+          <button class="tt-btn border-right" ion-item>Customize</button>
         </ion-segment-button>
         <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'security'" (debounceClick)="lastSeg = 'security';"
           value="security" tappable ripple-effect>
-          <button ion-item>Security
+          <button class="tt-btn" ion-item>Security
           </button>
         </ion-segment-button>
       </ion-segment>
@@ -76,27 +76,27 @@
               <h4 ion-text text-center *ngIf="(!currentProviders.facebook || !currentProviders.twitter || !currentProviders.google || !currentProviders.phone || !currentProviders.email)">Connect
                 More Accounts</h4>
               <div text-center style="margin-bottom:14px;">
-                <button class="btn-facebook heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('facebook')"
+                <button class="tt-btn btn-facebook heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('facebook')"
                   ion-button icon-start *ngIf="!currentProviders.facebook" [disabled]="(user && user.isAnonymous) || !user">
                   <ion-icon name="logo-facebook"></ion-icon>Facebook
                 </button>
-                <button class="btn-twitter heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('twitter')"
+                <button class="tt-btn btn-twitter heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('twitter')"
                   ion-button icon-start *ngIf="!currentProviders.twitter" [disabled]="(user && user.isAnonymous) || !user">
                   <ion-icon name="logo-twitter"></ion-icon>Twitter
                 </button>
-                <button class="btn-googleplus heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('google')"
+                <button class="tt-btn btn-googleplus heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('google')"
                   ion-button icon-start *ngIf="!currentProviders.google" [disabled]="(user && user.isAnonymous) || !user">
                   <ion-icon name="logo-googleplus"></ion-icon>Google+
                 </button>
-                <button class="btn-spotify heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('spotify')"
+                <button class="tt-btn btn-spotify heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('spotify')"
                   [disabled]="!spotifyEnabled || (user && user.isAnonymous) || !user" ion-button icon-start *ngIf="!currentProviders.spotify">
                   <ion-icon name="musical-notes"></ion-icon>Spotify
                 </button>
-                <button class="btn-phone heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('phone')"
+                <button class="tt-btn btn-phone heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('phone')"
                   ion-button icon-start *ngIf="!currentProviders.phone" [disabled]="(user && user.isAnonymous) || !user">
                   <ion-icon name="call"></ion-icon>Phone
                 </button>
-                <button class="btn-email heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('email')"
+                <button class="tt-btn btn-email heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('email')"
                   ion-button icon-start *ngIf="!currentProviders.email" [disabled]="(user && user.isAnonymous) || !user">
                   <ion-icon name="mail"></ion-icon>E-mail
                 </button>
@@ -108,7 +108,7 @@
                 scrobble your plays, sync your
                 favorites, and more. Please note that we do not allow users to login with Last.fm.</p>
               <div text-center *ngIf="!lastFMConnected">
-                <button class="btn-lastfm heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('lastfm')"
+                <button class="tt-btn btn-lastfm heavy-font full-width-mobile" appDebounceClick (debounceClick)="connectAccount('lastfm')"
                   ion-button icon-start [disabled]="(user && user.isAnonymous) || !user">
                   <ion-icon name="musical-notes"></ion-icon>Integrate Last.fm
                 </button>
@@ -177,7 +177,7 @@
                 <ion-list>
                   <ion-item>
                     <ion-label color="primary" stacked>E-mail Address</ion-label>
-                    <ion-input formControlName="email" type="email" autocomplete="true" placeholder="E-mail Address"
+                    <ion-input class="tt-input" formControlName="email" type="email" autocomplete="true" placeholder="E-mail Address"
                       (ionChange)="updateEntry('email', false)" (ionBlur)="onBlur('email', false)" [value]="userData.email"></ion-input>
                   </ion-item>
                   <ion-item *ngIf="formErrors.email !== ''" class="form-error-message">
@@ -188,7 +188,7 @@
                   </ion-item>
                   <ion-item>
                     <ion-label color="primary" stacked>Username</ion-label>
-                    <ion-input formControlName="username" [value]="userData.displayName" type="text" placeholder="Username"
+                    <ion-input class="tt-input" formControlName="username" [value]="userData.displayName" type="text" placeholder="Username"
                       (ionChange)="updateEntry('username', false)" (ionBlur)="onBlur('username', false)"></ion-input>
                   </ion-item>
                   <ion-item *ngIf="formErrors.username !== ''" class="form-error-message">
@@ -199,7 +199,7 @@
                   </ion-item>
                   <ion-item>
                     <ion-label color="primary" stacked>First Name</ion-label>
-                    <ion-input formControlName="firstname" [value]="userData.name" type="text" placeholder="First Name"
+                    <ion-input class="tt-input" formControlName="firstname" [value]="userData.name" type="text" placeholder="First Name"
                       (ionChange)="updateEntry('firstname', false)" (ionBlur)="onBlur('firstname', false)"></ion-input>
                   </ion-item>
                   <ion-item class="form-error-message">
@@ -220,7 +220,7 @@
                   <mini-message *ngFor="let message of miniMessages; let i = index;" [text]="message.text" [title]="message.title"
                     [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeMiniMessage($event, i)"></mini-message>
                   <button *ngIf="user && !user.isAnonymous" ion-button appDebounceClick [stopPropagation]="true"
-                    (debounceClick)="updateUsernameAndFirstName()" block class="heavy-font full-width-mobile"
+                    (debounceClick)="updateUsernameAndFirstName()" block class="tt-btn heavy-font full-width-mobile"
                     [disabled]="!updateForm || !updateForm.valid || updateUsernameAndFirstNameDisabled()" icon-start>
                     <ion-icon name="done-all"></ion-icon>Update My Information
                   </button>
@@ -256,12 +256,12 @@
                 Find stats generated based on your user activity below. Neato.
               </p>
             </ion-card-content>
-            <button ion-item appDebounceClick (debounceClick)="openHistory()">
+            <button class="tt-btn" ion-item appDebounceClick (debounceClick)="openHistory()">
               <ion-icon name='play' item-start style="color: #62D6B8"></ion-icon>
               Songs Finished
               <ion-badge item-end>{{ userData.songsFinished ? userData.songsFinished : 0 }}</ion-badge>
             </button>
-            <button ion-item appDebounceClick (debounceClick)="openFavorites()">
+            <button class="tt-btn" ion-item appDebounceClick (debounceClick)="openFavorites()">
               <ion-icon name='heart' item-start style="color: #f44336"></ion-icon>
               Favorites
               <ion-badge item-end>{{ numberOfFavorites }}</ion-badge>
@@ -271,7 +271,7 @@
               Followed By (Coming Soon)
               <ion-badge item-end>{{ userData.follows ? userData.follows : 0 }}</ion-badge>
             </ion-item>
-            <button ion-item appDebounceClick (debounceClick)="openManageUploads()">
+            <button class="tt-btn" ion-item appDebounceClick (debounceClick)="openManageUploads()">
               <ion-icon name='cloud-upload' item-start style="color: #55acee"></ion-icon>
               Songs Uploaded
               <ion-badge item-end>{{ userData.songsUploaded ? userData.songsUploaded : 0 }}</ion-badge>
@@ -576,9 +576,9 @@
                 [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor" (destroyMe)="removeAvatarMiniMessage($event, i)"></mini-message>
               <div class="hover-effect-for-upload" [class.croppie-not-ready]="!croppieReady" appDebounceClick
                 (debounceClick)="return;">
-                <input *ngIf="isMobile" #fileInput type="file" (change)="fileUpload($event)" id="file-input">
-                <input *ngIf="!isMobile" #fileInput type="file" (change)="fileUpload($event)" id="file-input" accept=".jpg,.jpeg,.png">
-                <button class="heavy-font btn-dark-secondary" ion-button block color="secondary" [disabled]="!croppieReady"
+                <input class="tt-input" *ngIf="isMobile" #fileInput type="file" (change)="fileUpload($event)" id="file-input">
+                <input class="tt-input" *ngIf="!isMobile" #fileInput type="file" (change)="fileUpload($event)" id="file-input" accept=".jpg,.jpeg,.png">
+                <button class="tt-btn heavy-font btn-dark-secondary" ion-button block color="secondary" [disabled]="!croppieReady"
                   icon-start>
                   <ion-icon name="image" style="position:relative;top:-1px;"></ion-icon>Select Avatar from Local File
                 </button>
@@ -587,7 +587,7 @@
                 <ion-list>
                   <ion-item style="padding-left: 0;">
                     <ion-label color="primary" stacked>Search for Avatars</ion-label>
-                    <ion-input formControlName="avatar" type="text" autocomplete="true" placeholder='Try searching for "monster"'></ion-input>
+                    <ion-input class="tt-input" formControlName="avatar" type="text" autocomplete="true" placeholder='Try searching for "monster"'></ion-input>
                   </ion-item>
                 </ion-list>
               </form>
@@ -656,7 +656,7 @@
                 <ion-list>
                   <ion-item>
                     <ion-label color="primary" stacked>New Password</ion-label>
-                    <ion-input formControlName="password" type="password" autocomplete="true" placeholder="New Password"
+                    <ion-input class="tt-input" formControlName="password" type="password" autocomplete="true" placeholder="New Password"
                       (ionChange)="updateEntry('password')" (ionBlur)="onBlur('password')"></ion-input>
                   </ion-item>
                   <ion-item class="form-error-message">
@@ -664,7 +664,7 @@
                   </ion-item>
                 </ion-list>
                 <button style="margin-top: 14px;" ion-button appDebounceClick [stopPropagation]="true" (debounceClick)="updatePassword()"
-                  block class="heavy-font full-width-mobile btn-regular" [disabled]="!passwordResetForm || !passwordResetForm.valid || (user && user.isAnonymous) || !user"
+                  block class="tt-btn heavy-font full-width-mobile btn-regular" [disabled]="!passwordResetForm || !passwordResetForm.valid || (user && user.isAnonymous) || !user"
                   icon-start>
                   <ion-icon name="lock"></ion-icon>Change Password
                 </button>
@@ -686,7 +686,7 @@
               <mini-message *ngFor="let message of miniMessagesForPassword; let i = index;" [text]="message.text"
                 [title]="message.title" [icon]="message.icon" [iconBackgroundColor]="message.iconBackgroundColor"
                 (destroyMe)="removeMiniMessageForPassword($event, i)"></mini-message>
-              <button *ngIf="user && !user.isAnonymous" block class="heavy-font full-width-mobile" color="danger"
+              <button *ngIf="user && !user.isAnonymous" block class="tt-btn heavy-font full-width-mobile" color="danger"
                 appDebounceClick (debounceClick)="deleteAccount()" ion-button icon-start style="margin-top: 14px;">
                 <ion-icon name="trash"></ion-icon>Delete Account
               </button>

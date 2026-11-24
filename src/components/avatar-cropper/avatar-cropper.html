@@ -20,7 +20,7 @@
             be generated based on the primary color of your avatar image.</p>
           <div id="croppie"></div>
           <p>Local file to upload: <strong>{{ localFileName }}</strong></p>
-          <button class="heavy-font btn-dark-secondary" ion-button block color="secondary" *ngIf="uploadButtonReady"
+          <button class="tt-btn heavy-font btn-dark-secondary" ion-button block color="secondary" *ngIf="uploadButtonReady"
             appDebounceClick (debounceClick)="uploadAvatar()" [disabled]="isUploading" icon-start>
             <div class="upload-progress-bar" [style.max-width]="uploadProgress + '%'"></div>
             <ion-icon name="cloud-upload"></ion-icon>{{ isUploading ? uploadMessage : 'Upload Custom Avatar' }}

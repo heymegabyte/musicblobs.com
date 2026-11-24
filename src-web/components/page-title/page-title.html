@@ -27,14 +27,14 @@
         </div>
         <div class="upload-new-song" *ngIf="ionIcon === 'cloud-upload' || ionIcon === 'people'" [class.is-user-uploads]="isUserUploads">
           <div class="upload-new-song-cell">
-            <button class="btn-regular" ion-button icon-start appDebounceClick (debounceClick)="uploadNewSong()">
+            <button class="tt-btn btn-regular" ion-button icon-start appDebounceClick (debounceClick)="uploadNewSong()">
               <ion-icon name="add"></ion-icon>Upload New Song
             </button>
           </div>
         </div>
         <div class="upload-new-song is-user-uploads is-chart" *ngIf="isChart">
           <div class="upload-new-song-cell">
-            <button class="btn-regular" ion-button icon-start appDebounceClick (debounceClick)="uploadNewLink()">
+            <button class="tt-btn btn-regular" ion-button icon-start appDebounceClick (debounceClick)="uploadNewLink()">
               <ion-icon name="add"></ion-icon>Add New Song
             </button>
           </div>
