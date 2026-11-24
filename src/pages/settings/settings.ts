@@ -10,6 +10,7 @@ import "firebase/firestore";
 import "firebase/storage";
 import "firebase/auth";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
+import { defineThemeToolsSettingsSections } from "@theme-tools/shared-utils";
 
 import { ToastProvider } from "../../providers/toast/toast";
 import { AudioPlayerProvider } from "../../providers/audio-player/audio-player";
@@ -41,6 +42,11 @@ declare let $;
 export class SettingsPage {
   @ViewChild("fileInput") fileInput;
   segment = 'general';
+  readonly settingsSections = defineThemeToolsSettingsSections([
+    { id: 'general', label: 'General' },
+    { id: 'customize', label: 'Customize' },
+    { id: 'security', label: 'Security' },
+  ] as const);
   songsFinished;
   numberOfFavorites = 0;
   user: any = {};

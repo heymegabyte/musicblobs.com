@@ -11,20 +11,10 @@
   <ion-grid class="settings-container" itemprop="mainContentOfPage" style="padding-top: 0;">
     <ion-row style="height: 50px;">
       <ion-segment [(ngModel)]="segment" (ionChange)="segmentChanged($event)">
-        <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'general'" (debounceClick)="lastSeg = 'general';"
-          value="general" tappable ripple-effect>
-          <button class="border-right" ion-item>
-            General
-          </button>
-        </ion-segment-button>
-        <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'customize'" (debounceClick)="lastSeg = 'customize';"
-          value="customize" tappable ripple-effect>
-          <button class="border-right" ion-item>Customize</button>
-        </ion-segment-button>
-        <ion-segment-button appDebounceClick [disableHaptic]="lastSeg === 'security'" (debounceClick)="lastSeg = 'security';"
-          value="security" tappable ripple-effect>
-          <button ion-item>Security
-          </button>
+        <ion-segment-button *ngFor="let section of settingsSections; let last = last" appDebounceClick
+          [disableHaptic]="lastSeg === section.id" (debounceClick)="lastSeg = section.id"
+          [value]="section.id" tappable ripple-effect>
+          <button [class.border-right]="!last" ion-item>{{ section.label }}</button>
         </ion-segment-button>
       </ion-segment>
     </ion-row>
