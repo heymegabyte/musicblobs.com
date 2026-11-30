@@ -1,0 +1,17 @@
+{
+  "name": "musicblobs-brand-icons",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./.build"
+  },
+  "routes": [
+    { "pattern": "musicblobs.com/assets/icon/android-chrome-192x192.png", "zone_name": "musicblobs.com" },
+    { "pattern": "musicblobs.com/assets/icon/android-chrome-512x512.png", "zone_name": "musicblobs.com" },
+    { "pattern": "musicblobs.com/assets/icon/apple-touch-icon.png", "zone_name": "musicblobs.com" },
+    { "pattern": "musicblobs.com/assets/icon/favicon-16x16.png", "zone_name": "musicblobs.com" },
+    { "pattern": "musicblobs.com/assets/icon/favicon-32x32.png", "zone_name": "musicblobs.com" },
+    { "pattern": "musicblobs.com/assets/icon/favicon.ico", "zone_name": "musicblobs.com" }
+  ]
+}
