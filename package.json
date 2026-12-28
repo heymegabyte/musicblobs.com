@@ -15,7 +15,8 @@
     "ionic:serve": "ionic-app-scripts serve",
     "build-www": "rm -rf www && npm run build --prod && cp ./src/single-page-app.html ./www/single-page-app.html && cp ./src/browserconfig.xml ./www/browserconfig.xml && cp ./src/main.handlebars ./www/main.handlebars && node ./cache-busting.js && workbox injectManifest && cp ./www/main.handlebars ./functions/views/layouts/main.handlebars && rm ./www/main.handlebars && cp ./src/rss.handlebars ./functions/views/layouts/rss.handlebars && cp ./src/sitemap.handlebars ./functions/views/layouts/sitemap.handlebars && cp ./src/404.html ./www/404.html && cp ./src/opensearch.xml ./www/opensearch.xml && cp ./src/robots.txt ./www/robots.txt && rm ./www/manifest.json && node ./post-build.js && cp ./2afa6872b51f91cc76d2807a299ec1b2.html ./www/2afa6872b51f91cc76d2807a299ec1b2.html",
     "build-cordova": "rm -rf www/* && gulp build-cordova && npm run build --prod && node ./post-build.js && node ./cache-busting.js && workbox injectManifest && gulp restore-src && cp ./www/main.handlebars ./functions/views/layouts/main.handlebars && rm ./www/main.handlebars && cp ./src/rss.handlebars ./functions/views/layouts/rss.handlebars && cp ./src/sitemap.handlebars ./functions/views/layouts/sitemap.handlebars && cp ./src/404.html ./www/404.html && cp ./src/opensearch.xml ./www/opensearch.xml && cp ./src/robots.txt ./www/robots.txt && rm -rf ./src-backup",
-    "patch": "node ./module-patch.js"
+    "patch": "node ./module-patch.js",
+    "verify:theme-tools": "node --experimental-strip-types src/theme-tools-thin-shell.ts --verify"
   },
   "dependencies": {
     "@angular/common": "5.2.10",
@@ -216,5 +217,11 @@
     "platforms": [
       "android"
     ]
+  },
+  "themeTools": {
+    "schemaVersion": 2,
+    "consumerMode": "thin-shell",
+    "canonicalPackages": 28,
+    "voiceProvider": "voicekit-17k-grant"
   }
 }

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /webhook/
+Disallow: /mcp/
+
+Sitemap: https://musicblobs.com/sitemap.xml
+# GEO / LLM Discovery: https://musicblobs.com/llms.txt
